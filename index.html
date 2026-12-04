@@ -850,26 +850,156 @@
     <span class="tag">Amharic</span><span class="tag">Guragigna</span><span class="tag">English</span><span class="tag">Ge’ez</span>
   </section>
 
-  <section id="contact">
+ 
+<section id="contact">
+  <style>
+    #contact .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 17px;
+      background: #FFFFFF;
+      border: 1px solid #DCE7E5;
+      border-left: 5px solid #00776E;
+      border-radius: 9px;
+      text-decoration: none;
+      color: #163B38;
+      transition: transform .25s ease, background .25s ease,
+                  box-shadow .25s ease, border-color .25s ease;
+    }
+
+    #contact .contact-card:hover {
+      background: #A6FFF9;
+      border-color: #00776E;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,119,110,.16);
+    }
+
+    #contact .social-icon {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: #00776E;
+      color: #A6FFF9;
+      font-size: 23px;
+      font-weight: 800;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    #contact .contact-card:hover .social-icon {
+      background: #FFFFFF;
+      color: #00776E;
+    }
+
+    #contact .contact-card strong {
+      display: block;
+      color: #00776E;
+      font-size: 1rem;
+    }
+
+    #contact .contact-card small {
+      color: #536B68;
+      font-size: .84rem;
+    }
+
+    #contact .contact-card:hover strong {
+      color: #163B38;
+    }
+
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    #contact .contact-card:focus-visible {
+      outline: 3px solid #00776E;
+      outline-offset: 3px;
+    }
+  </style>
+
   <h2>Contact &amp; Online Presence</h2>
 
-  <p>For professional, research, media, and collaboration inquiries, please get in touch by email or through the official channels below.</p>
+  <p>
+    For professional, research, media, and collaboration inquiries,
+    please get in touch by email or through the official channels below.
+  </p>
 
   <div class="card" style="border-right:5px solid #00776E;">
     <h3>Direct Contact</h3>
-    <p><strong>Email:</strong>
-      <a href="mailto:iyasuangani@gmail.com">iyasuangani@gmail.com</a>
-    </p>
 
-    <h3 style="margin-top:22px;">Connect Online</h3>
-    <ul>
-      <li><a href="https://youtube.com/@hamedia-eth" target="_blank" rel="noopener noreferrer">HaMedia Ethiopia on YouTube</a></li>
-      <li><a href="https://tiktok.com/@hamedia_eth" target="_blank" rel="noopener noreferrer">HaMedia Ethiopia on TikTok</a></li>
-      <li><a href="https://t.me/iyaseppid" target="_blank" rel="noopener noreferrer">Telegram</a></li>
-      <li><a href="https://www.instagram.com/iyaseppid/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-      <li><a href="https://facebook.com/iyaseppid" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-      <li><a href="https://et.linkedin.com/in/iyasu-angani-dereja" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-    </ul>
+    <a class="contact-card" href="mailto:iyasuangani@gmail.com">
+      <span class="social-icon" aria-hidden="true">✉</span>
+      <span>
+        <strong>Email</strong>
+        <small>iyasuangani@gmail.com</small>
+      </span>
+    </a>
+
+    <h3 style="margin-top:30px;">Connect Online</h3>
+
+    <div class="contact-grid">
+
+      <a class="contact-card" href="https://youtube.com/@hamedia-eth"
+         target="_blank" rel="noopener noreferrer">
+        <span class="social-icon" aria-hidden="true">▶</span>
+        <span>
+          <strong>YouTube</strong>
+          <small>HaMedia Ethiopia</small>
+        </span>
+      </a>
+
+      <a class="contact-card" href="https://tiktok.com/@hamedia_eth"
+         target="_blank" rel="noopener noreferrer">
+        <span class="social-icon" aria-hidden="true">♪</span>
+        <span>
+          <strong>TikTok</strong>
+          <small>@hamedia_eth</small>
+        </span>
+      </a>
+
+      <a class="contact-card" href="https://t.me/iyaseppid"
+         target="_blank" rel="noopener noreferrer">
+        <span class="social-icon" aria-hidden="true">➤</span>
+        <span>
+          <strong>Telegram</strong>
+          <small>@iyaseppid</small>
+        </span>
+      </a>
+
+      <a class="contact-card" href="https://www.instagram.com/iyaseppid/"
+         target="_blank" rel="noopener noreferrer">
+        <span class="social-icon" aria-hidden="true">◎</span>
+        <span>
+          <strong>Instagram</strong>
+          <small>@iyaseppid</small>
+        </span>
+      </a>
+
+      <a class="contact-card" href="https://facebook.com/iyaseppid"
+         target="_blank" rel="noopener noreferrer">
+        <span class="social-icon" aria-hidden="true">f</span>
+        <span>
+          <strong>Facebook</strong>
+          <small>Official Facebook Page</small>
+        </span>
+      </a>
+
+      <a class="contact-card" href="https://et.linkedin.com/in/iyasu-angani-dereja"
+         target="_blank" rel="noopener noreferrer">
+        <span class="social-icon" aria-hidden="true">in</span>
+        <span>
+          <strong>LinkedIn</strong>
+          <small>Professional Profile</small>
+        </span>
+      </a>
+
+    </div>
   </div>
 </section>
 </main>
