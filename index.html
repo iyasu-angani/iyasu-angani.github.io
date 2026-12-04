@@ -7,36 +7,237 @@
   <meta name="author" content="Iyasu Angani Dereja">
   <meta name="theme-color" content="#142b43">
   <title>Iyasu Angani Dereja | Professional Profile</title>
-  <style>
-    :root{--navy:#142b43;--blue:#254d70;--gold:#c49a52;--ink:#243447;--muted:#657487;--paper:#f5f7fa;--white:#fff;--line:#e4e9ef}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:var(--blue)} .wrap{width:min(1100px,92%);margin:auto}
-    header{background:var(--navy);color:white;position:relative;overflow:hidden}
-    header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-230px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
-    nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;position:relative;z-index:1}
-    .brand{font-weight:750;letter-spacing:.04em;color:#fff;text-decoration:none}
-    .navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{font-size:.88rem;color:#e7edf3;text-decoration:none}
-    .hero{padding:64px 0 70px;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:center;gap:42px;max-width:100%}.hero-copy{max-width:760px}.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border:5px solid #ffffff30;border-radius:10px;box-shadow:0 18px 45px #0005}
-    .eyebrow{color:#e5c58f;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700}
-    h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.05;letter-spacing:-.04em;margin:14px 0 18px}
-    .hero p{font-size:1.18rem;color:#e0e8ef;max-width:720px}
-    .roles{font-size:.9rem;color:#c9d5df;letter-spacing:.07em;text-transform:uppercase;margin-top:28px}
-    .button{display:inline-block;margin-top:24px;padding:11px 18px;background:var(--gold);color:#172a3d;text-decoration:none;font-weight:700;border-radius:4px}
-    main{padding:52px 0 70px}.intro{font-size:1.12rem;color:#43556a;max-width:850px}
-    section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
-    h2{color:var(--navy);font-size:1.7rem;line-height:1.2;margin:0 0 18px}
-    h3{font-size:1.05rem;color:var(--blue);margin:0 0 6px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .card{background:var(--white);padding:22px;border:1px solid var(--line);border-radius:8px}
-    .card p{margin:6px 0 0;color:#536477}
-    ul{padding-left:22px} li{margin:7px 0}
-    .tag{display:inline-block;background:#edf2f7;color:#36516c;border-radius:3px;padding:4px 8px;margin:4px 5px 0 0;font-size:.83rem}
-    .notice{background:#fff8eb;border-left:4px solid var(--gold);padding:14px 18px;color:#5a4b34;border-radius:3px}
-    footer{background:var(--navy);color:#dbe4ec;padding:30px 0}
-    footer a{color:#f1d7aa} .small{font-size:.9rem;color:#718096}
-    @media(max-width:700px){.navlinks{display:none}.hero{padding:42px 0 52px;grid-template-columns:1fr;gap:26px}.portrait{width:min(230px,70%);justify-self:start;grid-row:1}.grid{grid-template-columns:1fr}main{padding-top:34px}}
-  </style>
+ 
+<style>
+    :root{
+      --navy:#00776E;
+      --blue:#00776E;
+      --gold:#A6FFF9;
+      --ink:#163B38;
+      --muted:#536B68;
+      --paper:#F3F5F5;
+      --white:#FFFFFF;
+      --line:#DCE7E5;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif
+    }
+
+    a{color:var(--blue)}
+    .wrap{width:min(1100px,92%);margin:auto}
+
+    header{
+      background:var(--navy);
+      color:white;
+      position:relative;
+      overflow:hidden
+    }
+
+    header:after{
+      content:"";
+      position:absolute;
+      width:420px;
+      height:420px;
+      border:1px solid #ffffff20;
+      border-radius:50%;
+      right:-100px;
+      top:-230px;
+      box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:18px 0;
+      position:relative;
+      z-index:1
+    }
+
+    .brand{
+      font-weight:750;
+      letter-spacing:.04em;
+      color:#FFFFFF;
+      text-decoration:none
+    }
+
+    .navlinks{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap
+    }
+
+    .navlinks a{
+      font-size:.88rem;
+      color:#FFFFFF;
+      text-decoration:none;
+      transition:color .2s ease
+    }
+
+    .navlinks a:hover{
+      color:#A6FFF9
+    }
+
+    .hero{
+      padding:64px 0 70px;
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 270px;
+      align-items:center;
+      gap:42px;
+      max-width:100%
+    }
+
+    .hero-copy{max-width:760px}
+
+    .portrait{
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      object-position:center 25%;
+      border:5px solid #ffffff30;
+      border-radius:10px;
+      box-shadow:0 18px 45px #0005
+    }
+
+    .eyebrow{
+      color:#A6FFF9;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size:.78rem;
+      font-weight:700
+    }
+
+    h1{
+      font-size:clamp(2.5rem,7vw,4.8rem);
+      line-height:1.05;
+      letter-spacing:-.04em;
+      margin:14px 0 18px
+    }
+
+    .hero p{
+      font-size:1.18rem;
+      color:#FFFFFF;
+      max-width:720px
+    }
+
+    .roles{
+      font-size:.9rem;
+      color:#D9F5F2;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      margin-top:28px
+    }
+
+    .button{
+      display:inline-block;
+      margin-top:24px;
+      padding:11px 18px;
+      background:#A6FFF9;
+      color:#163B38;
+      text-decoration:none;
+      font-weight:700;
+      border-radius:6px;
+      transition:background .2s ease
+    }
+
+    .button:hover{
+      background:#FFFFFF
+    }
+
+    main{padding:52px 0 70px}
+    .intro{font-size:1.12rem;color:#435F5B;max-width:850px}
+
+    section{
+      padding:28px 0;
+      border-bottom:1px solid var(--line);
+      scroll-margin-top:24px
+    }
+
+    h2{
+      color:#00776E;
+      font-size:1.7rem;
+      line-height:1.2;
+      margin:0 0 18px
+    }
+
+    h3{
+      font-size:1.05rem;
+      color:#00776E;
+      margin:0 0 6px
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:18px
+    }
+
+    .card{
+      background:var(--white);
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:8px
+    }
+
+    .card p{margin:6px 0 0;color:#536B68}
+
+    ul{padding-left:22px}
+    li{margin:7px 0}
+
+    .tag{
+      display:inline-block;
+      background:#E3F4F2;
+      color:#163B38;
+      border-radius:3px;
+      padding:4px 8px;
+      margin:4px 5px 0 0;
+      font-size:.83rem
+    }
+
+    .notice{
+      background:#E8F7F5;
+      border-left:4px solid #00776E;
+      padding:14px 18px;
+      color:#163B38;
+      border-radius:3px
+    }
+
+    footer{
+      background:#00776E;
+      color:#FFFFFF;
+      padding:30px 0
+    }
+
+    footer a{color:#A6FFF9}
+    .small{font-size:.9rem;color:#536B68}
+
+    @media(max-width:700px){
+      .navlinks{display:none}
+      .hero{
+        padding:42px 0 52px;
+        grid-template-columns:1fr;
+        gap:26px
+      }
+      .portrait{
+        width:min(230px,70%);
+        justify-self:start;
+        grid-row:1
+      }
+      .grid{grid-template-columns:1fr}
+      main{padding-top:34px}
+    }
+</style>
+
 </head>
 <body>
 <header>
