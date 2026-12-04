@@ -417,154 +417,23 @@
   </div>
 </footer>
 
-<section id="bookstore" style="padding:50px 20px;max-width:1100px;margin:auto;">
-  <h2 style="text-align:center;">Iyasu Angani Dereja Bookstore</h2>
-  <p style="text-align:center;">Discover and order books in print or digital format.</p>
-  <div id="book-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;">
-    <p>Loading books...</p>
-  </div>
-  <p id="book-error" style="color:#b00020;text-align:center;"></p>
+<section id="bookstore" style="padding:50px 20px;max-width:1100px;margin:auto;text-align:center;">
+  <h2>Iyasu Angani Dereja Bookstore</h2>
 
-<div id="book-order" style="margin:35px auto;max-width:650px;padding:25px;border:1px solid #ddd;border-radius:12px;">
-  <h3>Place Your Book Order</h3>
-  <p>Order your printed copy of ሽመንዳ.</p>
+  <h3>ሽመንዳ</h3>
 
-  <form id="book-order-form">
-    <input type="hidden" name="book_id" value="21184116-06a6-473b-9a50-5a10388e107a">
-    <input type="hidden" name="format" value="printed">
+  <p>
+    Explore and order your copy of ሽመንዳ.
+    Choose your preferred edition and payment method in the secure order form.
+  </p>
 
-    <label>Full name *</label>
-    <input name="customer_name" required minlength="2" style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>Phone number *</label>
-    <input name="phone" type="tel" required minlength="5" style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>Email address</label>
-    <input name="email" type="email" style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>Payment currency *</label>
-    <select name="currency" required style="width:100%;padding:10px;margin:6px 0 15px;">
-      <option value="ETB">Ethiopian Birr (ETB)</option>
-      <option value="USD">US Dollar (USD)</option>
-    </select>
-
-    <h4>Delivery Address</h4>
-
-    <label>Country *</label>
-    <input name="delivery_country" required style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>Region / State</label>
-    <input name="delivery_region" style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>City *</label>
-    <input name="delivery_city" required style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>Postal code</label>
-    <input name="postal_code" style="width:100%;padding:10px;margin:6px 0 15px;">
-
-    <label>Street address *</label>
-    <textarea name="street_address" required style="width:100%;padding:10px;margin:6px 0 15px;"></textarea>
-
-    <label>Delivery instructions</label>
-    <textarea name="delivery_instructions" style="width:100%;padding:10px;margin:6px 0 15px;"></textarea>
-
-    <button type="submit" style="padding:12px 25px;background:#234f70;color:white;border:0;border-radius:6px;cursor:pointer;">
-      Submit Order
-    </button>
-
-    <p id="order-message" role="status"></p>
-  </form>
-</div>
-
+  <a href="https://forms.gle/WAm982ARkVkgv5jU8"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display:inline-block;padding:14px 30px;background:#234f70;color:white;text-decoration:none;border-radius:6px;font-weight:bold;margin-top:15px;">
+    Order Now / አሁኑኑ ይዘዙ
+  </a>
 </section>
 
-<script>
-const SUPABASE_URL = "https://ioiymxlodnhwjepttqll.supabase.co";
-const SUPABASE_KEY = "sb_publishable_aqMXzdFLtCf4r9mYUBO8ng_iWvrPXhc";
-
-async function loadBooks() {
-  const list = document.getElementById("book-list");
-  const error = document.getElementById("book-error");
-
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/books?select=id,title,printed_price_etb,printed_price_usd,pdf_price_etb,pdf_price_usd,pdf_available&order=created_at.desc`,
-      { headers: { apikey: SUPABASE_KEY } }
-    );
-
-    if (!response.ok) throw new Error("Could not load books.");
-
-    const books = await response.json();
-    list.innerHTML = "";
-
-    if (!books.length) {
-      list.textContent = "Our books will be available here soon.";
-      return;
-    }
-
-    books.forEach(book => {
-      const card = document.createElement("div");
-      card.style.cssText = "border:1px solid #ddd;border-radius:12px;padding:22px;text-align:center;";
-      const title = document.createElement("h3");
-      title.textContent = book.title;
-      const printed = document.createElement("p");
-      printed.textContent = `Printed: ETB ${book.printed_price_etb ?? "—"} | USD ${book.printed_price_usd ?? "—"}`;
-      const pdf = document.createElement("p");
-      pdf.textContent = book.pdf_available
-        ? `PDF: ETB ${book.pdf_price_etb ?? "—"} | USD ${book.pdf_price_usd ?? "—"}`
-        : "PDF edition: Coming soon";
-      card.append(title, printed, pdf);
-      list.appendChild(card);
-    });
-  } catch (err) {
-    error.textContent = "Books could not be loaded. Please try again later.";
-    list.innerHTML = "";
-  }
-}
-
-loadBooks();
-document.getElementById("book-order-form").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const form = event.target;
-  const message = document.getElementById("order-message");
-  const button = form.querySelector('button[type="submit"]');
-
-  button.disabled = true;
-  message.textContent = "Submitting your order...";
-
-  const data = Object.fromEntries(new FormData(form).entries());
-
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/functions/v1/submit-order`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify(data)
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Order submission failed.");
-    }
-
-    message.textContent =
-      `Order received! Your order number is ${result.order.order_number}. Please keep it for payment.`;
-
-    form.reset();
-
-  } catch (error) {
-    message.textContent = error.message || "Unable to submit your order. Please try again.";
-  } finally {
-    button.disabled = false;
-  }
-});
-</script>
 </body>
 </html>
