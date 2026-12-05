@@ -33,12 +33,12 @@
     a{color:var(--blue)}
     .wrap{width:min(1100px,92%);margin:auto}
 
-    header{
-      background:var(--navy);
-      color:white;
-      position:relative;
-      overflow:hidden
-    }
+  header{
+  background:var(--navy);
+  color:white;
+  position:relative;
+  overflow:visible;
+  }
 
     header:after{
       content:"";
@@ -50,6 +50,7 @@
       right:-100px;
       top:-230px;
       box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05
+      pointer-events:none;
     }
 
     nav{
@@ -1745,6 +1746,28 @@
       outline: 3px solid #00776E;
       outline-offset: 3px;
     }
+  /* Dropdown visibility and interaction fix */
+
+.site-header,
+.primary-nav,
+.main-navlinks {
+  overflow:visible;
+}
+
+.nav-dropdown {
+  position:relative;
+  z-index:210;
+}
+
+.nav-dropdown[open] {
+  z-index:220;
+}
+
+.dropdown-menu {
+  top:100%;
+  z-index:230;
+  background:#FFFFFF;
+}
   </style>
 
   <h2>Contact &amp; Online Presence</h2>
