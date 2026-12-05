@@ -660,6 +660,78 @@ summary:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================
+   MOBILE HAMBURGER NAVIGATION
+========================================= */
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 42px;
+  padding: 9px;
+  background: transparent;
+  border: 1px solid #A6FFF9;
+  border-radius: 7px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  background: #A6FFF9;
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+
+  .primary-nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .primary-nav .brand {
+    width: auto;
+    text-align: left;
+    font-size: .88rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .main-navlinks {
+    display: none;
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .primary-nav.mobile-open .main-navlinks {
+    display: flex;
+  }
+
+  .collaborate-button {
+    display: none;
+    order: 4;
+    flex-basis: 100%;
+  }
+
+  .primary-nav.mobile-open .collaborate-button {
+    display: inline-flex;
+  }
+
+  .primary-nav.mobile-open {
+    justify-content: space-between;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -684,8 +756,18 @@ summary:focus-visible {
     <nav class="primary-nav" aria-label="Main navigation">
 
       <a class="brand" href="#home">IYASU ANGANI DEREJA</a>
+      
+<button class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
 
-      <div class="main-navlinks">
+<div class="main-navlinks" id="main-navigation">
 
         <a href="#home">Home</a>
         <a href="#bookstore">Books</a>
@@ -1940,5 +2022,30 @@ document.addEventListener("keydown", function(event) {
   }
 });
 </script>
+
+<script>
+const menuToggle = document.querySelector(".menu-toggle");
+const primaryNav = document.querySelector(".primary-nav");
+
+menuToggle.addEventListener("click", function() {
+  const isOpen = primaryNav.classList.toggle("mobile-open");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
+});
+
+document.querySelectorAll(".main-navlinks a, .collaborate-button")
+  .forEach(function(link) {
+    link.addEventListener("click", function() {
+      primaryNav.classList.remove("mobile-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    });
+  });
+</script>
+
 </body>
 </html>
