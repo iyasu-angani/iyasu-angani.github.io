@@ -528,7 +528,65 @@
   background: #F3F5F5;
   color: #00776E;
 }
+/* FINAL HEADER LAYERING FIX */
 
+.site-header {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.site-header::after {
+  pointer-events: none;
+}
+
+.utility-bar {
+  position: relative;
+  z-index: 30;
+}
+
+.utility-inner {
+  position: relative;
+  z-index: 31;
+}
+
+.primary-nav {
+  position: relative;
+  z-index: 20;
+  overflow: visible;
+}
+
+.main-navlinks {
+  position: relative;
+  z-index: 21;
+  overflow: visible;
+}
+
+.nav-dropdown {
+  position: relative;
+  z-index: 22;
+}
+
+.nav-dropdown[open] {
+  z-index: 23;
+}
+
+.dropdown-menu {
+  position: absolute;
+  z-index: 24;
+  pointer-events: auto;
+}
+
+.dropdown-menu a {
+  position: relative;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+}
 </style>
 
 </head>
