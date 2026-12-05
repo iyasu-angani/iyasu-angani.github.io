@@ -1915,5 +1915,30 @@ summary:focus-visible {
   </div>
 </footer>
 
+<script>
+document.addEventListener("click", function(event) {
+  const clickedDropdown = event.target.closest(".nav-dropdown");
+  const clickedMenuLink = event.target.closest(".dropdown-menu a");
+
+  document.querySelectorAll(".nav-dropdown[open]").forEach(function(dropdown) {
+    if (
+      !clickedDropdown ||
+      clickedMenuLink ||
+      (clickedDropdown !== dropdown &&
+       event.target.closest(".nav-dropdown summary"))
+    ) {
+      dropdown.removeAttribute("open");
+    }
+  });
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    document.querySelectorAll(".nav-dropdown[open]").forEach(function(dropdown) {
+      dropdown.removeAttribute("open");
+    });
+  }
+});
+</script>
 </body>
 </html>
