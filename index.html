@@ -1428,27 +1428,12 @@
         with your enquiry prepared for review and sending.
       </p>
 
-      <form onsubmit="
-        event.preventDefault();
-
-        const f = this;
-        const subject = 'Professional Enquiry - ' + f.category.value;
-        const body =
-          'Name: ' + f.visitorName.value + '\n' +
-          'Email: ' + f.visitorEmail.value + '\n' +
-          'Telephone: ' + (f.visitorPhone.value || 'Not provided') + '\n' +
-          'Enquiry category: ' + f.category.value + '\n' +
-          'Request type: ' + f.requestType.value + '\n' +
-          'Preferred date: ' + (f.preferredDate.value || 'Not specified') + '\n\n' +
-          'Enquiry details:\n' + f.message.value;
-
-        window.location.href =
-          'mailto:iyasuangani@gmail.com?subject=' +
-          encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(body);
-      ">
-
-        <div style="margin-bottom:18px;">
+      <form action="https://formsubmit.co/iyasuangani@gmail.com"
+      method="POST">
+      <input type="hidden" name="_subject" value="New Professional Enquiry - Iyasu Angani Dereja">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_template" value="table">
+          <div style="margin-bottom:18px;">
           <label for="visitorName" style="display:block;font-weight:600;margin-bottom:7px;">
             Full Name *
           </label>
