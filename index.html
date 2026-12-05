@@ -753,7 +753,12 @@ summary:focus-visible {
   height: 26px;
   object-fit: contain;
   flex-shrink: 0;
-  transition: filter 0.25s ease;
+  transition: filter 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+
+.brand-logo:hover {
+  filter: brightness(0) invert(1);
+  transform: scale(1.06);
 }
 
 .brand-logo:hover {
