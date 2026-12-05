@@ -755,9 +755,12 @@ summary:focus-visible {
   flex-shrink: 0;
   transition: transform 0.25s ease;
 }
+.brand-logo-header {
+  transition: transform 0.25s ease;
+}
 
-.brand-logo:hover {
-  transform: scale(1.06);
+.brand-logo-header:hover {
+  transform: scale(1.03);
 }
 
 @media (max-width: 700px) {
@@ -806,7 +809,13 @@ summary:focus-visible {
     <nav class="primary-nav" aria-label="Main navigation">
       
 <a class="brand" href="#home" aria-label="Iyasu Angani Dereja — Home">
-  <img src="monogram-aqua.svg" alt="" class="brand-logo">
+  <img
+  src="monogram-aqua.svg"
+  alt=""
+  class="brand-logo brand-logo-header"
+  onmouseenter="this.src='monogram-white.svg'"
+  onmouseleave="this.src='monogram-aqua.svg'"
+>
 </a>
 
 <button class="menu-toggle"
