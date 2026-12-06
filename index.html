@@ -1175,6 +1175,46 @@ summary:focus-visible {
     <strong style="color:#00776E;">Payment Account Details</strong>
     <p>Account number: <strong id="bookAccountNumber"></strong></p>
     <p>Account holder: <strong id="bookAccountHolder"></strong></p>
+    
+<div style="margin-top:18px;padding-top:16px;border-top:1px solid #DCE7E5;">
+
+  <div style="margin-bottom:15px;">
+    <label for="bookPaymentReference"
+      style="display:block;font-weight:600;margin-bottom:7px;">
+      Payment Reference Number / Transaction ID *
+    </label>
+    <input id="bookPaymentReference"
+      name="Payment Reference Number / Transaction ID"
+      type="text" required disabled
+      placeholder="Enter your transaction reference"
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+  </div>
+
+  <div style="margin-bottom:15px;">
+    <label for="bookPaymentDate"
+      style="display:block;font-weight:600;margin-bottom:7px;">
+      Payment Date
+    </label>
+    <input id="bookPaymentDate"
+      name="Payment Date"
+      type="date" disabled
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+  </div>
+
+  <div style="margin-bottom:5px;">
+    <label for="bookPayerName"
+      style="display:block;font-weight:600;margin-bottom:7px;">
+      Payment Sender's Name (if different)
+    </label>
+    <input id="bookPayerName"
+      name="Payment Sender's Name"
+      type="text" disabled
+      placeholder="Name of the person who made the payment"
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+  </div>
+
+</div>
+
     <p style="font-size:0.88rem;color:#536B68;">
       Your order will be confirmed after payment is received and manually verified.
     </p>
@@ -1300,6 +1340,9 @@ summary:focus-visible {
   const number = document.getElementById('bookAccountNumber');
   const holder = document.getElementById('bookAccountHolder');
   const detailsField = document.getElementById('bookPaymentDetailsField');
+  const paymentReference = document.getElementById('bookPaymentReference');
+  const paymentDate = document.getElementById('bookPaymentDate');
+  const payerName = document.getElementById('bookPayerName');
 
   const accounts = {
     'Telebirr': ['0910869263', 'Iyasu Angani'],
@@ -1330,6 +1373,16 @@ summary:focus-visible {
     number.textContent = '';
     holder.textContent = '';
     detailsField.value = '';
+
+    paymentReference.value = '';
+    paymentReference.disabled = true;
+    paymentReference.required = false;
+
+    paymentDate.value = '';
+    paymentDate.disabled = true;
+
+    payerName.value = '';
+    payerName.disabled = true;
   }
 
   options.forEach(option => {
@@ -1347,6 +1400,11 @@ summary:focus-visible {
         ' | Account holder: ' + account[1];
 
       details.hidden = false;
+      paymentReference.disabled = false;
+      paymentReference.required = true;
+
+      paymentDate.disabled = false;
+      payerName.disabled = false;
 
       options.forEach(item => {
         const selected = item.querySelector('input').checked;
