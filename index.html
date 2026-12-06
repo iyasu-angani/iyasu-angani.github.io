@@ -1097,14 +1097,18 @@ summary:focus-visible {
               style="display:block;font-weight:600;margin-bottom:7px;">
               Number of Copies *
             </label>
-            <select id="bookQuantity" name="Number of Copies" required
-              style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-            </select>
+            <input
+  id="bookQuantity"
+  name="Number of Copies"
+  type="number"
+  min="1"
+  step="1"
+  value="1"
+  required
+  inputmode="numeric"
+  placeholder="Enter number of copies"
+  style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;"
+>
           </div>
 
           <div style="margin-bottom:18px;">
