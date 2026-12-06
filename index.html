@@ -1023,6 +1023,7 @@ summary:focus-visible {
           value="New Book Order - ሽመንዳ">
         <input type="hidden" name="_captcha" value="true">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" id="bookSubtotalField" name="Book Subtotal">
 
         <div style="margin-bottom:18px;">
           <label for="bookCustomerName"
@@ -1172,7 +1173,38 @@ summary:focus-visible {
             placeholder="Any other information about your order or delivery..."
             style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;resize:vertical;"></textarea>
         </div>
+        <div style="
+  background:#F3F5F5;
+  border:1px solid #C7D5D3;
+  border-radius:9px;
+  padding:18px;
+  margin:25px 0;
+">
+  <h3 style="color:#00776E;margin:0 0 12px;">
+    Order Summary
+  </h3>
 
+  <p style="margin:7px 0;">
+    Book subtotal:
+    <strong id="bookSubtotal">Select a currency</strong>
+  </p>
+
+  <p style="margin:7px 0;">
+    Shipping:
+    <strong>Calculated separately</strong>
+  </p>
+
+  <p style="
+    color:#536B68;
+    font-size:0.9rem;
+    line-height:1.7;
+    margin:12px 0 0;
+  ">
+    Shipping costs will be communicated and confirmed
+    with you before payment. The amount above does not
+    include shipping.
+  </p>
+</div>
         <button type="submit" style="
           background:#00776E;
           color:#FFFFFF;
@@ -1211,6 +1243,40 @@ summary:focus-visible {
 
     </div>
   </div>
+    <script>
+(function () {
+  const quantity = document.getElementById('bookQuantity');
+  const currency = document.getElementById('bookCurrency');
+  const subtotal = document.getElementById('bookSubtotal');
+  const subtotalField = document.getElementById('bookSubtotalField');
+
+  function updateBookSubtotal() {
+    const qty = Number(quantity.value);
+    const curr = currency.value;
+
+    if (!curr) {
+      subtotal.textContent = 'Select a currency';
+      subtotalField.value = '';
+      return;
+    }
+
+    const unitPrice = curr === 'ETB' ? 1200 : 16;
+    const total = qty * unitPrice;
+
+    const formatted = curr === 'ETB'
+      ? 'ETB ' + total.toLocaleString('en-US')
+      : 'USD ' + total.toLocaleString('en-US');
+
+    subtotal.textContent = formatted;
+    subtotalField.value = formatted;
+  }
+
+  quantity.addEventListener('change', updateBookSubtotal);
+  currency.addEventListener('change', updateBookSubtotal);
+
+  updateBookSubtotal();
+})();
+</script>
 </section>
 
 
