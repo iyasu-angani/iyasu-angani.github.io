@@ -787,6 +787,32 @@ summary:focus-visible {
   }
 }
 
+.book-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #C7D5D3;
+  border-radius: 9px;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.book-payment-option img {
+  width: 54px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.book-payment-option span {
+  font-weight: 600;
+}
+
+.book-payment-option input {
+  accent-color: #00776E;
+  flex-shrink: 0;
+}
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -1095,22 +1121,68 @@ summary:focus-visible {
           </div>
         </div>
 
-        <div style="margin-bottom:18px;">
-          <label for="bookPaymentMethod"
-            style="display:block;font-weight:600;margin-bottom:7px;">
-            Preferred Payment Method *
-          </label>
-          <select id="bookPaymentMethod" name="Preferred Payment Method"
-            required
-            style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
-            <option value="">Select payment method</option>
-            <option>Telebirr (ETB)</option>
-            <option>Commercial Bank of Ethiopia - CBE (ETB)</option>
-            <option>Bank of Abyssinia - Local Account (ETB)</option>
-            <option>Bank of Abyssinia - Foreign Currency Account (USD)</option>
-            <option>Zemen Bank (ETB)</option>
-          </select>
-        </div>
+        
+<div style="margin-bottom:22px;">
+  <label style="display:block;font-weight:600;margin-bottom:10px;">
+    Choose Payment Method *
+  </label>
+
+  <div id="bookPaymentOptions" style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:12px;
+  ">
+
+    <label class="book-payment-option" data-currency="ETB">
+      <input type="radio" name="Preferred Payment Method" value="Telebirr">
+      <img src="https://logo.et/logos/telebirr/telebirr-logo-495.png" alt="Telebirr">
+      <span>Telebirr</span>
+    </label>
+
+    <label class="book-payment-option" data-currency="ETB">
+      <input type="radio" name="Preferred Payment Method" value="Commercial Bank of Ethiopia">
+      <img src="https://logo.et/logos/commercial-bank-of-ethiopia/commercial-bank-of-ethiopia-logo-512.png" alt="CBE">
+      <span>Commercial Bank of Ethiopia</span>
+    </label>
+
+    <label class="book-payment-option" data-currency="ETB">
+      <input type="radio" name="Preferred Payment Method" value="Bank of Abyssinia (ETB)">
+      <img src="https://logo.et/logos/bank-of-abyssinia/bank-of-abyssinia-logo.svg" alt="Bank of Abyssinia">
+      <span>Bank of Abyssinia</span>
+    </label>
+
+    <label class="book-payment-option" data-currency="ETB">
+      <input type="radio" name="Preferred Payment Method" value="Zemen Bank">
+      <img src="https://logo.et/logos/zemen-bank/zemen-bank-logo.svg" alt="Zemen Bank">
+      <span>Zemen Bank</span>
+    </label>
+
+    <label class="book-payment-option" data-currency="USD">
+      <input type="radio" name="Preferred Payment Method" value="Bank of Abyssinia (USD)">
+      <img src="https://logo.et/logos/bank-of-abyssinia/bank-of-abyssinia-logo.svg" alt="Bank of Abyssinia">
+      <span>Bank of Abyssinia</span>
+    </label>
+
+  </div>
+
+  <div id="bookPaymentDetails" hidden style="
+    margin-top:18px;
+    padding:18px;
+    border-left:4px solid #00776E;
+    border-radius:8px;
+    background:#F3F5F5;
+  ">
+    <strong style="color:#00776E;">Payment Account Details</strong>
+    <p>Account number: <strong id="bookAccountNumber"></strong></p>
+    <p>Account holder: <strong id="bookAccountHolder"></strong></p>
+    <p style="font-size:0.88rem;color:#536B68;">
+      Your order will be confirmed after payment is received and manually verified.
+    </p>
+  </div>
+
+  <input type="hidden" id="bookPaymentDetailsField" name="Payment Account Details">
+</div>
+
 
         <h3 style="color:#00776E;margin:28px 0 12px;">
           Delivery Information
@@ -1219,6 +1291,75 @@ summary:focus-visible {
         </button>
 
       </form>
+    
+<script>
+(function () {
+  const currency = document.getElementById('bookCurrency');
+  const options = document.querySelectorAll('.book-payment-option');
+  const details = document.getElementById('bookPaymentDetails');
+  const number = document.getElementById('bookAccountNumber');
+  const holder = document.getElementById('bookAccountHolder');
+  const detailsField = document.getElementById('bookPaymentDetailsField');
+
+  const accounts = {
+    'Telebirr': ['0910869263', 'Iyasu Angani'],
+    'Commercial Bank of Ethiopia': ['1000037407139', 'Dr-Iyasu Angani Dereja'],
+    'Bank of Abyssinia (ETB)': ['110861745', 'Iyasu Angani Dereja'],
+    'Zemen Bank': ['1721111182107015', 'Iyasu Angani Dereja'],
+    'Bank of Abyssinia (USD)': ['242666526', 'Iyasu Angani Dereja']
+  };
+
+  function filterPaymentMethods() {
+    const selectedCurrency = currency.value;
+
+    options.forEach(option => {
+      const visible = option.dataset.currency === selectedCurrency;
+      const radio = option.querySelector('input');
+
+      option.style.display = visible ? 'flex' : 'none';
+      radio.disabled = !visible;
+      radio.required = visible;
+
+      if (!visible) radio.checked = false;
+
+      option.style.borderColor = '#C7D5D3';
+      option.style.background = '#FFFFFF';
+    });
+
+    details.hidden = true;
+    number.textContent = '';
+    holder.textContent = '';
+    detailsField.value = '';
+  }
+
+  options.forEach(option => {
+    const radio = option.querySelector('input');
+
+    radio.addEventListener('change', function () {
+      const account = accounts[this.value];
+      if (!account) return;
+
+      number.textContent = account[0];
+      holder.textContent = account[1];
+
+      detailsField.value =
+        this.value + ' | Account: ' + account[0] +
+        ' | Account holder: ' + account[1];
+
+      details.hidden = false;
+
+      options.forEach(item => {
+        const selected = item.querySelector('input').checked;
+        item.style.borderColor = selected ? '#00776E' : '#C7D5D3';
+        item.style.background = selected ? '#E8F8F6' : '#FFFFFF';
+      });
+    });
+  });
+
+  currency.addEventListener('change', filterPaymentMethods);
+  filterPaymentMethods();
+})();
+</script>
 
       <p style="
         font-size:0.9rem;
