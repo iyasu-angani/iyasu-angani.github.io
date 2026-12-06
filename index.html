@@ -1168,61 +1168,97 @@ summary:focus-visible {
     </label>
 
   </div>
+<div style="
+  background:#F3F5F5;
+  border:1px solid #C7D5D3;
+  border-radius:9px;
+  padding:18px;
+  margin:25px 0;
+">
+  <h3 style="color:#00776E;margin:0 0 12px;">
+    Order Summary
+  </h3>
 
-  <div id="bookPaymentDetails" hidden style="
-    margin-top:18px;
-    padding:18px;
-    border-left:4px solid #00776E;
-    border-radius:8px;
-    background:#F3F5F5;
+  <p style="margin:7px 0;">
+    Book subtotal:
+    <strong id="bookSubtotal">Select a currency</strong>
+  </p>
+
+  <p style="margin:7px 0;">
+    Shipping:
+    <strong>Calculated separately</strong>
+  </p>
+
+  <p style="
+    color:#536B68;
+    font-size:0.9rem;
+    line-height:1.7;
+    margin:12px 0 0;
   ">
-    <strong style="color:#00776E;">Payment Account Details</strong>
-    <p>Account number: <strong id="bookAccountNumber"></strong></p>
-    <p>Account holder: <strong id="bookAccountHolder"></strong></p>
-    
-<div style="margin-top:18px;padding-top:16px;border-top:1px solid #DCE7E5;">
+    Shipping costs will be communicated and confirmed
+    with you before payment. The amount above does not
+    include shipping.
+  </p>
+</div>
+<div id="bookPaymentDetails" hidden style="
+  margin-top:18px;
+  padding:18px;
+  border-left:4px solid #00776E;
+  border-radius:8px;
+  background:#F3F5F5;
+">
+  <strong style="color:#00776E;">Payment Account Details</strong>
 
-  <div style="margin-bottom:15px;">
-    <label for="bookPaymentReference"
-      style="display:block;font-weight:600;margin-bottom:7px;">
+  <p>Account number: <strong id="bookAccountNumber"></strong></p>
+  <p>Account holder: <strong id="bookAccountHolder"></strong></p>
+
+  <div style="margin-top:18px;">
+    <label for="bookPaymentReference" style="display:block;font-weight:600;margin-bottom:7px;">
       Payment Reference Number / Transaction ID *
     </label>
-    <input id="bookPaymentReference"
+    <input
+      id="bookPaymentReference"
       name="Payment Reference Number / Transaction ID"
-      type="text" required disabled
+      type="text"
+      required
+      disabled
       placeholder="Enter your transaction reference"
-      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;"
+    >
   </div>
 
-  <div style="margin-bottom:15px;">
-    <label for="bookPaymentDate"
-      style="display:block;font-weight:600;margin-bottom:7px;">
-      Payment Date
+  <div style="margin-top:15px;">
+    <label for="bookPaymentDate" style="display:block;font-weight:600;margin-bottom:7px;">
+      Payment Date (optional)
     </label>
-    <input id="bookPaymentDate"
+    <input
+      id="bookPaymentDate"
       name="Payment Date"
-      type="date" disabled
-      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      type="date"
+      disabled
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;"
+    >
   </div>
 
-  <div style="margin-bottom:5px;">
-    <label for="bookPayerName"
-      style="display:block;font-weight:600;margin-bottom:7px;">
-      Payment Sender's Name (if different)
+  <div style="margin-top:15px;">
+    <label for="bookPayerName" style="display:block;font-weight:600;margin-bottom:7px;">
+      Payer's Name (optional)
     </label>
-    <input id="bookPayerName"
-      name="Payment Sender's Name"
-      type="text" disabled
+    <input
+      id="bookPayerName"
+      name="Payer Name"
+      type="text"
+      disabled
       placeholder="Name of the person who made the payment"
-      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;"
+    >
   </div>
 
+  <p style="font-size:0.88rem;color:#536B68;margin-top:15px;">
+    Your order will be confirmed after payment is received and manually verified.
+  </p>
 </div>
 
-    <p style="font-size:0.88rem;color:#536B68;">
-      Your order will be confirmed after payment is received and manually verified.
-    </p>
-  </div>
 
   <input type="hidden" id="bookPaymentDetailsField" name="Payment Account Details">
 </div>
@@ -1289,38 +1325,6 @@ summary:focus-visible {
             placeholder="Any other information about your order or delivery..."
             style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;resize:vertical;"></textarea>
         </div>
-        <div style="
-  background:#F3F5F5;
-  border:1px solid #C7D5D3;
-  border-radius:9px;
-  padding:18px;
-  margin:25px 0;
-">
-  <h3 style="color:#00776E;margin:0 0 12px;">
-    Order Summary
-  </h3>
-
-  <p style="margin:7px 0;">
-    Book subtotal:
-    <strong id="bookSubtotal">Select a currency</strong>
-  </p>
-
-  <p style="margin:7px 0;">
-    Shipping:
-    <strong>Calculated separately</strong>
-  </p>
-
-  <p style="
-    color:#536B68;
-    font-size:0.9rem;
-    line-height:1.7;
-    margin:12px 0 0;
-  ">
-    Shipping costs will be communicated and confirmed
-    with you before payment. The amount above does not
-    include shipping.
-  </p>
-</div>
         <button type="submit" style="
           background:#00776E;
           color:#FFFFFF;
@@ -1336,6 +1340,7 @@ summary:focus-visible {
 
       </form>
     
+
 <script>
 (function () {
   const currency = document.getElementById('bookCurrency');
@@ -1344,7 +1349,8 @@ summary:focus-visible {
   const number = document.getElementById('bookAccountNumber');
   const holder = document.getElementById('bookAccountHolder');
   const detailsField = document.getElementById('bookPaymentDetailsField');
-  const paymentReference = document.getElementById('bookPaymentReference');
+
+  const reference = document.getElementById('bookPaymentReference');
   const paymentDate = document.getElementById('bookPaymentDate');
   const payerName = document.getElementById('bookPayerName');
 
@@ -1355,6 +1361,23 @@ summary:focus-visible {
     'Zemen Bank': ['1721111182107015', 'Iyasu Angani Dereja'],
     'Bank of Abyssinia (USD)': ['242666526', 'Iyasu Angani Dereja']
   };
+
+  function resetPaymentDetails() {
+    details.hidden = true;
+    number.textContent = '';
+    holder.textContent = '';
+    detailsField.value = '';
+
+    reference.value = '';
+    reference.disabled = true;
+    reference.required = false;
+
+    paymentDate.value = '';
+    paymentDate.disabled = true;
+
+    payerName.value = '';
+    payerName.disabled = true;
+  }
 
   function filterPaymentMethods() {
     const selectedCurrency = currency.value;
@@ -1373,20 +1396,7 @@ summary:focus-visible {
       option.style.background = '#FFFFFF';
     });
 
-    details.hidden = true;
-    number.textContent = '';
-    holder.textContent = '';
-    detailsField.value = '';
-
-    paymentReference.value = '';
-    paymentReference.disabled = true;
-    paymentReference.required = false;
-
-    paymentDate.value = '';
-    paymentDate.disabled = true;
-
-    payerName.value = '';
-    payerName.disabled = true;
+    resetPaymentDetails();
   }
 
   options.forEach(option => {
@@ -1404,8 +1414,9 @@ summary:focus-visible {
         ' | Account holder: ' + account[1];
 
       details.hidden = false;
-      paymentReference.disabled = false;
-      paymentReference.required = true;
+
+      reference.disabled = false;
+      reference.required = true;
 
       paymentDate.disabled = false;
       payerName.disabled = false;
@@ -1422,6 +1433,7 @@ summary:focus-visible {
   filterPaymentMethods();
 })();
 </script>
+
 
       <p style="
   font-size:0.9rem;
@@ -1445,7 +1457,8 @@ summary:focus-visible {
 
     </div>
   </div>
-    <script>
+    
+<script>
 (function () {
   const quantity = document.getElementById('bookQuantity');
   const currency = document.getElementById('bookCurrency');
@@ -1462,6 +1475,12 @@ summary:focus-visible {
       return;
     }
 
+    if (!Number.isInteger(qty) || qty < 1) {
+      subtotal.textContent = 'Enter at least 1 copy';
+      subtotalField.value = '';
+      return;
+    }
+
     const unitPrice = curr === 'ETB' ? 1200 : 16;
     const total = qty * unitPrice;
 
@@ -1473,12 +1492,14 @@ summary:focus-visible {
     subtotalField.value = formatted;
   }
 
+  quantity.addEventListener('input', updateBookSubtotal);
   quantity.addEventListener('change', updateBookSubtotal);
   currency.addEventListener('change', updateBookSubtotal);
 
   updateBookSubtotal();
 })();
 </script>
+
 </section>
 
 
