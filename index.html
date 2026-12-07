@@ -198,6 +198,19 @@ img {
   color: var(--gold);
   white-space: nowrap;
 }
+  .language-choice {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+
+.language-choice[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 .utility-language span {
   padding: 0 5px;
@@ -838,9 +851,17 @@ summary:focus-visible {
   <a href="#media">Public Engagement</a>
    <a href="#contact">Contact</a>
 </div>
-      <div class="utility-language">
-        English <span>|</span> አማርኛ
-      </div>
+      <div class="utility-language" aria-label="Select language">
+  <button type="button" class="language-choice"
+          data-language="en" aria-pressed="true">
+    English
+  </button>
+  <span>|</span>
+  <button type="button" class="language-choice"
+          data-language="am" aria-pressed="false">
+    አማርኛ
+  </button>
+</div>
     </div>
   </div>
 
@@ -1839,7 +1860,7 @@ summary:focus-visible {
 
     <article class="card" style="border-top:4px solid #00776E;">
       <h3>Previous Roles</h3>
-      <p>Biological Analyst at the Ethiopian Agricultural Authority; General Manager at Halos Childcare S.C.; and Training &amp; Capacity Building Director at Enat Party.</p>
+      <p>Biological Analyst at the Ethiopian Agricultural Authority; General Manager at Halos Childcare S.C.</p>
     </article>
   </div>
 </section>
