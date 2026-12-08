@@ -26,8 +26,8 @@
     "Contact & Social Media": "መገናኛና ማኅበራዊ ሚዲያ",
     "ENGAGE": "ይሳተፉ",
     "IYASU ANGANI DEREJA": "ኢያሱ አንጋኒ ደረጃ",
-    "Books. Songs. Ideas.": "መጻሕፍት · መዝሙሮች · ሐሳብ",
-    "A multidisciplinary professional working across the social and biomedical sciences, and cultural heritage.": "በማኅበራዊና በባዮሜዲካል ሳይንሶች እንዲሁም በባሕላዊ ቅርስ ዘርፎች ላይ ሁለገብ ባለሙያ።",
+    "Know. Grab. Engage.": "ይዩ · ይገንዘቡ · ይሳተፉ",
+    "A multidisciplinary professional working across the social and biomedical sciences, and cultural heritage.": "በማኅበራዊና በባዮሜዲካል ሳይንሶች እንዲሁም በባሕልና ማኅበረሰባዊ ጉዳዮች ላይ",
     "ENTREPRENEUR · RESEARCHER · AUTHOR · FOUNDER": "ሥራ ፈጣሪ · ተመራማሪ · ደራሲ · መሥራች",
 
     "Iyasu Angani Dereja is an Ethiopian multidisciplinary professional, academic, entrepreneur, researcher, author, creative personality, public communicator, and religious servant originally from Gurague, Ethiopia. His interests and experience span veterinary and agricultural regulation, business management, project management, media development, creative industries, cultural documentation, and service to society.": "ኢያሱ አንጋኒ ደረጃ፣ በተለያዩ የእውቀት ዘርፎች የሚታወቁ ምሁር፣ ተመራማሪ፣ ደራሲ፣ የሥራ ፈጠራ ባለሙያ፣ የሕዝብ ግንኙነት እና የሃይማኖት አገልጋይ ናቸው። የሙያና የተሞክሮ ዘርፎቻቸው የግብርናና ገጠር ልማት፣ የጥራት ሥራ አመራር፣ የሥራ አመራር፣ የፕሮጀክት አስተዳደር፣ ሚዲያ፣ የባሕል ጥናትና የማኅበረሰብ አገልግሎትን ያካትታሉ።",
@@ -196,7 +196,7 @@
     "Discuss a Contribution →": "ስለድጋፍዎ ይወያዩ",
 
     "Contact & Online Presence": "ትይይዝ",
-    "For professional, research, media, and collaboration inquiries, please get in touch by email or through the official channels below.": "ለለማንኛውም ጥያቄዎች፣ በኢሜይል ወይም ከታች በተጠቀሱትአማራጮች ያግኙኝ።",
+    "For professional, research, media, and collaboration inquiries, please get in touch by email or through the official channels below.": "ለማንኛውም ጥያቄዎች፣ በኢሜይል ወይም ከታች በተጠቀሱት አማራጮች ያግኙኝ።",
     "Direct Contact": "ቀጥታ ግንኙነት",
     "Email": "ኢሜይል",
     "Connect Online": "መስመር ላይ ይገናኙ",
