@@ -26,7 +26,7 @@
     "Contact & Social Media": "መገናኛና ማኅበራዊ ሚዲያ",
     "ENGAGE": "ይሳተፉ",
     "IYASU ANGANI DEREJA": "ኢያሱ አንጋኒ ደረጃ",
-    "Books. Songs. Ideas.": "መጻሕፍት · ዝማሬዎች · ሐሳብ",
+    //"Books. Songs. Ideas.": "መጻሕፍት · ዝማሬዎች · ሐሳብ",
     "A multidisciplinary professional working across the social and biomedical sciences, and cultural heritage.": "በማኅበራዊና በባዮሜዲካል ሳይንሶች እንዲሁም በባሕልና ማኅበረሰባዊ ጉዳዮች ላይ",
     "ENTREPRENEUR · RESEARCHER · AUTHOR · FOUNDER": "ሥራ ፈጣሪ · ተመራማሪ · ደራሲ · መሥራች",
 
