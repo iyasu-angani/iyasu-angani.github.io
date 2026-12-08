@@ -34,7 +34,7 @@
 
     "His academic background includes veterinary medicine, management, and project management. Alongside his professional career, he has pursued entrepreneurial initiatives and research relating to veterinary science and Gurage traditional knowledge. His cultural interests include documenting Gurague naming traditions and contributing to the preservation of Ethiopian heritage.": "የትምህርት ዝግጅታቸው የእንስሳት ሕክምናን፣ የሥራ አመራርንና የፕሮጀክት አመራርን ያካትታል። ከሙያዊ ሥራቸው በተጨማሪ፣ በሥራ ፈጠራ እንቅስቃሴዎች እንዲሁም ከጉራጌ ባሕላዊ እውቀት ጋር የተያያዙ ጥናቶችን አከናውነዋል። አንድ መጽሐፍና በርካታ የጥናት ሕትመቶችን አበርክተዋል።",
 
-    "Iyasu Angani Dereja Bookstore": "የኢያሱ አንጋኒ ደረጃ መጻሕፍት መደብር",
+    "Iyasu Angani Dereja Bookstore": "አንቀጸ መጻሕፍት",
     "Featured Publication": "ይምረጡ",
     "Discover the names, heritage, and cultural identity of the Gurague people through ሽመንዳ.": "በሽመንዳ መጽሐፍ የጉራጌን ስሞች፣ አመጣጥና ባሕላዊ ማንነት ይወቁ።",
     "Printed Edition": "የወረቀት ቅጂ",
