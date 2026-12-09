@@ -1334,11 +1334,21 @@ summary:focus-visible {
     });
   });
 
-  addAnotherBook.addEventListener("click", function () {
+  
+addAnotherBook.addEventListener("click", function () {
     shimendaCard.hidden = false;
     spiritualCard.hidden = false;
+
+    if (Number(shimendaQty.value) === 0) {
+      shimendaQty.value = 2;
+    } else if (Number(spiritualQty.value) === 0) {
+      spiritualQty.value = 2;
+    }
+
     this.hidden = true;
+    updateSummary();
   });
+
 
   document.querySelectorAll("[data-quantity-for]").forEach(button => {
     button.addEventListener("click", function () {
