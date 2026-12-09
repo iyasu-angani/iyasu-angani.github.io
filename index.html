@@ -2087,39 +2087,41 @@ addAnotherBook.addEventListener("click", function () {
       Select the area relevant to your request and briefly describe it.
     </p>
 
-    <div class="grid">
+   <div class="grid">
 
-      <article class="card" style="border-top:4px solid #00776E;">
-        <h3>Veterinary &amp; Agriculture</h3>
-        <p>Animal health, farm projects, and related matters.</p>
-      </article>
+  <article class="card" style="border-top:4px solid #00776E;">
+    <h3>Media &amp; Interviews</h3>
+    <p style="line-height:1.8;">
+      Interviews, television and radio appearances, media coverage,
+      creative projects, and public media engagements.
+    </p>
+  </article>
 
-      <article class="card" style="border-top:4px solid #00776E;">
-        <h3>Professional Services</h3>
-        <p>Training, consultancy, project management, organizational development, and system design.</p>
-      </article>
+  <article class="card" style="border-top:4px solid #00776E;">
+    <h3>Professional &amp; Consultation</h3>
+    <p style="line-height:1.8;">
+      Veterinary and agricultural matters, management, training,
+      project management, research, cultural work, and professional consultation.
+    </p>
+  </article>
 
-      <article class="card" style="border-top:4px solid #00776E;">
-        <h3>Media &amp; Creative</h3>
-        <p>Media projects, interviews &amp; branding.</p>
-      </article>
+  <article class="card" style="border-top:4px solid #00776E;">
+    <h3>Sponsorship &amp; Partnership Discussions</h3>
+    <p style="line-height:1.8;">
+      Book sponsorship, HaMedia program sponsorship, institutional
+      partnerships, project support, and collaboration proposals.
+    </p>
+  </article>
 
-      <article class="card" style="border-top:4px solid #00776E;">
-        <h3>Culture &amp; Research</h3>
-        <p>Socio-cultural matters, research, and publications.</p>
-      </article>
+  <article class="card" style="border-top:4px solid #00776E;">
+    <h3>General Appointments</h3>
+    <p style="line-height:1.8;">
+      Personal meetings, introductions, religious and spiritual
+      invitations, general discussions, and other enquiries.
+    </p>
+  </article>
 
-      <article class="card" style="border-top:4px solid #00776E;">
-        <h3>Religious &amp; Spiritual</h3>
-        <p>Services, church events, and related invitations.</p>
-      </article>
-
-      <article class="card" style="border-top:4px solid #00776E;">
-        <h3>Public Speaking</h3>
-        <p>Invitations to conferences, panel discussions, interviews, and public events.</p>
-      </article>
-
-    </div>
+</div>
 
     <div class="card" style="
       margin-top:30px;
@@ -2174,13 +2176,10 @@ addAnotherBook.addEventListener("click", function () {
           <select id="category" name="category" required
             style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;box-sizing:border-box;background:#FFFFFF;">
             <option value="">Select an area</option>
-            <option>Veterinary &amp; Agriculture</option>
-            <option>Professional Services</option>
-            <option>Media &amp; Creative</option>
-            <option>Culture &amp; Research</option>
-            <option>Religious &amp; Spiritual</option>
-            <option>Public Speaking</option>
-            <option>Other Matters</option>
+            <option>Media &amp; Interviews</option>
+            <option>Professional &amp; Consultation</option>
+            <option>Sponsorship &amp; Partnership Discussions</option>
+            <option>General Appointments</option>
           </select>
         </div>
 
@@ -2190,12 +2189,14 @@ addAnotherBook.addEventListener("click", function () {
           </label>
           <select id="requestType" name="requestType" required
             style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;box-sizing:border-box;background:#FFFFFF;">
-            <option value="">Select request type</option>
-            <option>Appointment / Consultation</option>
+           <option value="">Select request type</option>
+            <option>Appointment / Meeting</option>
+            <option>Professional Consultation</option>
+            <option>Interview / Media Appearance</option>
+            <option>Sponsorship / Partnership Proposal</option>
             <option>Professional Collaboration</option>
             <option>Speaking / Event Invitation</option>
-            <option>Interview / Media Invitation</option>
-            <option>Other Enquiry</option>
+            <option>General Enquiry</option>
           </select>
         </div>
 
@@ -2241,7 +2242,17 @@ addAnotherBook.addEventListener("click", function () {
 
     </div>
 </section>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const appointment = params.get("appointment");
+  const category = document.getElementById("category");
 
+  if (appointment === "sponsorship" && category) {
+    category.value = "Sponsorship & Partnership Discussions";
+  }
+})();
+</script>
 <section id="culture">
     <h2>Cultural &amp; Religious Contributions</h2>
     <p>Iyasu has described long-standing service in the Ethiopian Orthodox Tewahedo Church as a deacon, together with interests in Ge’ez, Guragigna, and Amharic spiritual chant, preaching, liturgical traditions, and the composition of spiritual chants. His cultural interests also include the documentation of Gurague language, names, and traditional knowledge.</p>
@@ -2512,7 +2523,7 @@ addAnotherBook.addEventListener("click", function () {
     equipment or resources, or establishing an institutional partnership?
     Let's discuss the objectives, scope, and arrangements together.
   </p>
-  <a href="#appointments" style="
+  <a href="?appointment=sponsorship#appointments" style="
     display:inline-block;
     margin-top:12px;
     background:#00776E;
