@@ -801,6 +801,29 @@ summary:focus-visible {
   }
 }
 
+/* Books Area action buttons */
+.book-action-button {
+  display: inline-block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 20px;
+  padding: 13px 18px;
+  border: 2px solid #00776E;
+  border-radius: 8px;
+  background: #00776E;
+  color: #FFFFFF;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.book-action-button:hover {
+  background: #A6FFF9;
+  color: #163B38;
+  border-color: #00776E;
+}
+
 .book-payment-option {
   display: flex;
   align-items: center;
@@ -953,39 +976,99 @@ summary:focus-visible {
       <a href="#biography" style="color:#00776E;font-weight:700;">More about the author →</a>
     </p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;align-items:start;">
 
-      <article class="card">
-        <div style="text-align:center;">
-          <img src="gurague-names-cover.jpg" alt="Cover of ሽመንዳ"
-            style="width:100%;max-width:280px;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.16);">
-        </div>
-        <p style="color:#00776E;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-top:20px;">Featured Publication</p>
-        <h3 style="font-size:25px;margin:10px 0;">ሽመንዳ | Shimenda</h3>
-        <p style="line-height:1.8;">Discover the names, heritage, and cultural identity of the Gurague people through ሽመንዳ.</p>
-        <div style="background:#F3F5F5;border-left:4px solid #00776E;padding:14px;margin-top:18px;border-radius:6px;">
-          <strong>Printed Edition</strong>
-          <p style="margin:6px 0 0;">ETB 1,200 | USD 16</p>
-        </div>
-      </article>
+<!-- FINISHED BOOKS -->
+<h3 style="color:#00776E;margin:30px 0 18px;">Finished Books</h3>
 
-      <article class="card">
-        <div style="text-align:center;">
-          <img src="spiritual-journeys-cover.jpg.png" alt="Cover of መንፈሳዊ ጉዞዎች"
-            style="width:100%;max-width:280px;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.16);">
-        </div>
-        <p style="color:#00776E;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;margin-top:20px;">New Publication</p>
-        <h3 style="font-size:25px;margin:10px 0;">መንፈሳዊ ጉዞዎች</h3>
-        <p style="font-weight:600;color:#536B68;">በኦርቶዶክሳዊ እይታ</p>
-        <p style="line-height:1.8;">A guide to Christian journeys to monasteries, churches, and other sacred places, exploring appropriate dress, personal conduct, respect, and pilgrimage etiquette in the Ethiopian Orthodox tradition.</p>
-        <p style="font-size:.9rem;color:#536B68;">A5 · 100 pages · 2019 ዓ.ም.</p>
-        <div style="background:#F3F5F5;border-left:4px solid #00776E;padding:14px;margin-top:18px;border-radius:6px;">
-          <strong>Printed Edition</strong>
-          <p style="margin:6px 0 0;">ETB 515 | USD 3</p>
-        </div>
-      </article>
+<div class="grid">
 
+  <article class="card" style="border-top:4px solid #00776E;">
+    <div style="text-align:center;">
+      <img src="gurague-names-cover.jpg"
+           alt="Cover of ሽመንዳ Volume I"
+           style="width:100%;max-width:280px;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.16);">
     </div>
+
+    <h3 style="font-size:23px;margin:18px 0 8px;">ሽመንዳ</h3>
+    <p style="font-weight:600;color:#536B68;">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
+    <p><strong>Volume I</strong></p>
+    <p style="line-height:1.8;">Discover the names, heritage, and cultural identity of the Gurague people through ሽመንዳ.</p>
+
+    <div style="background:#F3F5F5;border-left:4px solid #00776E;padding:14px;margin-top:18px;border-radius:6px;">
+      <strong>Printed Edition</strong>
+      <p style="margin:6px 0 0;">ETB 1,200 | USD 16</p>
+    </div>
+
+    <a href="#bookOrderForm" data-select-book="shimenda"
+       class="book-action-button">
+      Purchase This Book
+    </a>
+  </article>
+
+  <article class="card" style="border-top:4px solid #00776E;">
+    <div style="text-align:center;">
+      <img src="spiritual-journeys-cover.jpg.png"
+           alt="Cover of መንፈሳዊ ጉዞዎች"
+           style="width:100%;max-width:280px;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.16);">
+    </div>
+
+    <h3 style="font-size:23px;margin:18px 0 8px;">መንፈሳዊ ጉዞዎች</h3>
+    <p style="font-weight:600;color:#536B68;">በኦርቶዶክሳዊ እይታ</p>
+    <p style="line-height:1.8;">A guide to Christian journeys to monasteries, churches, and other sacred places, exploring appropriate dress, personal conduct, respect, and pilgrimage etiquette in the Ethiopian Orthodox tradition.</p>
+    <p style="font-size:.9rem;color:#536B68;">A5 · 100 pages · 2019 ዓ.ም.</p>
+
+    <div style="background:#F3F5F5;border-left:4px solid #00776E;padding:14px;margin-top:18px;border-radius:6px;">
+      <strong>Printed Edition</strong>
+      <p style="margin:6px 0 0;">ETB 515 | USD 3</p>
+    </div>
+
+    <a href="#bookOrderForm" data-select-book="spiritual"
+       class="book-action-button">
+      Purchase This Book
+    </a>
+  </article>
+
+</div>
+
+<!-- BOOKS IN PROGRESS -->
+<div style="margin-top:42px;border-top:2px solid #A6FFF9;padding-top:28px;">
+
+  <h3 style="color:#00776E;margin-bottom:10px;">Books in Progress</h3>
+  <p style="line-height:1.8;margin-bottom:22px;">
+    Discover forthcoming volumes in the ሽመንዳ book project.
+  </p>
+
+  <div class="grid">
+
+    <article class="card" style="border-top:4px solid #A6FFF9;">
+      <div style="background:#F3F5F5;border-radius:8px;padding:28px;text-align:center;">
+        <span style="font-size:42px;color:#00776E;">▤</span>
+      </div>
+      <h3 style="font-size:23px;margin:18px 0 8px;">ሽመንዳ</h3>
+      <p style="font-weight:600;color:#536B68;">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
+      <p><strong>Volume II</strong></p>
+      <p style="line-height:1.8;">The second volume of the three-volume work documenting Gurague names and heritage.</p>
+      <a href="#support" class="book-action-button">
+        Support This Project
+      </a>
+    </article>
+
+    <article class="card" style="border-top:4px solid #A6FFF9;">
+      <div style="background:#F3F5F5;border-radius:8px;padding:28px;text-align:center;">
+        <span style="font-size:42px;color:#00776E;">▤</span>
+      </div>
+      <h3 style="font-size:23px;margin:18px 0 8px;">ሽመንዳ</h3>
+      <p style="font-weight:600;color:#536B68;">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
+      <p><strong>Volume III</strong></p>
+      <p style="line-height:1.8;">The third volume completing the planned three-volume work on Gurague names and heritage.</p>
+      <a href="#support" class="book-action-button">
+        Support This Project
+      </a>
+    </article>
+
+  </div>
+</div>
+
 
     <div style="margin-top:40px;border-top:2px solid #A6FFF9;padding-top:28px;">
       <h3 style="color:#00776E;margin-bottom:8px;">Order Your Books</h3>
@@ -1738,33 +1821,7 @@ summary:focus-visible {
 
   </div>
 
-  <h3 style="
-    color:#00776E;
-    margin-top:38px;
-    margin-bottom:18px;
-  ">Books in Progress</h3>
-
-  <div class="grid">
-
-    <article class="card" style="border-top:4px solid #A6FFF9;">
-      <h3>Gurague Names (ሽመንዳ)</h3>
-      <p style="color:#163B38;line-height:1.8;">
-        A three-part book project documenting Gurague names
-        and their cultural, linguistic, and historical significance. The first part is live already!
-      </p>
-    </article>
-
-    <article class="card" style="border-top:4px solid #A6FFF9;">
-      <h3>Orthodox Homiletics (ሥነ ስብከት)</h3>
-      <p style="color:#163B38;line-height:1.8;">
-        A book project focused on Orthodox Christian preaching,
-        homiletical principles, and sermon practice.
-      </p>
-    </article>
-
-  </div>
-
-  <p style="
+   <p style="
     color:#526B68;
     font-size:0.85rem;
     line-height:1.6;
