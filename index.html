@@ -2349,24 +2349,58 @@ addAnotherBook.addEventListener("click", function () {
       </select>
     </div>
 
-    <div style="margin:18px 0;">
-      <label for="supportProject" style="display:block;font-weight:600;margin-bottom:7px;">Specific Book / Project (optional)</label>
-      <input id="supportProject" name="Specific Book or Project" type="text" placeholder="e.g. ሽመንዳ Volume II, a HaMedia program, or another project" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+    <div id="supportProjectWrap" style="margin:18px 0;" hidden>
+    <label for="supportProject" style="display:block;font-weight:600;margin-bottom:7px;">
+    Book Project (optional)
+    </label>
+
+    <select id="supportProject" name="Specific Book / Project"
+    style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
+    <option value="">Choose a book project</option>
+    <option value="General Book Support">General Book Support</option>
+    <option value="ሽመንዳ — Volume II">ሽመንዳ — Volume II</option>
+    <option value="ሽመንዳ — Volume III">ሽመንዳ — Volume III</option>
+    </select>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;">
-      <div style="margin-bottom:18px;">
-        <label for="supportAmount" style="display:block;font-weight:600;margin-bottom:7px;">Contribution Amount *</label>
-        <input id="supportAmount" name="Contribution Amount" type="number" min="1" step="any" required placeholder="Enter amount" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+
+  <div style="margin-bottom:18px;">
+    <label for="supportCurrency" style="display:block;font-weight:600;margin-bottom:7px;">
+      Currency *
+    </label>
+
+    <select id="supportCurrency" name="Currency" required
+      style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
+      <option value="ETB" selected>ETB</option>
+      <option value="USD">USD</option>
+    </select>
+  </div>
+
+  <div style="margin-bottom:18px;">
+    <label for="supportAmount" style="display:block;font-weight:600;margin-bottom:7px;">
+      Contribution Amount *
+    </label>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" id="supportAmountMinus"
+        aria-label="Decrease contribution amount"
+        style="padding:10px 17px;background:#E8F8F6;color:#00776E;border:1px solid #00776E;border-radius:7px;font-size:1.2rem;font-weight:700;cursor:pointer;">
+        −
+      </button>
+
+      <input id="supportAmount" name="Contribution Amount"
+        type="number" min="1" step="1" value="1000" required
+        style="width:100%;min-width:0;padding:12px;border:1px solid #C7D5D3;border-radius:7px;text-align:center;font-weight:700;font-size:1.05rem;">
+
+      <button type="button" id="supportAmountPlus"
+        aria-label="Increase contribution amount"
+        style="padding:10px 17px;background:#E8F8F6;color:#00776E;border:1px solid #00776E;border-radius:7px;font-size:1.2rem;font-weight:700;cursor:pointer;">
+        +
+        </button>
       </div>
-      <div style="margin-bottom:18px;">
-        <label for="supportCurrency" style="display:block;font-weight:600;margin-bottom:7px;">Currency *</label>
-        <select id="supportCurrency" name="Currency" required style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
-          <option value="">Select currency</option>
-          <option value="ETB">ETB</option>
-          <option value="USD">USD</option>
-        </select>
-      </div>
+    </div>
+
     </div>
 
     <h3 style="color:#00776E;margin:20px 0 12px;">Payment Method</h3>
@@ -2496,6 +2530,14 @@ addAnotherBook.addEventListener("click", function () {
   if (!form) return;
 
   const currency = document.getElementById("supportCurrency");
+  const amount = document.getElementById("supportAmount");
+  const category = document.getElementById("supportCategory");
+  const projectWrap = document.getElementById("supportProjectWrap");
+  const project = document.getElementById("supportProject");
+
+  const minus = document.getElementById("supportAmountMinus");
+  const plus = document.getElementById("supportAmountPlus");
+
   const options = form.querySelectorAll("#supportPaymentOptions .book-payment-option");
   const details = document.getElementById("supportPaymentDetails");
   const accountNumber = document.getElementById("supportAccountNumber");
@@ -2512,6 +2554,38 @@ addAnotherBook.addEventListener("click", function () {
     "Zemen Bank": ["1721111182107015", "Iyasu Angani Dereja"],
     "Bank of Abyssinia (USD)": ["242666526", "Iyasu Angani Dereja"]
   };
+
+  function updateProjectVisibility() {
+    const isBookProject = category.value === "Book Projects";
+
+    projectWrap.hidden = !isBookProject;
+
+    if (!isBookProject) {
+      project.value = "";
+    }
+  }
+
+  function getAmountStep() {
+    return currency.value === "USD" ? 5 : 100;
+  }
+
+  function updateAmountDefault() {
+    amount.value = currency.value === "USD" ? 100 : 1000;
+  }
+
+  minus.addEventListener("click", function () {
+    const step = getAmountStep();
+    const current = Number(amount.value) || step;
+
+    amount.value = Math.max(1, current - step);
+  });
+
+  plus.addEventListener("click", function () {
+    const step = getAmountStep();
+    const current = Number(amount.value) || 0;
+
+    amount.value = current + step;
+  });
 
   function resetPayment() {
     details.hidden = true;
@@ -2581,7 +2655,12 @@ addAnotherBook.addEventListener("click", function () {
     });
   });
 
-  currency.addEventListener("change", filterPaymentMethods);
+  category.addEventListener("change", updateProjectVisibility);
+
+  currency.addEventListener("change", function () {
+    updateAmountDefault();
+    filterPaymentMethods();
+  });
 
   form.addEventListener("submit", function (event) {
     const selectedPayment =
@@ -2594,6 +2673,7 @@ addAnotherBook.addEventListener("click", function () {
     }
   });
 
+  updateProjectVisibility();
   filterPaymentMethods();
 })();
 </script>
