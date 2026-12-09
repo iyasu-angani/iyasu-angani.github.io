@@ -1160,7 +1160,7 @@ summary:focus-visible {
 <div id="bookSelectionArea" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
 
   <div class="card" id="shimendaBookChoice">
-    <strong>ሽመንዳ</strong>
+    <strong>ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩)</strong>
     <p>ETB 1,200 | USD 16 per copy</p>
     <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
@@ -1171,7 +1171,7 @@ summary:focus-visible {
   </div>
 
   <div class="card" id="spiritualBookChoice" hidden>
-    <strong>መንፈሳዊ ጉዞዎች</strong>
+    <strong>መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ</strong>
     <p>ETB 515 | USD 3 per copy</p>
     <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
@@ -1199,8 +1199,8 @@ summary:focus-visible {
 
         <div style="background:#F3F5F5;border:1px solid #C7D5D3;border-radius:9px;padding:18px;margin:22px 0;">
           <h3 style="color:#00776E;margin:0 0 12px;">Order Summary</h3>
-          <p>ሽመንዳ: <strong id="shimendaLineTotal">ETB 0 / USD 0</strong></p>
-          <p>መንፈሳዊ ጉዞዎች: <strong id="spiritualLineTotal">ETB 0 / USD 0</strong></p>
+          <p>ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): <strong id="shimendaLineTotal">ETB 0 / USD 0</strong></p>
+          <p>መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: <strong id="spiritualLineTotal">ETB 0 / USD 0</strong></p>
           <p style="font-size:1.1rem;">Book subtotal: <strong id="bookSubtotal">Select a currency</strong></p>
           <p>Shipping: <strong>Calculated separately</strong></p>
           <p style="color:#536B68;font-size:.9rem;line-height:1.7;">Shipping costs will be communicated and confirmed before payment. The subtotal does not include shipping.</p>
@@ -1420,8 +1420,8 @@ addAnotherBook.addEventListener("click", function () {
     subtotalField.value = format(total);
 
     const orderLines = [];
-    if (q1 > 0) orderLines.push("ሽመንዳ: " + q1 + " copies × " + format(p1) + " = " + format(t1));
-    if (q2 > 0) orderLines.push("መንፈሳዊ ጉዞዎች: " + q2 + " copies × " + format(p2) + " = " + format(t2));
+    if (q1 > 0) orderLines.push("ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): " + q1 + " copies × " + format(p1) + " = " + format(t1));
+    if (q2 > 0) orderLines.push("መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: " + q2 + " copies × " + format(p2) + " = " + format(t2));
     orderDetailsField.value = orderLines.join("\n") + "\nBook subtotal: " + format(total);
 
     message.textContent = "Your book subtotal is " + format(total) + ". Shipping is separate.";
