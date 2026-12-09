@@ -1100,23 +1100,39 @@ summary:focus-visible {
           </div>
         </div>
 
-        <h3 style="color:#00776E;margin:20px 0 12px;">Select Your Books</h3>
+        
+<h3 style="color:#00776E;margin:20px 0 12px;">Select Your Books</h3>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
-          <div class="card">
-            <strong>ሽመንዳ</strong>
-            <p>ETB 1,200 | USD 16 per copy</p>
-            <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
-            <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="0" inputmode="numeric" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
-          </div>
+<div id="bookSelectionArea" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
 
-          <div class="card">
-            <strong>መንፈሳዊ ጉዞዎች</strong>
-            <p>ETB 515 | USD 3 per copy</p>
-            <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
-            <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="0" inputmode="numeric" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
-          </div>
-        </div>
+  <div class="card" id="shimendaBookChoice">
+    <strong>ሽመንዳ</strong>
+    <p>ETB 1,200 | USD 16 per copy</p>
+    <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
+    <div class="quantity-control">
+      <button type="button" data-quantity-for="shimendaQuantity" data-step="-1" aria-label="Remove one copy">−</button>
+      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <button type="button" data-quantity-for="shimendaQuantity" data-step="1" aria-label="Add one copy">+</button>
+    </div>
+  </div>
+
+  <div class="card" id="spiritualBookChoice" hidden>
+    <strong>መንፈሳዊ ጉዞዎች</strong>
+    <p>ETB 515 | USD 3 per copy</p>
+    <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
+    <div class="quantity-control">
+      <button type="button" data-quantity-for="spiritualQuantity" data-step="-1" aria-label="Remove one copy">−</button>
+      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <button type="button" data-quantity-for="spiritualQuantity" data-step="1" aria-label="Add one copy">+</button>
+    </div>
+  </div>
+
+</div>
+
+<button type="button" id="addAnotherBook" class="add-book-button">
+  + Add Another Book
+</button>
+
 
         <div style="margin:20px 0;">
           <label for="bookCurrency" style="display:block;font-weight:600;margin-bottom:7px;">Payment Currency *</label>
