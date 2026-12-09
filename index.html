@@ -2314,43 +2314,290 @@ addAnotherBook.addEventListener("click", function () {
 
   </div>
 
-  <div class="card" style="
-    margin-top:30px;
-    padding:25px;
-    border-left:5px solid #00776E;
-  ">
-    <h3 style="color:#00776E;margin-bottom:12px;">
-      Ways to Contribute
-    </h3>
+ 
+<div class="card" style="
+  margin-top:30px;
+  padding:25px;
+  border-left:5px solid #00776E;
+">
+  <h3 style="color:#00776E;margin-bottom:12px;">
+    Make a Financial Contribution
+  </h3>
 
-    <p style="line-height:1.8;">
-      You can make a direct financial contribution using the available
-      payment methods, or discuss sponsorships, institutional
-      partnerships, and other forms of collaboration.
-    </p>
+  <p style="line-height:1.8;">
+    Choose what you would like to support, enter your contribution
+    amount, and select your preferred payment method. Contributions
+    will be acknowledged after payment verification.
+  </p>
 
-    <p style="line-height:1.8;margin-top:12px;">
-      For sponsorships and partnerships, we welcome a conversation
-      about the project, its objectives, and possible arrangements
-      before any commitment is made.
-    </p>
+  <form id="supportForm"
+    action="https://formsubmit.co/iyasuangani@gmail.com"
+    method="POST">
 
-    <div style="margin-top:20px;">
-      <a href="#appointments" style="
-        display:inline-block;
-        background:#00776E;
-        color:#FFFFFF;
-        padding:13px 22px;
-        border-radius:7px;
-        text-decoration:none;
-        font-weight:700;
-      ">
-        Discuss Sponsorship or Partnership →
-      </a>
+    <input type="hidden" name="_subject" value="New Support Contribution - Iyasu Angani Dereja">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" id="supportAccountDetails" name="Payment Account Details">
+
+    <div style="margin:18px 0;">
+      <label for="supportCategory" style="display:block;font-weight:600;margin-bottom:7px;">Support Category *</label>
+      <select id="supportCategory" name="Support Category" required style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
+        <option value="">Choose a category</option>
+        <option value="Book Projects">Book Projects</option>
+        <option value="Media Projects">Media Projects</option>
+        <option value="General Support">General Support</option>
+      </select>
     </div>
-  </div>
-</section>
 
+    <div style="margin:18px 0;">
+      <label for="supportProject" style="display:block;font-weight:600;margin-bottom:7px;">Specific Book / Project (optional)</label>
+      <input id="supportProject" name="Specific Book or Project" type="text" placeholder="e.g. ሽመንዳ Volume II, a HaMedia program, or another project" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;">
+      <div style="margin-bottom:18px;">
+        <label for="supportAmount" style="display:block;font-weight:600;margin-bottom:7px;">Contribution Amount *</label>
+        <input id="supportAmount" name="Contribution Amount" type="number" min="1" step="any" required placeholder="Enter amount" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label for="supportCurrency" style="display:block;font-weight:600;margin-bottom:7px;">Currency *</label>
+        <select id="supportCurrency" name="Currency" required style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;background:#FFFFFF;">
+          <option value="">Select currency</option>
+          <option value="ETB">ETB</option>
+          <option value="USD">USD</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="color:#00776E;margin:20px 0 12px;">Payment Method</h3>
+
+    <div id="supportPaymentOptions" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+      <label class="book-payment-option" data-currency="ETB">
+        <input type="radio" name="Support Payment Method" value="Telebirr">
+        <img src="https://logo.et/logos/telebirr/telebirr-logo-495.png" alt="Telebirr">
+        <span>Telebirr</span>
+      </label>
+
+      <label class="book-payment-option" data-currency="ETB">
+        <input type="radio" name="Support Payment Method" value="Commercial Bank of Ethiopia">
+        <img src="https://logo.et/logos/commercial-bank-of-ethiopia/commercial-bank-of-ethiopia-logo-512.png" alt="CBE">
+        <span>Commercial Bank of Ethiopia</span>
+      </label>
+
+      <label class="book-payment-option" data-currency="ETB">
+        <input type="radio" name="Support Payment Method" value="Bank of Abyssinia (ETB)">
+        <img src="https://logo.et/logos/bank-of-abyssinia/bank-of-abyssinia-logo.svg" alt="Bank of Abyssinia">
+        <span>Bank of Abyssinia (ETB)</span>
+      </label>
+
+      <label class="book-payment-option" data-currency="ETB">
+        <input type="radio" name="Support Payment Method" value="Zemen Bank">
+        <img src="https://logo.et/logos/zemen-bank/zemen-bank-logo.svg" alt="Zemen Bank">
+        <span>Zemen Bank</span>
+      </label>
+
+      <label class="book-payment-option" data-currency="USD">
+        <input type="radio" name="Support Payment Method" value="Bank of Abyssinia (USD)">
+        <img src="https://logo.et/logos/bank-of-abyssinia/bank-of-abyssinia-logo.svg" alt="Bank of Abyssinia">
+        <span>Bank of Abyssinia (USD)</span>
+      </label>
+    </div>
+
+    <div id="supportPaymentDetails" hidden style="margin-top:20px;padding:18px;border-left:4px solid #00776E;border-radius:8px;background:#F3F5F5;">
+      <strong style="color:#00776E;">Payment Account Details</strong>
+      <p>Account number: <strong id="supportAccountNumber"></strong></p>
+      <p>Account holder: <strong id="supportAccountHolder"></strong></p>
+
+      <div style="margin-top:18px;">
+        <label for="supportReference" style="display:block;font-weight:600;margin-bottom:7px;">Transaction Reference *</label>
+        <input id="supportReference" name="Transaction Reference" type="text" required disabled placeholder="Enter your transaction reference" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      </div>
+
+      <div style="margin-top:15px;">
+        <label for="supportPaymentDate" style="display:block;font-weight:600;margin-bottom:7px;">Payment Date (optional)</label>
+        <input id="supportPaymentDate" name="Payment Date" type="date" disabled style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      </div>
+
+      <div style="margin-top:15px;">
+        <label for="supportPayerName" style="display:block;font-weight:600;margin-bottom:7px;">Payer's Name (optional)</label>
+        <input id="supportPayerName" name="Payer Name" type="text" disabled placeholder="Name of the person who made the payment" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      </div>
+    </div>
+
+    <h3 style="color:#00776E;margin:28px 0 12px;">Contributor Information</h3>
+
+    <div style="margin-bottom:18px;">
+      <label for="supportName" style="display:block;font-weight:600;margin-bottom:7px;">Full Name *</label>
+      <input id="supportName" name="Contributor Name" type="text" required placeholder="Enter your full name" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+      <div style="margin-bottom:18px;">
+        <label for="supportEmail" style="display:block;font-weight:600;margin-bottom:7px;">Email Address *</label>
+        <input id="supportEmail" name="Email Address" type="email" required placeholder="your@email.com" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      </div>
+      <div style="margin-bottom:18px;">
+        <label for="supportPhone" style="display:block;font-weight:600;margin-bottom:7px;">Telephone / WhatsApp</label>
+        <input id="supportPhone" name="Telephone / WhatsApp" type="tel" placeholder="Include country code" style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;">
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label for="supportMessage" style="display:block;font-weight:600;margin-bottom:7px;">Additional Message (optional)</label>
+      <textarea id="supportMessage" name="Additional Message" rows="3" placeholder="Any message or instructions about your contribution..." style="width:100%;padding:12px;border:1px solid #C7D5D3;border-radius:7px;resize:vertical;"></textarea>
+    </div>
+
+    <button type="submit" style="background:#00776E;color:#FFFFFF;border:none;padding:13px 25px;border-radius:7px;font-weight:700;font-size:1rem;cursor:pointer;">
+      Submit Contribution Details →
+    </button>
+  </form>
+
+  <p style="font-size:.9rem;color:#536B68;line-height:1.8;margin-top:18px;">
+    After submitting your details, please send your payment receipt
+    through Telegram and include your transaction reference. Contributions
+    are acknowledged after manual payment verification.
+  </p>
+
+  <p>
+    <a href="https://t.me/iyaseppid" target="_blank" rel="noopener" style="color:#00776E;font-weight:700;">
+      Send Payment Receipt via Telegram ↗
+    </a>
+  </p>
+</div>
+
+<div class="card" style="
+  margin-top:24px;
+  padding:25px;
+  border-left:5px solid #00776E;
+">
+  <h3 style="color:#00776E;margin-bottom:12px;">
+    Sponsorships &amp; Partnerships
+  </h3>
+  <p style="line-height:1.8;">
+    Interested in sponsoring a program, supporting a project with
+    equipment or resources, or establishing an institutional partnership?
+    Let's discuss the objectives, scope, and arrangements together.
+  </p>
+  <a href="#appointments" style="
+    display:inline-block;
+    margin-top:12px;
+    background:#00776E;
+    color:#FFFFFF;
+    padding:12px 20px;
+    border-radius:7px;
+    text-decoration:none;
+    font-weight:700;
+  ">Discuss Sponsorship or Partnership →</a>
+</div>
+
+<script>
+(function () {
+  const form = document.getElementById("supportForm");
+  if (!form) return;
+
+  const currency = document.getElementById("supportCurrency");
+  const options = form.querySelectorAll("#supportPaymentOptions .book-payment-option");
+  const details = document.getElementById("supportPaymentDetails");
+  const accountNumber = document.getElementById("supportAccountNumber");
+  const accountHolder = document.getElementById("supportAccountHolder");
+  const accountField = document.getElementById("supportAccountDetails");
+  const reference = document.getElementById("supportReference");
+  const paymentDate = document.getElementById("supportPaymentDate");
+  const payerName = document.getElementById("supportPayerName");
+
+  const accounts = {
+    "Telebirr": ["0910869263", "Iyasu Angani"],
+    "Commercial Bank of Ethiopia": ["1000037407139", "Dr-Iyasu Angani Dereja"],
+    "Bank of Abyssinia (ETB)": ["110861745", "Iyasu Angani Dereja"],
+    "Zemen Bank": ["1721111182107015", "Iyasu Angani Dereja"],
+    "Bank of Abyssinia (USD)": ["242666526", "Iyasu Angani Dereja"]
+  };
+
+  function resetPayment() {
+    details.hidden = true;
+    accountNumber.textContent = "";
+    accountHolder.textContent = "";
+    accountField.value = "";
+
+    reference.value = "";
+    reference.disabled = true;
+    reference.required = false;
+
+    paymentDate.value = "";
+    paymentDate.disabled = true;
+
+    payerName.value = "";
+    payerName.disabled = true;
+  }
+
+  function filterPaymentMethods() {
+    const selectedCurrency = currency.value;
+
+    resetPayment();
+
+    options.forEach(option => {
+      const radio = option.querySelector("input");
+      const visible = option.dataset.currency === selectedCurrency;
+
+      option.style.display = visible ? "flex" : "none";
+      radio.disabled = !visible;
+      radio.required = visible;
+      radio.checked = false;
+
+      option.style.borderColor = "#C7D5D3";
+      option.style.background = "#FFFFFF";
+    });
+  }
+
+  options.forEach(option => {
+    const radio = option.querySelector("input");
+
+    radio.addEventListener("change", function () {
+      const account = accounts[this.value];
+      if (!account) return;
+
+      accountNumber.textContent = account[0];
+      accountHolder.textContent = account[1];
+
+      accountField.value =
+        this.value +
+        " | Account: " + account[0] +
+        " | Account holder: " + account[1];
+
+      details.hidden = false;
+
+      reference.disabled = false;
+      reference.required = true;
+
+      paymentDate.disabled = false;
+      payerName.disabled = false;
+
+      options.forEach(item => {
+        const selected = item.querySelector("input").checked;
+
+        item.style.borderColor = selected ? "#00776E" : "#C7D5D3";
+        item.style.background = selected ? "#E8F8F6" : "#FFFFFF";
+      });
+    });
+  });
+
+  currency.addEventListener("change", filterPaymentMethods);
+
+  form.addEventListener("submit", function (event) {
+    const selectedPayment =
+      form.querySelector('input[name="Support Payment Method"]:checked');
+
+    if (!selectedPayment || !accountField.value || !reference.value.trim()) {
+      event.preventDefault();
+      alert("Please select a payment method and enter your transaction reference.");
+      return;
+    }
+  });
+
+  filterPaymentMethods();
+})();
+</script>
+</section>
 
 <section id="biography" style="
   padding:36px 30px;
