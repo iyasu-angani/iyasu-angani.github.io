@@ -904,6 +904,25 @@ summary:focus-visible {
   accent-color: #00776E;
   flex-shrink: 0;
 }
+
+@media (max-width: 600px) {
+  footer .footer-action-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  footer .footer-action-row > div:first-child {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  footer .footer-social-links {
+    width: 100%;
+    justify-content: flex-end !important;
+  }
+}
+
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -2898,13 +2917,13 @@ addAnotherBook.addEventListener("click", function () {
       Wisdom, professionalism, and inheritance.
     </p>
 
-    <div style="border-top:1px solid #A6FFF955;border-bottom:1px solid #A6FFF955;margin-top:20px;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
+    <div class="footer-action-row" style="border-top:1px solid #A6FFF955;border-bottom:1px solid #A6FFF955;margin-top:20px;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;">
       <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
         <a href="#support" style="color:#FFFFFF;text-decoration:none;font-weight:600;">Support</a>
         <a href="#appointments" style="color:#FFFFFF;text-decoration:none;font-weight:600;">Make an Appointment</a>
       </div>
 
-      <div aria-label="Social media links" style="display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;">
+      <div class="footer-social-links" aria-label="Social media links" style="display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap;">
         <a href="https://youtube.com/@hamedia-eth" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" style="color:#A6FFF9;text-decoration:none;font-size:1.15rem;font-weight:700;">▶</a>
         <a href="https://tiktok.com/@hamedia_eth" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" style="color:#A6FFF9;text-decoration:none;font-size:1.25rem;">♪</a>
         <a href="https://t.me/iyaseppid" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" style="color:#A6FFF9;text-decoration:none;font-size:1.2rem;">➤</a>
