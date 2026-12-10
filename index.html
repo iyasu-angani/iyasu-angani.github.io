@@ -1355,8 +1355,8 @@ addAnotherBook.addEventListener("click", function () {
       const input = document.getElementById(this.dataset.quantityFor);
       const step = Number(this.dataset.step);
       const current = Math.max(0, Number(input.value) || 0);
-      input.value = step > 0 && current === 0
-        ? 2
+      input.value = step > 0
+        ? current + 2
         : Math.max(0, current + step);
       updateSummary();
     });
