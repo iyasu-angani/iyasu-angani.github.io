@@ -1165,7 +1165,7 @@ summary:focus-visible {
     <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="-1" aria-label="Remove one copy">−</button>
-      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="" placeholder="—" inputmode="numeric">
+      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="1" aria-label="Add one copy">+</button>
     </div>
   </div>
@@ -1176,7 +1176,7 @@ summary:focus-visible {
     <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="-1" aria-label="Remove one copy">−</button>
-      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="" placeholder="—" inputmode="numeric">
+      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="1" aria-label="Add one copy">+</button>
     </div>
   </div>
@@ -1356,7 +1356,7 @@ addAnotherBook.addEventListener("click", function () {
       const step = Number(this.dataset.step);
       const current = Math.max(0, Number(input.value) || 0);
       input.value = step > 0 && current === 0
-        ? 1
+        ? 2
         : Math.max(0, current + step);
       updateSummary();
     });
