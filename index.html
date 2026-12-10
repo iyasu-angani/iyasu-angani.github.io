@@ -983,8 +983,8 @@ summary:focus-visible {
         <details class="nav-dropdown">
           <summary>Connect</summary>
           <div class="dropdown-menu">
-            <a href="#appointmentForm">Request an Appointment</a>
-            <a href="#supportForm">Support &amp; Contributions</a>
+            <a href="#appointments">Request an Appointment</a>
+            <a href="#support">Support &amp; Contributions</a>
             <a href="#contact">Contact &amp; Social Media</a>
           </div>
         </details>
@@ -1165,7 +1165,7 @@ summary:focus-visible {
     <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="-1" aria-label="Remove one copy">−</button>
-      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="" placeholder="—" inputmode="numeric">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="1" aria-label="Add one copy">+</button>
     </div>
   </div>
@@ -1176,7 +1176,7 @@ summary:focus-visible {
     <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="-1" aria-label="Remove one copy">−</button>
-      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="" placeholder="—" inputmode="numeric">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="1" aria-label="Add one copy">+</button>
     </div>
   </div>
@@ -2227,24 +2227,6 @@ addAnotherBook.addEventListener("click", function () {
 
     </div>
 </section>
-<script>
-(function () {
-  const params = new URLSearchParams(window.location.search);
-  const appointment = params.get("appointment");
-  const support = params.get("support");
-  const category = document.getElementById("category");
-  const supportCategory = document.getElementById("supportCategory");
-
-  if (appointment === "sponsorship" && category) {
-    category.value = "Sponsorship & Partnership Discussions";
-  }
-
-  if (support === "books" && supportCategory) {
-    supportCategory.value = "Book Projects";
-    supportCategory.dispatchEvent(new Event("change"));
-  }
-})();
-</script>
 <section id="culture">
     <h2>Cultural &amp; Religious Contributions</h2>
     <p>Iyasu has described long-standing service in the Ethiopian Orthodox Tewahedo Church as a deacon, together with interests in Ge’ez, Guragigna, and Amharic spiritual chant, preaching, liturgical traditions, and the composition of spiritual chants. His cultural interests also include the documentation of Gurague language, names, and traditional knowledge.</p>
@@ -2681,6 +2663,24 @@ addAnotherBook.addEventListener("click", function () {
 })();
 </script>
 </section>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const appointment = params.get("appointment");
+  const support = params.get("support");
+  const category = document.getElementById("category");
+  const supportCategory = document.getElementById("supportCategory");
+
+  if (appointment === "sponsorship" && category) {
+    category.value = "Sponsorship & Partnership Discussions";
+  }
+
+  if (support === "books" && supportCategory) {
+    supportCategory.value = "Book Projects";
+    supportCategory.dispatchEvent(new Event("change"));
+  }
+})();
+</script>
 
 <section id="biography" style="
   padding:36px 30px;
