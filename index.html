@@ -1141,6 +1141,25 @@ summary:focus-visible {
     </a>
   </article>
 
+  <article class="card" style="border-top:4px solid #00776E;">
+    <div style="text-align:center;">
+      <img src="andit-nigat-hoy-placeholder.svg"
+           alt="Temporary cover concept for አንዲት ንጋት ሆይ"
+           style="width:100%;max-width:280px;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.16);">
+    </div>
+    <h3 style="font-size:23px;margin:18px 0 8px;">አንዲት ንጋት ሆይ</h3>
+    <p style="font-weight:600;color:#536B68;">መድበለ ግጥም</p>
+    <p style="line-height:1.8;">A poetry collection by Iyasu Angani Dereja.</p>
+    <p style="font-size:.9rem;color:#536B68;">Author: ኢያሱ አንጋኒ ደረጃ</p>
+    <div style="background:#F3F5F5;border-left:4px solid #00776E;padding:14px;margin-top:18px;border-radius:6px;">
+      <strong>Printed Edition</strong>
+      <p style="margin:6px 0 0;">ETB 610 | USD 4</p>
+    </div>
+    <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">
+      Purchase This Book
+    </a>
+  </article>
+
 </div>
 
 <!-- BOOKS IN PROGRESS -->
@@ -1186,7 +1205,7 @@ summary:focus-visible {
     <div style="margin-top:40px;border-top:2px solid #A6FFF9;padding-top:28px;">
       <h3 style="color:#00776E;margin-bottom:8px;">Order Your Books</h3>
       <p style="line-height:1.8;margin-bottom:24px;">
-        Select the quantities you would like to order. You can order either title or both together. Shipping costs will be confirmed separately.
+        Select the quantities you would like to order. You can combine any of the available titles. Shipping costs will be confirmed separately.
       </p>
 
       <form id="bookOrderForm" action="https://formsubmit.co/iyasuangani@gmail.com" method="POST">
@@ -1224,7 +1243,7 @@ summary:focus-visible {
     <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="-1" aria-label="Remove one copy">−</button>
-      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
+      <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="1" aria-label="Add one copy">+</button>
     </div>
   </div>
@@ -1235,8 +1254,19 @@ summary:focus-visible {
     <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
     <div class="quantity-control">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="-1" aria-label="Remove one copy">−</button>
-      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
+      <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="1" aria-label="Add one copy">+</button>
+    </div>
+  </div>
+
+  <div class="card" id="poetryBookChoice">
+    <strong>አንዲት ንጋት ሆይ፡ መድበለ ግጥም</strong>
+    <p>ETB 610 | USD 4 per copy</p>
+    <label for="poetryQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
+    <div class="quantity-control">
+      <button type="button" data-quantity-for="poetryQuantity" data-step="-1" aria-label="Remove one copy">−</button>
+      <input id="poetryQuantity" name="Poetry Collection Quantity" type="number" min="0" step="1" value="0" inputmode="numeric">
+      <button type="button" data-quantity-for="poetryQuantity" data-step="1" aria-label="Add one copy">+</button>
     </div>
   </div>
 
@@ -1260,6 +1290,7 @@ summary:focus-visible {
           <h3 style="color:#00776E;margin:0 0 12px;">Order Summary</h3>
           <p>ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): <strong id="shimendaLineTotal">ETB 0 / USD 0</strong></p>
           <p>መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: <strong id="spiritualLineTotal">ETB 0 / USD 0</strong></p>
+          <p>አንዲት ንጋት ሆይ፡ መድበለ ግጥም: <strong id="poetryLineTotal">ETB 0 / USD 0</strong></p>
           <p style="font-size:1.1rem;">Book subtotal: <strong id="bookSubtotal">Select a currency</strong></p>
           <p>Shipping: <strong>Calculated separately</strong></p>
           <p style="color:#536B68;font-size:.9rem;line-height:1.7;">Shipping costs will be communicated and confirmed before payment. The subtotal does not include shipping.</p>
@@ -1357,6 +1388,7 @@ summary:focus-visible {
 
   const shimendaQty = document.getElementById("shimendaQuantity");
   const spiritualQty = document.getElementById("spiritualQuantity");
+  const poetryQty = document.getElementById("poetryQuantity");
   const currency = document.getElementById("bookCurrency");
   const subtotal = document.getElementById("bookSubtotal");
   const subtotalField = document.getElementById("bookSubtotalField");
@@ -1373,14 +1405,16 @@ summary:focus-visible {
   
   const shimendaCard = document.getElementById("shimendaBookChoice");
   const spiritualCard = document.getElementById("spiritualBookChoice");
+  const poetryCard = document.getElementById("poetryBookChoice");
   const addAnotherBook = document.getElementById("addAnotherBook");
+  const bookCards = { shimenda: shimendaCard, spiritual: spiritualCard, poetry: poetryCard };
+  const bookQuantities = { shimenda: shimendaQty, spiritual: spiritualQty, poetry: poetryQty };
 
   function selectBook(book) {
-    shimendaCard.hidden = book === "spiritual";
-    spiritualCard.hidden = book === "shimenda";
-
-    shimendaQty.value = book === "shimenda" ? 2 : 0;
-    spiritualQty.value = book === "spiritual" ? 2 : 0;
+    Object.entries(bookCards).forEach(([key, card]) => {
+      card.hidden = key !== book;
+      bookQuantities[key].value = key === book ? 2 : 0;
+    });
 
     addAnotherBook.hidden = false;
     addAnotherBook.textContent = "+ Add Another Book";
@@ -1395,15 +1429,9 @@ summary:focus-visible {
 
   
 addAnotherBook.addEventListener("click", function () {
-    shimendaCard.hidden = false;
-    spiritualCard.hidden = false;
-
-    if (Number(shimendaQty.value) === 0) {
-      shimendaQty.value = 2;
-    } else if (Number(spiritualQty.value) === 0) {
-      spiritualQty.value = 2;
-    }
-
+    Object.values(bookCards).forEach(card => { card.hidden = false; });
+    const nextBook = Object.values(bookQuantities).find(input => Number(input.value) === 0);
+    if (nextBook) nextBook.value = 2;
     this.hidden = true;
     updateSummary();
   });
@@ -1446,11 +1474,13 @@ addAnotherBook.addEventListener("click", function () {
   function updateSummary() {
     const q1 = Number(shimendaQty.value);
     const q2 = Number(spiritualQty.value);
+    const q3 = Number(poetryQty.value);
     const curr = currency.value;
 
     const valid = Number.isInteger(q1) && q1 >= 0 &&
                   Number.isInteger(q2) && q2 >= 0 &&
-                  (q1 + q2 > 0);
+                  Number.isInteger(q3) && q3 >= 0 &&
+                  (q1 + q2 + q3 > 0);
 
     if (!valid) {
       subtotal.textContent = curr ? "Select at least one copy" : "Select a currency";
@@ -1470,19 +1500,23 @@ addAnotherBook.addEventListener("click", function () {
 
     const p1 = curr === "ETB" ? 1200 : 16;
     const p2 = curr === "ETB" ? 515 : 3;
+    const p3 = curr === "ETB" ? 610 : 4;
     const t1 = q1 * p1;
     const t2 = q2 * p2;
-    const total = t1 + t2;
+    const t3 = q3 * p3;
+    const total = t1 + t2 + t3;
     const format = n => curr + " " + n.toLocaleString("en-US");
 
     document.getElementById("shimendaLineTotal").textContent = format(t1);
     document.getElementById("spiritualLineTotal").textContent = format(t2);
+    document.getElementById("poetryLineTotal").textContent = format(t3);
     subtotal.textContent = format(total);
     subtotalField.value = format(total);
 
     const orderLines = [];
     if (q1 > 0) orderLines.push("ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): " + q1 + " copies × " + format(p1) + " = " + format(t1));
     if (q2 > 0) orderLines.push("መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: " + q2 + " copies × " + format(p2) + " = " + format(t2));
+    if (q3 > 0) orderLines.push("አንዲት ንጋት ሆይ፡ መድበለ ግጥም: " + q3 + " copies × " + format(p3) + " = " + format(t3));
     orderDetailsField.value = orderLines.join("\n") + "\nBook subtotal: " + format(total);
 
     message.textContent = "Your book subtotal is " + format(total) + ". Shipping is separate.";
@@ -1527,7 +1561,7 @@ addAnotherBook.addEventListener("click", function () {
   });
 
   
-  [shimendaQty, spiritualQty].forEach(input => {
+  [shimendaQty, spiritualQty, poetryQty].forEach(input => {
     input.addEventListener("input", updateSummary);
     input.addEventListener("change", updateSummary);
   });
