@@ -839,10 +839,9 @@ summary:focus-visible {
   }
 }
 
-/* Interactive finished-book cards */
+/* Interactive finished-book cards: the book moves, never the card */
 .book-card {
   padding: 18px;
-  transition: transform .22s ease, box-shadow .22s ease;
   position: relative;
   z-index: 1;
 }
@@ -855,6 +854,9 @@ summary:focus-visible {
 .book-card-summary::-webkit-details-marker { display: none; }
 .book-card-summary::marker { content: ""; }
 .book-cover-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
   text-align: center;
   margin-bottom: 16px;
 }
@@ -865,6 +867,9 @@ summary:focus-visible {
   object-fit: contain;
   border-radius: 8px;
   box-shadow: 0 8px 20px rgba(0,0,0,.16);
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform .28s ease, box-shadow .28s ease;
 }
 .book-card-summary h3 {
   font-size: 23px;
@@ -881,6 +886,7 @@ summary:focus-visible {
   color: #163B38;
   font-weight: 700;
   margin: 12px 0 4px;
+  transition: opacity .2s ease, transform .25s ease;
 }
 .book-expand-hint {
   display: inline-block;
@@ -894,47 +900,88 @@ summary:focus-visible {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height .28s ease, opacity .22s ease, margin .22s ease;
+  transition: max-height .3s ease, opacity .22s ease, margin .22s ease;
 }
 .book-card-extra p {
   line-height: 1.75;
   margin: 12px 0;
 }
-.book-metadata, .book-author {
+.book-metadata, .book-author, .book-release-year {
   color: #536B68;
   font-size: .9rem;
 }
 .book-price-tag {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 9px 14px;
-  border-radius: 7px;
+  position: absolute;
+  top: 12px;
+  right: max(4px, calc((100% - 280px) / 2 - 8px));
+  z-index: 2;
+  padding: 10px 13px;
+  border-radius: 3px 3px 8px 8px;
   background: #00776E;
   color: #FFFFFF;
   font-weight: 700;
+  font-size: .88rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: rotate(13deg) translateY(-12px);
+  transform-origin: top center;
+  transition: opacity .2s ease, transform .32s cubic-bezier(.2,.75,.25,1);
+  box-shadow: 0 5px 12px rgba(0,0,0,.2);
 }
-.book-card[open] .book-card-extra,
-.book-card:focus-within .book-card-extra {
+.book-price-tag::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  background: #A6FFF9;
+  top: -10px;
+  left: 50%;
+}
+.book-card.is-expanded .book-card-extra,
+.book-card[open] .book-card-extra {
   max-height: 650px;
   opacity: 1;
   margin-top: 14px;
 }
+.book-card.is-expanded .book-expand-hint,
 .book-card[open] .book-expand-hint { display: none; }
+.book-card.is-expanded .book-cover-wrap img,
+.book-card[open] .book-cover-wrap img {
+  transform: scale(1.035);
+  box-shadow: 0 12px 25px rgba(0,0,0,.2);
+}
+.book-card.is-expanded .book-price-tag,
+.book-card[open] .book-price-tag {
+  opacity: 1;
+  transform: rotate(-3deg) translateY(0);
+}
+.book-card.is-expanded .book-normal-price,
+.book-card[open] .book-normal-price {
+  opacity: 0;
+  transform: translateY(5px);
+}
 @media (hover: hover) and (pointer: fine) {
-  .book-card:not([open]):hover {
-    transform: scale(1.025);
-    box-shadow: 0 12px 28px rgba(0,0,0,.13);
-    z-index: 3;
-  }
-  .book-card:not([open]):hover .book-card-extra {
+  .book-card:hover .book-card-extra {
     max-height: 650px;
     opacity: 1;
     margin-top: 14px;
   }
-  .book-card:not([open]):hover .book-expand-hint { opacity: 0; }
+  .book-card:hover .book-expand-hint { opacity: 0; }
+  .book-card:hover .book-cover-wrap img {
+    transform: scale(1.035);
+    box-shadow: 0 12px 25px rgba(0,0,0,.2);
+  }
+  .book-card:hover .book-price-tag {
+    opacity: 1;
+    transform: rotate(-3deg) translateY(0);
+  }
+  .book-card:hover .book-normal-price {
+    opacity: 0;
+    transform: translateY(5px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .book-card, .book-card-extra { transition: none; }
+  .book-cover-wrap img, .book-normal-price, .book-price-tag, .book-card-extra { transition: none; }
 }
 
 /* Books Area action buttons */
@@ -1192,18 +1239,18 @@ summary:focus-visible {
     <summary class="book-card-summary">
       <div class="book-cover-wrap">
         <img src="gurague-names-cover.jpg" alt="Cover of ሽመንዳ Volume I">
+        <span class="book-price-tag">ETB 1,200 | USD 16</span>
       </div>
       <h3>ሽመንዳ</h3>
       <p class="book-subtitle">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
       <p class="book-volume"><strong>Volume I</strong></p>
       <p class="book-normal-price">ETB 1,200 | USD 16</p>
-      <span class="book-expand-hint">View book details</span>
+      <span class="book-expand-hint">Hover to explore</span>
     </summary>
     <div class="book-card-extra">
       <p>Discover the names, heritage, and cultural identity of the Gurague people through ሽመንዳ.</p>
       <p class="book-metadata">B5 · 236 pages</p>
       <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-      <span class="book-price-tag">ETB 1,200 | USD 16</span>
       <a href="#bookOrderForm" data-select-book="shimenda" class="book-action-button">Purchase This Book</a>
     </div>
   </details>
@@ -1212,17 +1259,18 @@ summary:focus-visible {
     <summary class="book-card-summary">
       <div class="book-cover-wrap">
         <img src="spiritual-journeys-cover.jpg.png" alt="Cover of መንፈሳዊ ጉዞዎች">
+        <span class="book-price-tag">ETB 515 | USD 3</span>
       </div>
       <h3>መንፈሳዊ ጉዞዎች</h3>
       <p class="book-subtitle">በኦርቶዶክሳዊ እይታ</p>
       <p class="book-normal-price">ETB 515 | USD 3</p>
-      <span class="book-expand-hint">View book details</span>
+      <span class="book-expand-hint">Hover to explore</span>
     </summary>
     <div class="book-card-extra">
       <p>A guide to Christian journeys to monasteries, churches, and other sacred places, exploring appropriate dress, personal conduct, respect, and pilgrimage etiquette in the Ethiopian Orthodox tradition.</p>
-      <p class="book-metadata">A5 · 100 pages · 2019 ዓ.ም.</p>
+      <p class="book-metadata">A5 · 100 pages</p>
+      <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
       <p class="book-author">Author: ዲ/ን ኢያሱ አንጋኒ</p>
-      <span class="book-price-tag">ETB 515 | USD 3</span>
       <a href="#bookOrderForm" data-select-book="spiritual" class="book-action-button">Purchase This Book</a>
     </div>
   </details>
@@ -1231,17 +1279,17 @@ summary:focus-visible {
     <summary class="book-card-summary">
       <div class="book-cover-wrap">
         <img src="andit-nigat-hoy-placeholder.svg" alt="Temporary cover concept for አንዲት ንጋት ሆይ">
+        <span class="book-price-tag">ETB 610 | USD 4</span>
       </div>
       <h3>አንዲት ንጋት ሆይ</h3>
       <p class="book-subtitle">መድበለ ግጥም</p>
       <p class="book-normal-price">ETB 610 | USD 4</p>
-      <span class="book-expand-hint">View book details</span>
+      <span class="book-expand-hint">Hover to explore</span>
     </summary>
     <div class="book-card-extra">
       <p>A poetry collection by Iyasu Angani Dereja.</p>
       <p class="book-metadata">121 pages</p>
       <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-      <span class="book-price-tag">ETB 610 | USD 4</span>
       <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">Purchase This Book</a>
     </div>
   </details>
@@ -3176,5 +3224,28 @@ document.querySelectorAll(".main-navlinks a, .collaborate-button")
   });
 </script>
 <script src="language-switch.js"></script>
+<script>
+/* Desktop book cards expand on hover only; touch devices use tap. */
+document.addEventListener('click', function(event) {
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const summary = event.target.closest('.book-card-summary');
+    if (summary) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+}, true);
+
+document.querySelectorAll('.book-card').forEach(function(card) {
+  card.addEventListener('mouseenter', function() {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      card.classList.add('is-expanded');
+    }
+  });
+  card.addEventListener('mouseleave', function() {
+    card.classList.remove('is-expanded');
+  });
+});
+</script>
 </body>
 </html>
