@@ -1430,8 +1430,9 @@ summary:focus-visible {
           <p>መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: <strong id="spiritualLineTotal">ETB 0 / USD 0</strong></p>
           <p>አንዲት ንጋት ሆይ፡ መድበለ ግጥም: <strong id="poetryLineTotal">ETB 0 / USD 0</strong></p>
           <p style="font-size:1.1rem;">Book subtotal: <strong id="bookSubtotal">Select a currency</strong></p>
-          <p>Shipping: <strong>Calculated separately</strong></p>
-          
+          <p id="bookShippingRow">Delivery: <strong id="bookShipping">Enter delivery country</strong></p>
+          <p style="font-size:1.1rem;font-weight:700;">Order total: <strong id="bookGrandTotal">Enter delivery country</strong></p>
+          <p id="internationalDeliveryNote" hidden style="color:#536B68;font-size:.92rem;">The book subtotal does not include delivery charges.</p>
           <p id="bookOrderMessage" role="status" style="color:#00776E;font-weight:600;"></p>
         </div>
 
@@ -1511,9 +1512,6 @@ summary:focus-visible {
         <button type="submit" style="background:#00776E;color:#FFFFFF;border:none;padding:13px 25px;border-radius:7px;font-weight:700;font-size:1rem;cursor:pointer;">Submit Book Order →</button>
       </form>
 
-      <p style="font-size:.9rem;color:#536B68;line-height:1.8;margin-top:18px;">
-        Please confirm the shipping cost and final amount with us before making payment.
-      </p>
       <p><a href="https://t.me/iyaseppid" target="_blank" rel="noopener" style="color:#00776E;font-weight:700;">Send payment receipt via Telegram ↗</a></p>
     </div>
   </div>
@@ -1528,6 +1526,10 @@ summary:focus-visible {
   const spiritualQty = document.getElementById("spiritualQuantity");
   const poetryQty = document.getElementById("poetryQuantity");
   const currency = document.getElementById("bookCurrency");
+  const country = document.getElementById("bookCountry");
+  const shipping = document.getElementById("bookShipping");
+  const grandTotal = document.getElementById("bookGrandTotal");
+  const internationalNote = document.getElementById("internationalDeliveryNote");
   const subtotal = document.getElementById("bookSubtotal");
   const subtotalField = document.getElementById("bookSubtotalField");
   const orderDetailsField = document.getElementById("bookOrderDetailsField");
@@ -1644,6 +1646,12 @@ addAnotherBook.addEventListener("click", function () {
     const t3 = q3 * p3;
     const total = t1 + t2 + t3;
     const format = n => curr + " " + n.toLocaleString("en-US");
+    const destination = country.value.trim().toLowerCase();
+    const isEthiopia = destination === "ethiopia";
+    const bookCount = q1 + q2 + q3;
+    const deliveryETB = isEthiopia ? (bookCount >= 8 ? 400 : 200) : 0;
+    const deliveryAmount = curr === "ETB" ? deliveryETB : deliveryETB / 160;
+    const finalTotal = total + deliveryAmount;
 
     document.getElementById("shimendaLineTotal").textContent = format(t1);
     document.getElementById("spiritualLineTotal").textContent = format(t2);
@@ -1651,13 +1659,37 @@ addAnotherBook.addEventListener("click", function () {
     subtotal.textContent = format(total);
     subtotalField.value = format(total);
 
+    if (!destination) {
+      shipping.textContent = "Enter delivery country";
+      grandTotal.textContent = "Enter delivery country";
+      internationalNote.hidden = true;
+    } else if (isEthiopia) {
+      shipping.textContent = format(deliveryAmount);
+      grandTotal.textContent = format(finalTotal);
+      internationalNote.hidden = true;
+    } else {
+      shipping.textContent = "Not included";
+      grandTotal.textContent = format(total) + " (delivery excluded)";
+      internationalNote.hidden = false;
+    }
+
     const orderLines = [];
     if (q1 > 0) orderLines.push("ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): " + q1 + " copies × " + format(p1) + " = " + format(t1));
     if (q2 > 0) orderLines.push("መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: " + q2 + " copies × " + format(p2) + " = " + format(t2));
     if (q3 > 0) orderLines.push("አንዲት ንጋት ሆይ፡ መድበለ ግጥም: " + q3 + " copies × " + format(p3) + " = " + format(t3));
-    orderDetailsField.value = orderLines.join("\n") + "\nBook subtotal: " + format(total);
+    orderLines.push("Book subtotal: " + format(total));
+    if (destination) {
+      orderLines.push(isEthiopia
+        ? "Domestic delivery: " + format(deliveryAmount) + " | Order total: " + format(finalTotal)
+        : "International delivery: not included; to be arranged separately.");
+    }
+    orderDetailsField.value = orderLines.join("\n");
 
-    message.textContent = "Your book subtotal is " + format(total) + ". Shipping is separate.";
+    message.textContent = isEthiopia && destination
+      ? "Your order total, including domestic delivery, is " + format(finalTotal) + "."
+      : destination
+        ? "Your book subtotal is " + format(total) + ". International delivery is not included."
+        : "Enter your delivery country to see the applicable delivery arrangement.";
     return true;
   }
 
@@ -1706,6 +1738,8 @@ addAnotherBook.addEventListener("click", function () {
 
 
   currency.addEventListener("change", filterPaymentMethods);
+  country.addEventListener("input", updateSummary);
+  country.addEventListener("change", updateSummary);
 
   form.addEventListener("submit", function (event) {
     if (!updateSummary()) {
