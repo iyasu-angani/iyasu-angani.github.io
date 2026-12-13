@@ -1245,7 +1245,6 @@ summary:focus-visible {
       <p class="book-subtitle">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
       <p class="book-volume"><strong>Volume I</strong></p>
       <p class="book-normal-price">ETB 1,200 | USD 16</p>
-      <span class="book-expand-hint">Hover to explore</span>
     </summary>
     <div class="book-card-extra">
       <p>Discover the names, heritage, and cultural identity of the Gurague people through ሽመንዳ.</p>
@@ -3227,9 +3226,12 @@ document.querySelectorAll(".main-navlinks a, .collaborate-button")
 </script>
 <script src="language-switch.js"></script>
 <script>
-/* Desktop book cards expand on hover only; touch devices use tap. */
+/* Desktop: open details on hover and close on release.
+   Touch devices retain the native tap-to-expand behavior. */
+const bookHoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+
 document.addEventListener('click', function(event) {
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (bookHoverQuery.matches) {
     const summary = event.target.closest('.book-card-summary');
     if (summary) {
       event.preventDefault();
@@ -3240,12 +3242,16 @@ document.addEventListener('click', function(event) {
 
 document.querySelectorAll('.book-card').forEach(function(card) {
   card.addEventListener('mouseenter', function() {
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (bookHoverQuery.matches) {
+      card.setAttribute('open', '');
       card.classList.add('is-expanded');
     }
   });
   card.addEventListener('mouseleave', function() {
-    card.classList.remove('is-expanded');
+    if (bookHoverQuery.matches) {
+      card.removeAttribute('open');
+      card.classList.remove('is-expanded');
+    }
   });
 });
 </script>
