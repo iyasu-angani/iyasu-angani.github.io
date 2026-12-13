@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200" viewBox="0 0 800 1200">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4e8"/><stop offset=".42" stop-color="#f9dfbd"/><stop offset=".68" stop-color="#f6a84b"/><stop offset="1" stop-color="#174c4a"/></linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#477c70"/><stop offset="1" stop-color="#163b38"/></linearGradient>
+  <linearGradient id="footer" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00776e"/><stop offset="1" stop-color="#163b38"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="800" height="1200" fill="url(#sky)"/>
+<circle cx="575" cy="625" r="95" fill="#fff2bf" opacity=".7" filter="url(#glow)"/>
+<circle cx="575" cy="625" r="53" fill="#fff6d5"/>
+<path d="M0 670 Q160 610 300 680 T800 660 V1200 H0Z" fill="#8b9f91" opacity=".55"/>
+<path d="M0 735 Q170 650 350 730 T800 700 V1200 H0Z" fill="#456e67" opacity=".85"/>
+<path d="M0 820 Q170 720 340 805 T800 770 V1200 H0Z" fill="url(#ground)"/>
+<path d="M0 930 Q180 840 360 930 T800 890 V1200 H0Z" fill="#163b38"/>
+<g fill="#f3c65d" opacity=".9">
+ <path d="M95 870 q-25 -45 -8 -67 q30 10 8 67 M95 870 q5 -52 36 -57 q10 31 -36 57 M95 870 q-48 -18 -48 -48 q34 -9 48 48"/>
+ <circle cx="95" cy="870" r="12" fill="#8a5a2b"/>
+ <path d="M175 945 q-18 -39 0 -58 q26 14 0 58 M175 945 q7 -42 33 -45 q8 28 -33 45 M175 945 q-39 -12 -41 -38 q28 -10 41 38"/>
+ <circle cx="175" cy="945" r="10" fill="#8a5a2b"/>
+</g>
+<rect x="38" y="38" width="724" height="1124" rx="10" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="2"/>
+<text x="400" y="190" text-anchor="middle" fill="#075e59" font-family="Noto Sans Ethiopic, Nyala, serif" font-size="76" font-weight="700">አንዲት ንጋት ሆይ</text>
+<path d="M190 245 H610" stroke="#00776e" stroke-width="4"/>
+<text x="400" y="310" text-anchor="middle" fill="#075e59" font-family="Noto Sans Ethiopic, Nyala, serif" font-size="48" font-weight="600">መድበለ ግጥም</text>
+<rect x="0" y="1040" width="800" height="160" fill="url(#footer)" opacity=".96"/>
+<path d="M0 1040 Q200 1005 400 1040 T800 1035" fill="none" stroke="#a6fff9" stroke-width="8"/>
+<text x="400" y="1130" text-anchor="middle" fill="#ffffff" font-family="Noto Sans Ethiopic, Nyala, serif" font-size="42" font-weight="600">ኢያሱ አንጋኒ ደረጃ</text>
+</svg>
