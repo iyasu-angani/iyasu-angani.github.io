@@ -1432,7 +1432,7 @@ addAnotherBook.addEventListener("click", function () {
     Object.values(bookCards).forEach(card => { card.hidden = false; });
     const nextBook = Object.values(bookQuantities).find(input => Number(input.value) === 0);
     if (nextBook) nextBook.value = 2;
-    this.hidden = true;
+    this.hidden = !Object.values(bookQuantities).some(input => Number(input.value) === 0);
     updateSummary();
   });
 
