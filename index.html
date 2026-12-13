@@ -841,7 +841,7 @@ summary:focus-visible {
 
 /* Interactive finished-book cards: the book moves, never the card */
 .book-card {
-  padding: 18px;
+  padding: 14px;
   position: relative;
   z-index: 1;
 }
@@ -858,11 +858,11 @@ summary:focus-visible {
   display: inline-block;
   width: 100%;
   text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .book-cover-wrap img {
   width: 100%;
-  max-width: 280px;
+  max-width: 220px;
   height: auto;
   object-fit: contain;
   border-radius: 8px;
@@ -913,28 +913,29 @@ summary:focus-visible {
 .book-price-tag {
   position: absolute;
   top: 12px;
-  right: max(4px, calc((100% - 280px) / 2 - 8px));
+  right: max(4px, calc((100% - 220px) / 2 - 8px));
   z-index: 2;
-  padding: 10px 13px;
-  border-radius: 3px 3px 8px 8px;
-  background: #00776E;
-  color: #FFFFFF;
+  padding: 8px 11px;
+  border: 1px solid #00776E;
+  border-radius: 2px 2px 7px 2px;
+  background: #A6FFF9;
+  color: #163B38;
   font-weight: 700;
-  font-size: .88rem;
+  font-size: .82rem;
   white-space: nowrap;
   opacity: 0;
   transform: rotate(13deg) translateY(-12px);
   transform-origin: top center;
   transition: opacity .2s ease, transform .32s cubic-bezier(.2,.75,.25,1);
-  box-shadow: 0 5px 12px rgba(0,0,0,.2);
+  box-shadow: 0 3px 8px rgba(22,59,56,.16);
 }
 .book-price-tag::before {
   content: "";
   position: absolute;
   width: 2px;
   height: 12px;
-  background: #A6FFF9;
-  top: -10px;
+  background: #00776E;
+  top: -8px;
   left: 50%;
 }
 .book-card.is-expanded .book-card-extra,
@@ -1251,8 +1252,8 @@ summary:focus-visible {
       <p class="book-metadata">B5 · 236 pages</p>
       <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
       <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-      <a href="#bookOrderForm" data-select-book="shimenda" class="book-action-button">Purchase This Book</a>
     </div>
+    <a href="#bookOrderForm" data-select-book="shimenda" class="book-action-button">Purchase This Book</a>
   </details>
 
   <details class="card book-card" style="border-top:4px solid #00776E;">
@@ -1270,8 +1271,8 @@ summary:focus-visible {
       <p class="book-metadata">A5 · 100 pages</p>
       <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
       <p class="book-author">Author: ዲ/ን ኢያሱ አንጋኒ</p>
-      <a href="#bookOrderForm" data-select-book="spiritual" class="book-action-button">Purchase This Book</a>
     </div>
+    <a href="#bookOrderForm" data-select-book="spiritual" class="book-action-button">Purchase This Book</a>
   </details>
 
   <details class="card book-card" style="border-top:4px solid #00776E;">
@@ -1289,8 +1290,8 @@ summary:focus-visible {
       <p class="book-metadata">121 pages</p>
       <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
       <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-      <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">Purchase This Book</a>
     </div>
+    <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">Purchase This Book</a>
   </details>
 
 </div>
@@ -3231,7 +3232,8 @@ const bookHoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 document.addEventListener('click', function(event) {
   if (bookHoverQuery.matches) {
     const summary = event.target.closest('.book-card-summary');
-    if (summary) {
+    const purchaseLink = event.target.closest('.book-action-button');
+    if (summary && !purchaseLink) {
       event.preventDefault();
       event.stopPropagation();
     }
