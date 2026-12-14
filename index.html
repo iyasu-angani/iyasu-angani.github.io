@@ -95,6 +95,7 @@ img {
   min-width: 0;
 }
 
+.hero-video,
 .portrait {
   width: 100%;
   aspect-ratio: 4 / 5;
@@ -104,7 +105,15 @@ img {
   border-radius: 14px;
   box-shadow: 0 20px 48px rgba(0, 0, 0, .28);
   background: #163B38;
+}
+
+.hero-video {
   display: block;
+  max-height: 430px;
+}
+
+.portrait {
+  display: none;
 }
 
 .eyebrow {
@@ -616,6 +625,17 @@ summary:focus-visible {
     padding: 42px 0 52px;
     grid-template-columns: 1fr;
     gap: 26px;
+  }
+
+  .hero-video {
+    display: none;
+  }
+
+  .portrait {
+    display: block;
+    width: min(260px, 76%);
+    justify-self: start;
+    grid-row: 1;
   }
 
   .grid {
@@ -1210,6 +1230,17 @@ summary:focus-visible {
 </p>
 <p><a href="#biography" style="color:#A6FFF9;font-weight:700;">Read more about him →</a></p>
       </div>
+      <video
+        class="hero-video"
+        src="hero_desktop_optimized.mp4"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="metadata"
+        poster="profile.jpg"
+        aria-label="Video portrait of Iyasu Angani Dereja">
+      </video>
       <img class="portrait" src="profile.jpg" alt="Portrait of Iyasu Angani Dereja" loading="eager">
 
     </div>
@@ -3486,6 +3517,38 @@ document.querySelectorAll('.book-card').forEach(function(card) {
 </script>
 
 
+
+<script>
+/* Respect reduced-motion preferences for the desktop hero video. */
+(function() {
+  const video = document.querySelector(".hero-video");
+  if (!video) return;
+
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function applyMotionPreference() {
+    if (motionPreference.matches) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      video.setAttribute("controls", "");
+    } else {
+      video.removeAttribute("controls");
+      video.setAttribute("autoplay", "");
+      const playback = video.play();
+      if (playback && typeof playback.catch === "function") {
+        playback.catch(function() {});
+      }
+    }
+  }
+
+  applyMotionPreference();
+  if (motionPreference.addEventListener) {
+    motionPreference.addEventListener("change", applyMotionPreference);
+  } else if (motionPreference.addListener) {
+    motionPreference.addListener(applyMotionPreference);
+  }
+})();
+</script>
 
 </body>
 </html>
