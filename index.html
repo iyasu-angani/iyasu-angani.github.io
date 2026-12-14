@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Official personal and professional profile of Iyasu Angani Dereja: veterinary medicine professional, entrepreneur, researcher, author, media founder and cultural contributor from Ethiopia.">
   <meta name="author" content="Iyasu Angani Dereja">
-  <meta name="theme-color" content="#142b43">
+  <meta name="theme-color" content="#00776E">
   <title>Iyasu Angani Dereja | ኢያሱ አንጋኒ ደረጃ</title>
  
 <style>
@@ -84,14 +84,15 @@ img {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 270px;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
   align-items: center;
-  gap: 42px;
+  gap: clamp(28px, 5vw, 56px);
   max-width: 100%;
 }
 
 .hero-copy {
   max-width: 760px;
+  min-width: 0;
 }
 
 .portrait,
@@ -99,11 +100,16 @@ img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 25%;
-  border: 5px solid #ffffff30;
-  border-radius: 10px;
-  box-shadow: 0 18px 45px #0005;
+  object-position: center 22%;
+  border: 1px solid rgba(166, 255, 249, .72);
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .28);
+  background: #163B38;
   display: block;
+}
+
+.portrait-video {
+  max-height: 430px;
 }
 
 .eyebrow {
@@ -610,6 +616,13 @@ summary:focus-visible {
    13. MOBILE LAYOUT
 ========================================= */
 
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+    gap: 28px;
+  }
+}
+
 @media (max-width: 700px) {
   .hero {
     padding: 42px 0 52px;
@@ -617,8 +630,9 @@ summary:focus-visible {
     gap: 26px;
   }
 
-  .portrait {
-    width: min(230px, 70%);
+  .portrait,
+  .portrait-video {
+    width: min(260px, 76%);
     justify-self: start;
     grid-row: 1;
   }
@@ -1215,7 +1229,18 @@ summary:focus-visible {
 </p>
 <p><a href="#biography" style="color:#A6FFF9;font-weight:700;">Read more about him →</a></p>
         </div>
-      <video class="portrait-video" autoplay muted loop playsinline preload="metadata" poster="profile.jpg" aria-label="Video portrait of Iyasu Angani Dereja">
+      <video
+        class="portrait-video"
+        src="hero_desktop_optimized.mp4"
+        data-desktop-src="hero_desktop_optimized.mp4"
+        data-mobile-src="hero_mobile_optimized.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="profile.jpg"
+        aria-label="Video portrait of Iyasu Angani Dereja">
         Your browser does not support HTML video.
       </video>
     </div>
@@ -3492,35 +3517,63 @@ document.querySelectorAll('.book-card').forEach(function(card) {
 </script>
 
 <script>
-/* Select the appropriate hero video for the current screen width. */
+/* Keep the hero video source matched to the screen size.
+   Respect reduced-motion preferences and retain the poster as a fallback. */
 (function() {
   const heroVideo = document.querySelector(".portrait-video");
   if (!heroVideo) return;
 
   const mobileQuery = window.matchMedia("(max-width: 700px)");
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function updatePlaybackPreference() {
+    if (reducedMotionQuery.matches) {
+      heroVideo.pause();
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.setAttribute("controls", "");
+    } else {
+      heroVideo.removeAttribute("controls");
+      heroVideo.setAttribute("autoplay", "");
+    }
+  }
 
   function setHeroVideo() {
     const videoFile = mobileQuery.matches
-      ? "hero_mobile_optimized.mp4"
-      : "hero_desktop_optimized.mp4";
-    const currentFile = heroVideo.getAttribute("src");
+      ? heroVideo.dataset.mobileSrc
+      : heroVideo.dataset.desktopSrc;
 
+    if (!videoFile) return;
+
+    const currentFile = heroVideo.getAttribute("src");
     if (currentFile !== videoFile) {
       heroVideo.setAttribute("src", videoFile);
       heroVideo.load();
+    }
+
+    updatePlaybackPreference();
+
+    if (!reducedMotionQuery.matches) {
       const playAttempt = heroVideo.play();
       if (playAttempt && typeof playAttempt.catch === "function") {
-        playAttempt.catch(function() {});
+        playAttempt.catch(function() {
+          /* The poster remains visible if autoplay is unavailable. */
+        });
       }
     }
   }
 
   setHeroVideo();
-  if (mobileQuery.addEventListener) {
-    mobileQuery.addEventListener("change", setHeroVideo);
-  } else {
-    mobileQuery.addListener(setHeroVideo);
-  }
+
+  const listenForChange = function(query, callback) {
+    if (query.addEventListener) {
+      query.addEventListener("change", callback);
+    } else {
+      query.addListener(callback);
+    }
+  };
+
+  listenForChange(mobileQuery, setHeroVideo);
+  listenForChange(reducedMotionQuery, updatePlaybackPreference);
 })();
 </script>
 
