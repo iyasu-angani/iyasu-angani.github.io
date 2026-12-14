@@ -84,7 +84,7 @@ img {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
+  grid-template-columns: 1fr;
   align-items: center;
   gap: clamp(28px, 5vw, 56px);
   max-width: 100%;
@@ -95,8 +95,7 @@ img {
   min-width: 0;
 }
 
-.portrait,
-.portrait-video {
+.portrait {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -106,10 +105,6 @@ img {
   box-shadow: 0 20px 48px rgba(0, 0, 0, .28);
   background: #163B38;
   display: block;
-}
-
-.portrait-video {
-  max-height: 430px;
 }
 
 .eyebrow {
@@ -616,25 +611,11 @@ summary:focus-visible {
    13. MOBILE LAYOUT
 ========================================= */
 
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
-    gap: 28px;
-  }
-}
-
 @media (max-width: 700px) {
   .hero {
     padding: 42px 0 52px;
     grid-template-columns: 1fr;
     gap: 26px;
-  }
-
-  .portrait,
-  .portrait-video {
-    width: min(260px, 76%);
-    justify-self: start;
-    grid-row: 1;
   }
 
   .grid {
@@ -1229,19 +1210,7 @@ summary:focus-visible {
 </p>
 <p><a href="#biography" style="color:#A6FFF9;font-weight:700;">Read more about him →</a></p>
         </div>
-      <video
-        class="portrait-video"
-        src="hero_desktop_optimized.mp4"
-        data-desktop-src="hero_desktop_optimized.mp4"
-        data-mobile-src="hero_mobile_optimized.mp4"
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="profile.jpg"
-        aria-label="Video portrait of Iyasu Angani Dereja">
-        Your browser does not support HTML video.
-      </video>
+
     </div>
 
   </div>
@@ -3515,66 +3484,7 @@ document.querySelectorAll('.book-card').forEach(function(card) {
 });
 </script>
 
-<script>
-/* Keep the hero video source matched to the screen size.
-   Respect reduced-motion preferences and retain the poster as a fallback. */
-(function() {
-  const heroVideo = document.querySelector(".portrait-video");
-  if (!heroVideo) return;
 
-  const mobileQuery = window.matchMedia("(max-width: 700px)");
-  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  function updatePlaybackPreference() {
-    if (reducedMotionQuery.matches) {
-      heroVideo.pause();
-      heroVideo.removeAttribute("autoplay");
-      heroVideo.setAttribute("controls", "");
-    } else {
-      heroVideo.removeAttribute("controls");
-      heroVideo.setAttribute("autoplay", "");
-    }
-  }
-
-  function setHeroVideo() {
-    const videoFile = mobileQuery.matches
-      ? heroVideo.dataset.mobileSrc
-      : heroVideo.dataset.desktopSrc;
-
-    if (!videoFile) return;
-
-    const currentFile = heroVideo.getAttribute("src");
-    if (currentFile !== videoFile) {
-      heroVideo.setAttribute("src", videoFile);
-      heroVideo.load();
-    }
-
-    updatePlaybackPreference();
-
-    if (!reducedMotionQuery.matches) {
-      const playAttempt = heroVideo.play();
-      if (playAttempt && typeof playAttempt.catch === "function") {
-        playAttempt.catch(function() {
-          /* The poster remains visible if autoplay is unavailable. */
-        });
-      }
-    }
-  }
-
-  setHeroVideo();
-
-  const listenForChange = function(query, callback) {
-    if (query.addEventListener) {
-      query.addEventListener("change", callback);
-    } else {
-      query.addListener(callback);
-    }
-  };
-
-  listenForChange(mobileQuery, setHeroVideo);
-  listenForChange(reducedMotionQuery, setHeroVideo);
-})();
-</script>
 
 </body>
 </html>
