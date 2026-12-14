@@ -1234,7 +1234,6 @@ summary:focus-visible {
         src="hero_desktop_optimized.mp4"
         data-desktop-src="hero_desktop_optimized.mp4"
         data-mobile-src="hero_mobile_optimized.mp4"
-        autoplay
         muted
         loop
         playsinline
@@ -3573,7 +3572,7 @@ document.querySelectorAll('.book-card').forEach(function(card) {
   };
 
   listenForChange(mobileQuery, setHeroVideo);
-  listenForChange(reducedMotionQuery, updatePlaybackPreference);
+  listenForChange(reducedMotionQuery, setHeroVideo);
 })();
 </script>
 
