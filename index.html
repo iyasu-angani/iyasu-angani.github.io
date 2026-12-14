@@ -94,7 +94,8 @@ img {
   max-width: 760px;
 }
 
-.portrait {
+.portrait,
+.portrait-video {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -102,6 +103,7 @@ img {
   border: 5px solid #ffffff30;
   border-radius: 10px;
   box-shadow: 0 18px 45px #0005;
+  display: block;
 }
 
 .eyebrow {
@@ -1213,7 +1215,10 @@ summary:focus-visible {
 </p>
 <p><a href="#biography" style="color:#A6FFF9;font-weight:700;">Read more about him →</a></p>
         </div>
-      <img class="portrait" src="profile.jpg" alt="Portrait of Iyasu Angani Dereja">
+      <video class="portrait-video" autoplay muted loop playsinline preload="metadata" poster="profile.jpg" aria-label="Video portrait of Iyasu Angani Dereja">
+        <source src="hero_mobile_optimized.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="hero_desktop_optimized.mp4" type="video/mp4" media="(min-width: 701px)">
+      </video>
     </div>
 
   </div>
