@@ -1216,8 +1216,7 @@ summary:focus-visible {
 <p><a href="#biography" style="color:#A6FFF9;font-weight:700;">Read more about him →</a></p>
         </div>
       <video class="portrait-video" autoplay muted loop playsinline preload="metadata" poster="profile.jpg" aria-label="Video portrait of Iyasu Angani Dereja">
-        <source src="hero_mobile_optimized.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="hero_desktop_optimized.mp4" type="video/mp4" media="(min-width: 701px)">
+        Your browser does not support HTML video.
       </video>
     </div>
 
@@ -3491,5 +3490,39 @@ document.querySelectorAll('.book-card').forEach(function(card) {
   });
 });
 </script>
+
+<script>
+/* Select the appropriate hero video for the current screen width. */
+(function() {
+  const heroVideo = document.querySelector(".portrait-video");
+  if (!heroVideo) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 700px)");
+
+  function setHeroVideo() {
+    const videoFile = mobileQuery.matches
+      ? "hero_mobile_optimized.mp4"
+      : "hero_desktop_optimized.mp4";
+    const currentFile = heroVideo.getAttribute("src");
+
+    if (currentFile !== videoFile) {
+      heroVideo.setAttribute("src", videoFile);
+      heroVideo.load();
+      const playAttempt = heroVideo.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(function() {});
+      }
+    }
+  }
+
+  setHeroVideo();
+  if (mobileQuery.addEventListener) {
+    mobileQuery.addEventListener("change", setHeroVideo);
+  } else {
+    mobileQuery.addListener(setHeroVideo);
+  }
+})();
+</script>
+
 </body>
 </html>
