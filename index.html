@@ -582,6 +582,78 @@ li {
   color: var(--ink);
 }
 
+/* Biography portrait and text layout */
+.biography-section {
+  padding: 36px 30px;
+  background: #FFFFFF;
+  border-left: 5px solid #00776E;
+  border-radius: 10px;
+  margin: 36px 0 0;
+  box-shadow: 0 5px 20px rgba(22,59,56,0.07);
+}
+.biography-title {
+  color: #00776E;
+  margin-bottom: 26px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #A6FFF9;
+}
+.biography-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.8fr);
+  gap: 32px;
+  align-items: start;
+}
+.biography-portrait-wrap {
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto;
+}
+.biography-portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(22,59,56,.14);
+}
+.biography-content h3 {
+  margin-top: 0;
+}
+.biography-content p {
+  margin-top: 6px;
+}
+.biography-action {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #DCE8E6;
+}
+.biography-action p {
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.biography-button {
+  display: inline-block;
+  background: #00776E;
+  color: #FFFFFF;
+  padding: 12px 21px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .biography-section {
+    padding: 30px 18px;
+  }
+  .biography-layout {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .biography-portrait-wrap {
+    max-width: 360px;
+  }
+}
+ 
 /* =========================================
    10. FOOTER
 ========================================= */
@@ -3314,112 +3386,94 @@ addAnotherBook.addEventListener("click", function () {
     <p>Preservation of the Gurague language, documentation of names, and the safeguarding of traditional knowledge.</p>
   </section>
 
-<section id="biography" style="
-  padding:36px 30px;
-  background:#FFFFFF;
-  border-left:5px solid #00776E;
-  border-radius:10px;
-  margin:36px 0 0;
-  box-shadow:0 5px 20px rgba(22,59,56,0.07);
-">
-  <h2 style="
-    color:#00776E;
-    margin-bottom:22px;
-    padding-bottom:12px;
-    border-bottom:2px solid #A6FFF9;
-  ">Biography</h2>
+<section id="biography" class="biography-section">
+  <h2 class="biography-title">Biography</h2>
 
-  <h3>Professional Profile</h3>
-  <p>
-    Iyasu Angani Dereja is an Ethiopian multidisciplinary professional,
-    academic, entrepreneur, researcher, author, media founder, and
-    cultural contributor originally from Gurague, Ethiopia. His work
-    brings together veterinary and biomedical sciences, agricultural
-    regulation, business and project management, entrepreneurship,
-    media development, creative industries, and cultural heritage.
-    He is particularly interested in connecting professional knowledge
-    with community development, education, and the preservation of
-    Ethiopian cultural traditions.
-  </p>
+  <div class="biography-layout">
+    <div class="biography-portrait-wrap">
+      <img src="profile.jpg" alt="Portrait of Iyasu Angani Dereja" class="biography-portrait">
+    </div>
 
-  <h3>Education</h3>
-  <p>
-    His academic background spans several disciplines. He holds a
-    Doctor of Veterinary Medicine (DVM) degree from Wollo University,
-    a Bachelor of Arts in Management from Principals College of Health
-    &amp; Business, where he graduated with "Very Great Distinction,"
-    and a Master of Business Administration (MBA) in Project
-    Management from Alpha University College. He is currently pursuing
-    a BTH in Theology at Saint Trinity University.
-  </p>
+    <div class="biography-content">
+      <h3>Professional Profile</h3>
+      <p>
+        Iyasu Angani Dereja is an Ethiopian multidisciplinary professional,
+        academic, entrepreneur, researcher, author, media founder, and
+        cultural contributor originally from Gurague, Ethiopia. His work
+        brings together veterinary and biomedical sciences, agricultural
+        regulation, business and project management, entrepreneurship,
+        media development, creative industries, and cultural heritage.
+        He is particularly interested in connecting professional knowledge
+        with community development, education, and the preservation of
+        Ethiopian cultural traditions.
+      </p>
 
-  <h3>Professional Experience &amp; Entrepreneurship</h3>
-  <p>
-    Iyasu works as a Drug Inspector at the Ethiopian Agricultural
-    Authority. His previous professional experience includes serving
-    as a Biological Analyst at the Authority's Animal Products,
-    Veterinary Drug and Feed Quality Assessment Center; General
-    Manager of Halos Childcare S.C.;
-  </p>
-  <p>
-    His entrepreneurial activities include founding and managing
-    HaMedia Ethiopia, a digital media platform with a presence across
-    major social media channels, and founding Zore Designers, a
-    creative initiative engaged in graphic design, composition,
-    video production, and consultancy.
-  </p>
+      <h3>Education</h3>
+      <p>
+        His academic background spans several disciplines. He holds a
+        Doctor of Veterinary Medicine (DVM) degree from Wollo University,
+        a Bachelor of Arts in Management from Principals College of Health
+        &amp; Business, where he graduated with "Very Great Distinction,"
+        and a Master of Business Administration (MBA) in Project
+        Management from Alpha University College. He is currently pursuing
+        a BTH in Theology at Saint Trinity University.
+      </p>
 
-  <h3>Research, Writing &amp; Cultural Documentation</h3>
-  <p>
-    His research and writing interests include veterinary science,
-    public health, traditional knowledge, and Ethiopian cultural
-    heritage. His work has addressed subjects such as infectious
-    coryza in backyard poultry, baby care traditions among the
-    Gurage, and veterinary vaccine development. He is also working
-    on a three-volume study of Gurague names and heritage, known
-    as ሽመንዳ, as well as a book on Orthodox homiletics.
-  </p>
+      <h3>Professional Experience &amp; Entrepreneurship</h3>
+      <p>
+        Iyasu works as a Drug Inspector at the Ethiopian Agricultural
+        Authority. His previous professional experience includes serving
+        as a Biological Analyst at the Authority's Animal Products,
+        Veterinary Drug and Feed Quality Assessment Center and as General
+        Manager of Halos Childcare S.C.
+      </p>
+      <p>
+        His entrepreneurial activities include founding and managing
+        HaMedia Ethiopia, a digital media platform with a presence across
+        major social media channels, and founding Zore Designers, a
+        creative initiative engaged in graphic design, composition,
+        video production, and consultancy.
+      </p>
 
-  <h3>Religious Contributions</h3>
-  <p>
-    Iyasu is a deacon in the Ethiopian Orthodox Tewahedo Church,
-    having served in this capacity since 1998 Ethiopian Calendar.
-    He is also a spiritual singer and chanter, sermon preacher,
-    and composer of spiritual chants. His contributions include
-    singing in Guraguina, Amharic, and Ge'ez, composing chants
-    for other Orthodox singers, and promoting the appreciation
-    of liturgical traditions and spiritual heritage.
-  </p>
+      <h3>Research, Writing &amp; Cultural Documentation</h3>
+      <p>
+        His research and writing interests include veterinary science,
+        public health, traditional knowledge, and Ethiopian cultural
+        heritage. His work has addressed subjects such as infectious
+        coryza in backyard poultry, baby care traditions among the
+        Gurage, and veterinary vaccine development. He is also working
+        on a three-volume study of Gurague names and heritage, known
+        as ሽመንዳ, as well as a book on Orthodox homiletics.
+      </p>
 
-  <h3>Languages</h3>
-  <p>
-    He is a native speaker of Amharic and Guraguina and is fluent
-    in English. He also has fluent reading and liturgical ability
-    in Ge'ez, a language central to the Ethiopian Orthodox
-    Tewahedo Church's religious and literary traditions.
-  </p>
-<div style="
-  margin-top:28px;
-  padding-top:20px;
-  border-top:1px solid #DCE8E6;
-">
-  <p style="line-height:1.8;margin-bottom:12px;">
-    Interested in working together, discussing a project,
-    or arranging a meeting?
-  </p>
+      <h3>Religious Contributions</h3>
+      <p>
+        Iyasu is a deacon in the Ethiopian Orthodox Tewahedo Church,
+        having served in this capacity since 1998 Ethiopian Calendar.
+        He is also a spiritual singer and chanter, sermon preacher,
+        and composer of spiritual chants. His contributions include
+        singing in Guraguina, Amharic, and Ge'ez, composing chants
+        for other Orthodox singers, and promoting the appreciation
+        of liturgical traditions and spiritual heritage.
+      </p>
 
-  <a href="#appointments" style="
-    display:inline-block;
-    background:#00776E;
-    color:#FFFFFF;
-    padding:12px 21px;
-    border-radius:7px;
-    text-decoration:none;
-    font-weight:700;
-  ">
-    Request an Appointment →
-  </a>
-</div>
+      <h3>Languages</h3>
+      <p>
+        He is a native speaker of Amharic and Guraguina and is fluent
+        in English. He also has fluent reading and liturgical ability
+        in Ge'ez, a language central to the Ethiopian Orthodox
+        Tewahedo Church's religious and literary traditions.
+      </p>
+
+      <div class="biography-action">
+        <p>
+          Interested in working together, discussing a project,
+          or arranging a meeting?
+        </p>
+        <a href="#appointments" class="biography-button">Request an Appointment →</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
