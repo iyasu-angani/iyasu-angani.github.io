@@ -298,9 +298,9 @@ img {
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: center;
-  gap: 19px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
   position: relative;
   z-index: 21;
   overflow: visible;
@@ -311,9 +311,9 @@ img {
   font-family: 'Montserrat', sans-serif;
   color: var(--white);
   text-decoration: none;
-  font-size: .85rem;
+  font-size: .76rem;
   font-weight: 600;
-  letter-spacing: .04em;
+  letter-spacing: .035em;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -717,18 +717,28 @@ summary:focus-visible {
    12. TABLET LAYOUT
 ========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) and (min-width: 701px) {
   .primary-nav {
-    justify-content: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 14px;
   }
 
   .primary-nav .brand {
-    width: 100%;
-    text-align: center;
+    width: auto;
+    text-align: left;
   }
 
   .main-navlinks {
+    order: 3;
+    flex-basis: 100%;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .collaborate-button {
+    order: 2;
   }
 }
 
@@ -1317,17 +1327,12 @@ summary:focus-visible {
 </button>
 
 <div class="main-navlinks" id="main-navigation">
-        <details class="nav-dropdown">
-          <summary>About</summary>
-          <div class="dropdown-menu">
-            <a href="#biography">Biography</a>
-            <a href="#education">Education</a>
-            <a href="#career">Professional Experience</a>
-            <a href="#publications">Research &amp; Publications</a>
-            <a href="#media">Public Engagement</a>
-            <a href="#culture">Religious Contributions</a>
-          </div>
-        </details>
+        <a href="#biography">Biography</a>
+        <a href="#education">Education</a>
+        <a href="#career">Professional Experience</a>
+        <a href="#publications">Research &amp; Publications</a>
+        <a href="#media">Public Engagement</a>
+        <a href="#culture">Religious Contributions</a>
       </div>
 
       <a class="collaborate-button" href="index.html#appointments">
