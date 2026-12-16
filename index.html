@@ -1427,12 +1427,13 @@ summary:focus-visible {
 .book-reference-delivery-title svg{width:39px;height:39px;fill:#00776E;stroke:#00776E;stroke-width:1.5;stroke-linejoin:round;flex:0 0 auto}
 .book-reference-delivery-copy{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.65;color:#172d27;margin:0 0 18px 52px;padding-bottom:18px;border-bottom:1px solid #d4e5e3}
 .book-reference-reader{margin-top:17px;padding-top:13px;border-top:1px solid #d4e5e3}
-.book-reference-reader h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#163B38;font:700 1rem system-ui,-apple-system,"Segoe UI",sans-serif}
-.book-reference-reader h4 svg{width:21px;height:21px;fill:none;stroke:#00776E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.book-reference-reader-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;color:#00776E;text-decoration:none;font-size:.9rem;font-weight:650;border-bottom:1px solid #edf3f2;transition:color .18s ease,padding .18s ease}
-.book-reference-reader-link:last-child{border-bottom:0}
-.book-reference-reader-link:hover{color:#163B38;padding-left:4px}
-.book-reference-reader-link span{font-size:1.05rem}
+.book-reference-reader h4{margin:0 0 9px;color:#163B38;font:700 1rem system-ui,-apple-system,"Segoe UI",sans-serif}
+.book-reference-reader-control{position:relative;display:flex;align-items:center;min-height:43px;border:1px solid #c8ddda;border-radius:7px;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
+.book-reference-reader-control:focus-within{border-color:#00776E;box-shadow:0 0 0 3px rgba(0,119,110,.10)}
+.book-reference-reader-icon{position:absolute;left:11px;width:25px;height:25px;fill:none;stroke:#00776E;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.book-reference-reader-select{width:100%;min-height:41px;padding:8px 35px 8px 46px;border:0;border-radius:7px;outline:0;background:transparent;color:#163B38;font:600 .9rem system-ui,-apple-system,"Segoe UI",sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
+.book-reference-reader-select:focus{outline:0}
+.book-reference-reader-chevron{position:absolute;right:12px;width:15px;height:15px;fill:none;stroke:#00776E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 
 @media(max-width:1050px){.book-reference-card{grid-template-columns:minmax(170px,25%) minmax(0,1fr) minmax(220px,25%);gap:18px;padding:18px}.book-reference-purchase{padding-left:20px}.book-reference-description{font-size:1rem}.book-reference-features{gap:10px;padding:11px}.book-reference-features span{font-size:.94rem}}
 @media(max-width:760px){.books-heading{gap:14px}.books-heading-icon{width:64px;height:64px;flex-basis:64px}.book-reference-card{grid-template-columns:minmax(130px,34%) minmax(0,1fr);gap:18px}.book-reference-purchase{grid-column:1/-1;border-left:0;border-top:2px solid #b7ddda;padding:18px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}.book-reference-buy{grid-column:1/-1;min-height:62px}.book-reference-delivery-title{margin:18px 0 6px}.book-reference-delivery-copy{margin:0 0 12px 0;padding:0;border:0}.book-reference-reader{grid-column:1/-1;margin-top:12px}.book-reference-description{margin:14px 0}.book-reference-features{margin-top:12px}}
@@ -1794,11 +1795,23 @@ summary:focus-visible {
           <a href="#bookOrderForm" data-select-book="shimenda" class="book-reference-buy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8M12 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg>Buy This Book</a>
           <div class="book-reference-delivery-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h6l5 6v4H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>Delivery Info</div>
           <p class="book-reference-delivery-copy">ETB 200 (1–7 books)<br>ETB 400 (8+ books)</p>
-          <div class="book-reference-reader">
-            <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>Reader's Corner</h4>
-            <a href="mailto:iyasuangani@gmail.com?subject=Question%20about%20%E1%88%BD%E1%88%98%E1%8A%95%E1%8B%B3" class="book-reference-reader-link">Ask About This Book <span aria-hidden="true">→</span></a>
-            <a href="mailto:iyasuangani@gmail.com?subject=Review%20of%20%E1%88%BD%E1%88%98%E1%8A%95%E1%8B%B3&body=My%20review%20of%20%E1%88%BD%E1%88%98%E1%8A%95%E1%8B%B3%3A%0A%0A" class="book-reference-reader-link">Write a Review <span aria-hidden="true">→</span></a>
-            <a href="mailto:iyasuangani@gmail.com?subject=Contact%20the%20Author%20%E2%80%94%20%E1%88%BD%E1%88%98%E1%8A%95%E1%8B%B3" class="book-reference-reader-link">Contact the Author <span aria-hidden="true">→</span></a>
+          <div class="book-reference-reader" data-book="ሽመንዳ">
+            <h4>Reader's Corner</h4>
+            <div class="book-reference-reader-control">
+              <svg class="book-reference-reader-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M5 25.5c3.7-1.5 7.2-1.3 11 .5 3.8-1.8 7.3-2 11-.5V11c-3.8-1.4-7.3-1.1-11 .8-3.7-1.9-7.2-2.2-11-.8v14.5Z"/>
+                <path d="M16 11.8v14.1M8.5 14.2c1.7-.4 3.3-.3 4.8.3M19 14.5c1.5-.6 3.1-.7 4.8-.3"/>
+                <circle cx="11.1" cy="6.1" r="2.5"/>
+                <path d="M7.1 10.3c1.2-1.5 2.5-2.2 4-2.2 1.2 0 2.2.4 3 1.3M14.2 10.1l2.4 1.8"/>
+              </svg>
+              <select class="book-reference-reader-select" aria-label="Reader's Corner options for ሽመንዳ">
+                <option value="">Choose an option</option>
+                <option value="ask">Ask About This Book</option>
+                <option value="review">Write a Review</option>
+                <option value="contact">Contact the Author</option>
+              </select>
+              <svg class="book-reference-reader-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </div>
           </div>
         </aside>
       </article>
@@ -1822,11 +1835,23 @@ summary:focus-visible {
           <a href="#bookOrderForm" data-select-book="spiritual" class="book-reference-buy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8M12 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg>Buy This Book</a>
           <div class="book-reference-delivery-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h6l5 6v4H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>Delivery Info</div>
           <p class="book-reference-delivery-copy">ETB 200 (1–7 books)<br>ETB 400 (8+ books)</p>
-          <div class="book-reference-reader">
-            <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>Reader's Corner</h4>
-            <a href="mailto:iyasuangani@gmail.com?subject=Question%20about%20%E1%88%98%E1%8A%95%E1%8D%88%E1%88%B3%E1%8B%8A%20%E1%8C%89%E1%8B%9E%E1%8B%8E%E1%89%BD" class="book-reference-reader-link">Ask About This Book <span aria-hidden="true">→</span></a>
-            <a href="mailto:iyasuangani@gmail.com?subject=Review%20of%20%E1%88%98%E1%8A%95%E1%8D%88%E1%88%B3%E1%8B%8A%20%E1%8C%89%E1%8B%9E%E1%8B%8E%E1%89%BD&body=My%20review%20of%20%E1%88%98%E1%8A%95%E1%8D%88%E1%88%B3%E1%8B%8A%20%E1%8C%89%E1%8B%9E%E1%8B%8E%E1%89%BD%3A%0A%0A" class="book-reference-reader-link">Write a Review <span aria-hidden="true">→</span></a>
-            <a href="mailto:iyasuangani@gmail.com?subject=Contact%20the%20Author%20%E2%80%94%20%E1%88%98%E1%8A%95%E1%8D%88%E1%88%B3%E1%8B%8A%20%E1%8C%89%E1%8B%9E%E1%8B%8E%E1%89%BD" class="book-reference-reader-link">Contact the Author <span aria-hidden="true">→</span></a>
+          <div class="book-reference-reader" data-book="መንፈሳዊ ጉዞዎች">
+            <h4>Reader's Corner</h4>
+            <div class="book-reference-reader-control">
+              <svg class="book-reference-reader-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M5 25.5c3.7-1.5 7.2-1.3 11 .5 3.8-1.8 7.3-2 11-.5V11c-3.8-1.4-7.3-1.1-11 .8-3.7-1.9-7.2-2.2-11-.8v14.5Z"/>
+                <path d="M16 11.8v14.1M8.5 14.2c1.7-.4 3.3-.3 4.8.3M19 14.5c1.5-.6 3.1-.7 4.8-.3"/>
+                <circle cx="11.1" cy="6.1" r="2.5"/>
+                <path d="M7.1 10.3c1.2-1.5 2.5-2.2 4-2.2 1.2 0 2.2.4 3 1.3M14.2 10.1l2.4 1.8"/>
+              </svg>
+              <select class="book-reference-reader-select" aria-label="Reader's Corner options for መንፈሳዊ ጉዞዎች">
+                <option value="">Choose an option</option>
+                <option value="ask">Ask About This Book</option>
+                <option value="review">Write a Review</option>
+                <option value="contact">Contact the Author</option>
+              </select>
+              <svg class="book-reference-reader-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </div>
           </div>
         </aside>
       </article>
@@ -1850,11 +1875,23 @@ summary:focus-visible {
           <a href="#bookOrderForm" data-select-book="poetry" class="book-reference-buy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8M12 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg>Buy This Book</a>
           <div class="book-reference-delivery-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h6l5 6v4H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>Delivery Info</div>
           <p class="book-reference-delivery-copy">ETB 200 (1–7 books)<br>ETB 400 (8+ books)</p>
-          <div class="book-reference-reader">
-            <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>Reader's Corner</h4>
-            <a href="mailto:iyasuangani@gmail.com?subject=Question%20about%20%E1%8A%A0%E1%8A%95%E1%8B%B2%E1%89%B5%20%E1%8A%95%E1%8C%8B%E1%89%B5%20%E1%88%86%E1%8B%AD" class="book-reference-reader-link">Ask About This Book <span aria-hidden="true">→</span></a>
-            <a href="mailto:iyasuangani@gmail.com?subject=Review%20of%20%E1%8A%A0%E1%8A%95%E1%8B%B2%E1%89%B5%20%E1%8A%95%E1%8C%8B%E1%89%B5%20%E1%88%86%E1%8B%AD&body=My%20review%20of%20%E1%8A%A0%E1%8A%95%E1%8B%B2%E1%89%B5%20%E1%8A%95%E1%8C%8B%E1%89%B5%20%E1%88%86%E1%8B%AD%3A%0A%0A" class="book-reference-reader-link">Write a Review <span aria-hidden="true">→</span></a>
-            <a href="mailto:iyasuangani@gmail.com?subject=Contact%20the%20Author%20%E2%80%94%20%E1%8A%A0%E1%8A%95%E1%8B%B2%E1%89%B5%20%E1%8A%95%E1%8C%8B%E1%89%B5%20%E1%88%86%E1%8B%AD" class="book-reference-reader-link">Contact the Author <span aria-hidden="true">→</span></a>
+          <div class="book-reference-reader" data-book="አንዲት ንጋት ሆይ">
+            <h4>Reader's Corner</h4>
+            <div class="book-reference-reader-control">
+              <svg class="book-reference-reader-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M5 25.5c3.7-1.5 7.2-1.3 11 .5 3.8-1.8 7.3-2 11-.5V11c-3.8-1.4-7.3-1.1-11 .8-3.7-1.9-7.2-2.2-11-.8v14.5Z"/>
+                <path d="M16 11.8v14.1M8.5 14.2c1.7-.4 3.3-.3 4.8.3M19 14.5c1.5-.6 3.1-.7 4.8-.3"/>
+                <circle cx="11.1" cy="6.1" r="2.5"/>
+                <path d="M7.1 10.3c1.2-1.5 2.5-2.2 4-2.2 1.2 0 2.2.4 3 1.3M14.2 10.1l2.4 1.8"/>
+              </svg>
+              <select class="book-reference-reader-select" aria-label="Reader's Corner options for አንዲት ንጋት ሆይ">
+                <option value="">Choose an option</option>
+                <option value="ask">Ask About This Book</option>
+                <option value="review">Write a Review</option>
+                <option value="contact">Contact the Author</option>
+              </select>
+              <svg class="book-reference-reader-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+            </div>
           </div>
         </aside>
       </article>
@@ -3662,6 +3699,29 @@ document.querySelectorAll('.book-card').forEach(function(card) {
     motionPreference.addListener(applyMotionPreference);
   }
 })();
+</script>
+
+
+<script>
+/* Reader Corner action selector */
+document.querySelectorAll(".book-reference-reader-select").forEach(function(select) {
+  select.addEventListener("change", function() {
+    const action = this.value;
+    if (!action) return;
+    const book = this.closest(".book-reference-reader").dataset.book;
+    let subject = "";
+    let body = "";
+    if (action === "ask") subject = "Question about " + book;
+    if (action === "review") {
+      subject = "Review of " + book;
+      body = "My review of " + book + ":\n\n";
+    }
+    if (action === "contact") subject = "Contact the Author — " + book;
+    this.value = "";
+    window.location.href = "mailto:iyasuangani@gmail.com?subject=" +
+      encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
+  });
+});
 </script>
 
 </body>
