@@ -1280,6 +1280,118 @@ summary:focus-visible {
   }
 }
 
+
+/* Finished books: permanent horizontal editorial cards */
+.book-grid-horizontal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+.book-card-horizontal {
+  display: grid;
+  grid-template-columns: minmax(112px, 34%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  border-top: 4px solid #00776E;
+  min-width: 0;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.book-card-horizontal:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(22,59,56,.10);
+}
+.book-horizontal-cover {
+  position: relative;
+  min-width: 0;
+}
+.book-horizontal-cover img {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  max-height: 265px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 6px;
+  box-shadow: 0 7px 18px rgba(0,0,0,.14);
+}
+.book-price-tag-horizontal {
+  display: block;
+  margin: 12px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #E3F4F2;
+  color: #163B38;
+  font-size: .78rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.book-horizontal-content { min-width: 0; }
+.book-horizontal-content h3 {
+  margin: 0 0 5px;
+  color: #00776E;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.book-horizontal-content .book-subtitle { margin: 0 0 5px; }
+.book-horizontal-content .book-volume { margin: 0 0 8px; }
+.book-horizontal-description {
+  color: #536B68;
+  font-size: .91rem;
+  line-height: 1.55;
+  margin: 10px 0 12px;
+}
+.book-horizontal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.book-horizontal-meta span {
+  padding: 3px 7px;
+  background: #F0F6F5;
+  border-radius: 4px;
+  color: #435F5B;
+  font-size: .76rem;
+}
+.book-card-horizontal .book-author {
+  margin: 7px 0;
+  font-size: .82rem;
+}
+.book-horizontal-price {
+  color: #163B38;
+  font-weight: 800;
+  margin: 8px 0 0;
+}
+.book-horizontal-price span { color: #9AAEAB; padding: 0 3px; }
+.book-card-horizontal .book-action-button {
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+@media (max-width: 900px) {
+  .book-grid-horizontal { grid-template-columns: 1fr; }
+  .book-card-horizontal { grid-template-columns: minmax(130px, 28%) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .book-card-horizontal {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px;
+    padding: 15px;
+  }
+  .book-horizontal-cover img { max-height: 190px; }
+  .book-horizontal-content h3 { font-size: 1.08rem; }
+  .book-horizontal-description { font-size: .86rem; }
+  .book-price-tag-horizontal { white-space: normal; font-size: .7rem; }
+}
+@media (max-width: 380px) {
+  .book-card-horizontal { grid-template-columns: 1fr; }
+  .book-horizontal-cover img { max-height: 220px; }
+}
+
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -1432,68 +1544,62 @@ summary:focus-visible {
 <!-- FINISHED BOOKS -->
 <h3 style="color:#00776E;margin:30px 0 18px;">Finished Books</h3>
 
-<div class="grid book-grid">
+<div class="book-grid book-grid-horizontal">
 
-  <details class="card book-card" style="border-top:4px solid #00776E;">
-    <summary class="book-card-summary">
-      <div class="book-cover-wrap">
-        <img src="gurague-names-cover.jpg" alt="Cover of ሽመንዳ Volume I">
-        <span class="book-price-tag">ETB 1,200 | USD 16</span>
-      </div>
+  <article class="card book-card-horizontal">
+    <div class="book-horizontal-cover">
+      <img src="gurague-names-cover.jpg" alt="Cover of ሽመንዳ Volume I">
+      <span class="book-price-tag-horizontal">ETB 1,200 | USD 16</span>
+    </div>
+    <div class="book-horizontal-content">
       <h3>ሽመንዳ</h3>
       <p class="book-subtitle">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
       <p class="book-volume"><strong>Volume I</strong></p>
-      <p class="book-normal-price">ETB 1,200 | USD 16</p>
-          <a href="#bookOrderForm" data-select-book="shimenda" class="book-action-button">Buy This Book</a>
-    </summary>
-    <div class="book-card-extra">
-      <p>The first volume of a three-volume encyclopedic exploration of Gurague names, examining their nature, historical origins, meanings and cultural richness.</p>
-      <p class="book-metadata">B5 · 236 pages · Full color</p>
-      <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
-      <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-    </div>
-    
-  </details>
-
-  <details class="card book-card" style="border-top:4px solid #00776E;">
-    <summary class="book-card-summary">
-      <div class="book-cover-wrap">
-        <img src="spiritual-journeys-cover.jpg.png" alt="Cover of መንፈሳዊ ጉዞዎች">
-        <span class="book-price-tag">ETB 515 | USD 3</span>
+      <p class="book-horizontal-description">The first volume of a three-volume encyclopedic exploration of Gurague names, examining their nature, historical origins, meanings and cultural richness.</p>
+      <div class="book-horizontal-meta">
+        <span>B5</span><span>236 pages</span><span>Full color</span><span>2019 ዓ.ም.</span>
       </div>
+      <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
+      <p class="book-horizontal-price">ETB 1,200 <span>|</span> USD 16</p>
+      <a href="#bookOrderForm" data-select-book="shimenda" class="book-action-button">Buy This Book</a>
+    </div>
+  </article>
+
+  <article class="card book-card-horizontal">
+    <div class="book-horizontal-cover">
+      <img src="spiritual-journeys-cover.jpg.png" alt="Cover of መንፈሳዊ ጉዞዎች">
+      <span class="book-price-tag-horizontal">ETB 515 | USD 3</span>
+    </div>
+    <div class="book-horizontal-content">
       <h3>መንፈሳዊ ጉዞዎች</h3>
       <p class="book-subtitle">በኦርቶዶክሳዊ እይታ</p>
-      <p class="book-normal-price">ETB 515 | USD 3</p>
-          <a href="#bookOrderForm" data-select-book="spiritual" class="book-action-button">Buy This Book</a>
-    </summary>
-    <div class="book-card-extra">
-      <p>A comprehensive guide to Christian pilgrimages to churches, monasteries and other sacred places, covering every stage of the journey—from spiritual and mental preparation to the journey itself and its aftermath—through the lens of Ethiopian Orthodox tradition.</p>
-      <p class="book-metadata">A5 · 100 pages</p>
-      <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
-      <p class="book-author">Author: ዲ/ን ኢያሱ አንጋኒ</p>
-    </div>
-    
-  </details>
-
-  <details class="card book-card" style="border-top:4px solid #00776E;">
-    <summary class="book-card-summary">
-      <div class="book-cover-wrap">
-        <img src="andit-nigat-hoy-placeholder.svg" alt="Temporary cover concept for አንዲት ንጋት ሆይ">
-        <span class="book-price-tag">ETB 610 | USD 4</span>
+      <p class="book-horizontal-description">A comprehensive guide to Christian pilgrimages to churches, monasteries and other sacred places, covering every stage of the journey—from spiritual and mental preparation to the journey itself and its aftermath—through the lens of Ethiopian Orthodox tradition.</p>
+      <div class="book-horizontal-meta">
+        <span>A5</span><span>100 pages</span><span>2019 ዓ.ም.</span>
       </div>
+      <p class="book-author">Author: ዲ/ን ኢያሱ አንጋኒ</p>
+      <p class="book-horizontal-price">ETB 515 <span>|</span> USD 3</p>
+      <a href="#bookOrderForm" data-select-book="spiritual" class="book-action-button">Buy This Book</a>
+    </div>
+  </article>
+
+  <article class="card book-card-horizontal">
+    <div class="book-horizontal-cover">
+      <img src="andit-nigat-hoy-placeholder.svg" alt="Temporary cover concept for አንዲት ንጋት ሆይ">
+      <span class="book-price-tag-horizontal">ETB 610 | USD 4</span>
+    </div>
+    <div class="book-horizontal-content">
       <h3>አንዲት ንጋት ሆይ</h3>
       <p class="book-subtitle">መድበለ ግጥም</p>
-      <p class="book-normal-price">ETB 610 | USD 4</p>
-          <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">Buy This Book</a>
-    </summary>
-    <div class="book-card-extra">
-      <p>A collection of thought-provoking poems rich in literary wisdom, exploring diverse dimensions of human life—from love and personal experience to politics, society and reflections on the world.</p>
-      <p class="book-metadata">A5 · 121 pages</p>
-      <p class="book-release-year">Release year: 2019 ዓ.ም.</p>
+      <p class="book-horizontal-description">A collection of thought-provoking poems rich in literary wisdom, exploring diverse dimensions of human life—from love and personal experience to politics, society and reflections on the world.</p>
+      <div class="book-horizontal-meta">
+        <span>A5</span><span>121 pages</span><span>2019 ዓ.ም.</span>
+      </div>
       <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
+      <p class="book-horizontal-price">ETB 610 <span>|</span> USD 4</p>
+      <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">Buy This Book</a>
     </div>
-    
-  </details>
+  </article>
 
 </div>
 
