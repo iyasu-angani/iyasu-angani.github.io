@@ -1434,8 +1434,9 @@ summary:focus-visible {
 .book-reference-reader-select{width:100%;min-height:41px;padding:8px 35px 8px 46px;border:0;border-radius:7px;outline:0;background:transparent;color:#163B38;font:600 .9rem system-ui,-apple-system,"Segoe UI",sans-serif;appearance:none;-webkit-appearance:none;cursor:pointer}
 .book-reference-reader-select:focus{outline:0}
 .book-reference-reader-chevron{position:absolute;right:12px;width:15px;height:15px;fill:none;stroke:#00776E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.book-reference-reader-form{margin-top:12px;padding:14px;background:#F7FAF9;border:1px solid #DCE8E6;border-radius:8px}
-.book-reference-reader-form[hidden]{display:none}
+.book-reference-reader-form{display:none;margin-top:12px;padding:14px;background:#F7FAF9;border:1px solid #DCE8E6;border-radius:8px}
+.book-reference-reader-form.is-visible{display:block}
+.book-reference-reader-form[hidden]{display:none!important}
 .book-reference-reader-form label{display:block;margin:0 0 5px;color:#163B38;font-size:.84rem;font-weight:650}
 .book-reference-reader-form input,.book-reference-reader-form textarea{display:block;width:100%;margin:0 0 11px;padding:10px 11px;border:1px solid #C8DDDA;border-radius:6px;background:#fff;color:#163B38;font: .9rem system-ui,-apple-system,"Segoe UI",sans-serif}
 .book-reference-reader-form textarea{min-height:100px;resize:vertical}
@@ -3763,7 +3764,7 @@ document.querySelectorAll('.book-card').forEach(function(card) {
 
 
 <script>
-/* Reader Corner: book questions and reviews use the on-site form. */
+/* Reader Corner: reveal the matching on-site question/review form. */
 document.querySelectorAll(".book-reference-reader").forEach(function(reader) {
   const select = reader.querySelector(".book-reference-reader-select");
   const form = reader.querySelector(".book-reference-reader-form");
@@ -3775,14 +3776,16 @@ document.querySelectorAll(".book-reference-reader").forEach(function(reader) {
   const actionField = form.querySelector('[name="Reader Action"]');
   const messageLabel = form.querySelector(".reader-message-label");
   const message = form.querySelector('textarea[name="Message"]');
+  const nameField = form.querySelector('input[name="Name"]');
 
   select.addEventListener("change", function() {
-    const action = this.value;
+    const action = select.value;
     if (!action) return;
 
     if (action === "contact") {
+      form.classList.remove("is-visible");
       form.hidden = true;
-      this.value = "";
+      select.value = "";
       window.location.hash = "contact";
       return;
     }
@@ -3795,9 +3798,11 @@ document.querySelectorAll(".book-reference-reader").forEach(function(reader) {
     message.placeholder = isReview
       ? "Share your review of this book..."
       : "Write your question about this book...";
+
     form.hidden = false;
-    this.value = "";
-    form.querySelector('input[name="Name"]').focus();
+    form.classList.add("is-visible");
+    select.value = "";
+    if (nameField) nameField.focus();
   });
 });</script>
 
