@@ -236,6 +236,15 @@ img {
   color: var(--gold);
 }
 
+.back-main-link {
+  color: var(--white);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.back-main-link:hover { color: var(--gold); }
+
 .utility-language {
   color: var(--gold);
   white-space: nowrap;
@@ -1264,10 +1273,9 @@ summary:focus-visible {
 <div class="utility-links">
   <a href="index.html#bookstore">Buy a Book</a>
   <a href="index.html#music">Listen to Songs</a>
-  <a href="#biography">Biography</a>
-  <a href="#media">Public Engagement</a>
-   <a href="index.html#contact">Contact</a>
+  <a href="index.html#contact">Contact</a>
 </div>
+      <a href="index.html" class="back-main-link">← Back to Main Website</a>
       <div class="utility-language" aria-label="Select language">
   <button type="button" class="language-choice"
           data-language="en" aria-pressed="true">
@@ -1286,7 +1294,7 @@ summary:focus-visible {
 
     <nav class="primary-nav" aria-label="Main navigation">
       
-<a class="brand" href="#home" aria-label="Iyasu Angani Dereja — Home">
+<a class="brand" href="index.html" aria-label="Iyasu Angani Dereja — main website">
   <img
   src="monogram-aqua.svg"
   alt=""
@@ -1307,17 +1315,18 @@ summary:focus-visible {
 </button>
 
 <div class="main-navlinks" id="main-navigation">
-
-        <a href="#bookstore">Books</a>
-        <a href="#music">Audiovisuals</a>
-
         <details class="nav-dropdown">
-          <summary>Connect</summary>
+          <summary>About</summary>
           <div class="dropdown-menu">
-            <a href="index.html#appointments">Request an Appointment</a>
-            <a href="index.html#support">Support &amp; Contributions</a>
-            <a href="#contact">Contact &amp; Social Media</a>
+            <a href="#biography">Biography</a>
+            <a href="#education">Education</a>
+            <a href="#career">Professional Experience</a>
+            <a href="#publications">Research &amp; Publications</a>
+            <a href="#media">Public Engagement</a>
+            <a href="#culture">Religious Contributions</a>
           </div>
+        </details>
+      </div>
         </details>
 
         <a href="training.html">Courses</a>
@@ -1336,7 +1345,7 @@ summary:focus-visible {
 
       </div>
 
-      <a class="collaborate-button" href="#appointments">
+      <a class="collaborate-button" href="index.html#appointments">
         ENGAGE <span>→</span>
       </a>
 
