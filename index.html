@@ -530,32 +530,106 @@ li {
   border-radius: 5px;
 }
 
-/* Responsive video gallery */
-#music .grid:has(iframe) {
+/* Responsive, click-to-play video gallery */
+#music .video-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
 }
 
-#music .grid:has(iframe) .card {
+#music .video-grid .card {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-#music .grid:has(iframe) iframe {
-  aspect-ratio: 16 / 9;
-  height: auto !important;
+#music .video-player {
+  width: 100%;
   margin-top: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  background: #102C2A;
+}
+
+#music .video-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: #102C2A;
+}
+
+#music .video-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+#music .video-preview:hover img {
+  transform: scale(1.025);
+  opacity: .82;
+}
+
+#music .video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: #00776E;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1;
+  box-shadow: 0 2px 12px rgba(0,0,0,.28);
+  transition: background .2s ease, transform .2s ease;
+}
+
+#music .video-preview:hover .video-play-icon {
+  background: #163B38;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+#music .video-player iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 7px;
+}
+
+#music .watch-on-youtube {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 9px;
+  color: #00776E;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#music .watch-on-youtube:hover {
+  color: #163B38;
+  text-decoration: underline;
 }
 
 @media (max-width: 1000px) {
-  #music .grid:has(iframe) {
+  #music .video-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 700px) {
-  #music .grid:has(iframe) {
+  #music .video-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2833,226 +2907,478 @@ addAnotherBook.addEventListener("click", function () {
     </div>
     
 <h3>Sermons</h3>
-<div class="grid">
+<div class="grid video-grid">
 
   <div class="card">
     <h3>አቅፎ ሳመው</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/xsvl_umd9Ww" title="አቅፎ ሳመው" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="xsvl_umd9Ww" data-video-title="አቅፎ ሳመው">
+      <button class="video-preview" type="button" aria-label="Play video: አቅፎ ሳመው">
+        <img src="https://i.ytimg.com/vi/xsvl_umd9Ww/hqdefault.jpg" alt="Video thumbnail: አቅፎ ሳመው" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=xsvl_umd9Ww" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ያጠሩ ቀናት</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/TfemQMuM-zE" title="ያጠሩ ቀናት" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="TfemQMuM-zE" data-video-title="ያጠሩ ቀናት">
+      <button class="video-preview" type="button" aria-label="Play video: ያጠሩ ቀናት">
+        <img src="https://i.ytimg.com/vi/TfemQMuM-zE/hqdefault.jpg" alt="Video thumbnail: ያጠሩ ቀናት" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=TfemQMuM-zE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ከሁለት በላይ ዲናር</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/Otch-sedH5M" title="ከሁለት በላይ ዲናር" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="Otch-sedH5M" data-video-title="ከሁለት በላይ ዲናር">
+      <button class="video-preview" type="button" aria-label="Play video: ከሁለት በላይ ዲናር">
+        <img src="https://i.ytimg.com/vi/Otch-sedH5M/hqdefault.jpg" alt="Video thumbnail: ከሁለት በላይ ዲናር" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=Otch-sedH5M" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>አብሰራ ገብርኤል ለማርያም</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/rLNiYyWikCc" title="አብሰራ ገብርኤል ለማርያም" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="rLNiYyWikCc" data-video-title="አብሰራ ገብርኤል ለማርያም">
+      <button class="video-preview" type="button" aria-label="Play video: አብሰራ ገብርኤል ለማርያም">
+        <img src="https://i.ytimg.com/vi/rLNiYyWikCc/hqdefault.jpg" alt="Video thumbnail: አብሰራ ገብርኤል ለማርያም" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=rLNiYyWikCc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>መላእክቱን ይልክልኝ ዘንድ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/Nj8Y9MuMLm4" title="መላእክቱን ይልክልኝ ዘንድ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="Nj8Y9MuMLm4" data-video-title="መላእክቱን ይልክልኝ ዘንድ">
+      <button class="video-preview" type="button" aria-label="Play video: መላእክቱን ይልክልኝ ዘንድ">
+        <img src="https://i.ytimg.com/vi/Nj8Y9MuMLm4/hqdefault.jpg" alt="Video thumbnail: መላእክቱን ይልክልኝ ዘንድ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=Nj8Y9MuMLm4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ውስተ ጽባሕ ነጽሩ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/U1a-pIz9IC0" title="ውስተ ጽባሕ ነጽሩ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="U1a-pIz9IC0" data-video-title="ውስተ ጽባሕ ነጽሩ">
+      <button class="video-preview" type="button" aria-label="Play video: ውስተ ጽባሕ ነጽሩ">
+        <img src="https://i.ytimg.com/vi/U1a-pIz9IC0/hqdefault.jpg" alt="Video thumbnail: ውስተ ጽባሕ ነጽሩ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=U1a-pIz9IC0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የእልፍ ዘመን ኑሮ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/0Ev8rIDmxJM" title="የእልፍ ዘመን ኑሮ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="0Ev8rIDmxJM" data-video-title="የእልፍ ዘመን ኑሮ">
+      <button class="video-preview" type="button" aria-label="Play video: የእልፍ ዘመን ኑሮ">
+        <img src="https://i.ytimg.com/vi/0Ev8rIDmxJM/hqdefault.jpg" alt="Video thumbnail: የእልፍ ዘመን ኑሮ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=0Ev8rIDmxJM" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>መሠረተ ቤተክርስቲያን</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/w_c0I25_Juc" title="መሠረተ ቤተክርስቲያን" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="w_c0I25_Juc" data-video-title="መሠረተ ቤተክርስቲያን">
+      <button class="video-preview" type="button" aria-label="Play video: መሠረተ ቤተክርስቲያን">
+        <img src="https://i.ytimg.com/vi/w_c0I25_Juc/hqdefault.jpg" alt="Video thumbnail: መሠረተ ቤተክርስቲያን" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=w_c0I25_Juc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የቀረችልን ዘር</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/Fbr15DtLgOE" title="የቀረችልን ዘር" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="Fbr15DtLgOE" data-video-title="የቀረችልን ዘር">
+      <button class="video-preview" type="button" aria-label="Play video: የቀረችልን ዘር">
+        <img src="https://i.ytimg.com/vi/Fbr15DtLgOE/hqdefault.jpg" alt="Video thumbnail: የቀረችልን ዘር" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=Fbr15DtLgOE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የፋሲካው በግ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/BAKJewNp7m4" title="የፋሲካው በግ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="BAKJewNp7m4" data-video-title="የፋሲካው በግ">
+      <button class="video-preview" type="button" aria-label="Play video: የፋሲካው በግ">
+        <img src="https://i.ytimg.com/vi/BAKJewNp7m4/hqdefault.jpg" alt="Video thumbnail: የፋሲካው በግ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=BAKJewNp7m4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ደብረ ታቦር</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/5_GjJBkFAaE" title="ደብረ ታቦር" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="5_GjJBkFAaE" data-video-title="ደብረ ታቦር">
+      <button class="video-preview" type="button" aria-label="Play video: ደብረ ታቦር">
+        <img src="https://i.ytimg.com/vi/5_GjJBkFAaE/hqdefault.jpg" alt="Video thumbnail: ደብረ ታቦር" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=5_GjJBkFAaE" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ሰማዕትነት</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/NUIShx6pA30" title="ሰማዕትነት" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="NUIShx6pA30" data-video-title="ሰማዕትነት">
+      <button class="video-preview" type="button" aria-label="Play video: ሰማዕትነት">
+        <img src="https://i.ytimg.com/vi/NUIShx6pA30/hqdefault.jpg" alt="Video thumbnail: ሰማዕትነት" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=NUIShx6pA30" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ተጥሎ የሚገኝ እንጀራ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/Vk5YjG-9QmI" title="ተጥሎ የሚገኝ እንጀራ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="Vk5YjG-9QmI" data-video-title="ተጥሎ የሚገኝ እንጀራ">
+      <button class="video-preview" type="button" aria-label="Play video: ተጥሎ የሚገኝ እንጀራ">
+        <img src="https://i.ytimg.com/vi/Vk5YjG-9QmI/hqdefault.jpg" alt="Video thumbnail: ተጥሎ የሚገኝ እንጀራ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=Vk5YjG-9QmI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ኦዣ ተጡሪ (ጒራጊና)</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/GRjfWTCPvTA" title="ኦዣ ተጡሪ (ጒራጊና)" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="GRjfWTCPvTA" data-video-title="ኦዣ ተጡሪ (ጒራጊና)">
+      <button class="video-preview" type="button" aria-label="Play video: ኦዣ ተጡሪ (ጒራጊና)">
+        <img src="https://i.ytimg.com/vi/GRjfWTCPvTA/hqdefault.jpg" alt="Video thumbnail: ኦዣ ተጡሪ (ጒራጊና)" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=GRjfWTCPvTA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ይህ ማነው?</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/QH29QcoGl8M" title="ይህ ማነው?" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="QH29QcoGl8M" data-video-title="ይህ ማነው?">
+      <button class="video-preview" type="button" aria-label="Play video: ይህ ማነው?">
+        <img src="https://i.ytimg.com/vi/QH29QcoGl8M/hqdefault.jpg" alt="Video thumbnail: ይህ ማነው?" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=QH29QcoGl8M" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ሕዝቤን ልቀቅ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/edzkL8fZdOQ" title="ሕዝቤን ልቀቅ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="edzkL8fZdOQ" data-video-title="ሕዝቤን ልቀቅ">
+      <button class="video-preview" type="button" aria-label="Play video: ሕዝቤን ልቀቅ">
+        <img src="https://i.ytimg.com/vi/edzkL8fZdOQ/hqdefault.jpg" alt="Video thumbnail: ሕዝቤን ልቀቅ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=edzkL8fZdOQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ደስታ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/M-OnHF3kA3A" title="ደስታ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="M-OnHF3kA3A" data-video-title="ደስታ">
+      <button class="video-preview" type="button" aria-label="Play video: ደስታ">
+        <img src="https://i.ytimg.com/vi/M-OnHF3kA3A/hqdefault.jpg" alt="Video thumbnail: ደስታ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=M-OnHF3kA3A" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ወⷋ (ጒራጊና)</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/rzTgJWpyTsw" title="ወⷋ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="rzTgJWpyTsw" data-video-title="ወⷋ">
+      <button class="video-preview" type="button" aria-label="Play video: ወⷋ">
+        <img src="https://i.ytimg.com/vi/rzTgJWpyTsw/hqdefault.jpg" alt="Video thumbnail: ወⷋ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=rzTgJWpyTsw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የገሃነም ደጆች አይችሏትም</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/BCzkoO6knHA" title="የገሃነም ደጆች አይችሏትም" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="BCzkoO6knHA" data-video-title="የገሃነም ደጆች አይችሏትም">
+      <button class="video-preview" type="button" aria-label="Play video: የገሃነም ደጆች አይችሏትም">
+        <img src="https://i.ytimg.com/vi/BCzkoO6knHA/hqdefault.jpg" alt="Video thumbnail: የገሃነም ደጆች አይችሏትም" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=BCzkoO6knHA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ከኛ እንደአንዱ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/cqu_Ns-YK68" title="ከኛ እንደአንዱ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="cqu_Ns-YK68" data-video-title="ከኛ እንደአንዱ">
+      <button class="video-preview" type="button" aria-label="Play video: ከኛ እንደአንዱ">
+        <img src="https://i.ytimg.com/vi/cqu_Ns-YK68/hqdefault.jpg" alt="Video thumbnail: ከኛ እንደአንዱ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=cqu_Ns-YK68" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>አስተርእዮ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/TRtBki5sVuo" title="አስተርእዮ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="TRtBki5sVuo" data-video-title="አስተርእዮ">
+      <button class="video-preview" type="button" aria-label="Play video: አስተርእዮ">
+        <img src="https://i.ytimg.com/vi/TRtBki5sVuo/hqdefault.jpg" alt="Video thumbnail: አስተርእዮ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=TRtBki5sVuo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ወደ ንብ ሂዱ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/lLQacaQqja8" title="ወደ ንብ ሂዱ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="lLQacaQqja8" data-video-title="ወደ ንብ ሂዱ">
+      <button class="video-preview" type="button" aria-label="Play video: ወደ ንብ ሂዱ">
+        <img src="https://i.ytimg.com/vi/lLQacaQqja8/hqdefault.jpg" alt="Video thumbnail: ወደ ንብ ሂዱ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=lLQacaQqja8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የተዘራው ዘር ይህ ነው</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/9zJ2B7IuSto" title="የተዘራው ዘር ይህ ነው" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="9zJ2B7IuSto" data-video-title="የተዘራው ዘር ይህ ነው">
+      <button class="video-preview" type="button" aria-label="Play video: የተዘራው ዘር ይህ ነው">
+        <img src="https://i.ytimg.com/vi/9zJ2B7IuSto/hqdefault.jpg" alt="Video thumbnail: የተዘራው ዘር ይህ ነው" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=9zJ2B7IuSto" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ኪዳነ ምሕረት</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/98ovoM4sk24" title="ኪዳነ ምሕረት" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="98ovoM4sk24" data-video-title="ኪዳነ ምሕረት">
+      <button class="video-preview" type="button" aria-label="Play video: ኪዳነ ምሕረት">
+        <img src="https://i.ytimg.com/vi/98ovoM4sk24/hqdefault.jpg" alt="Video thumbnail: ኪዳነ ምሕረት" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=98ovoM4sk24" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ጾመ ነነዌ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/99dC4pHrQy0" title="ጾመ ነነዌ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="99dC4pHrQy0" data-video-title="ጾመ ነነዌ">
+      <button class="video-preview" type="button" aria-label="Play video: ጾመ ነነዌ">
+        <img src="https://i.ytimg.com/vi/99dC4pHrQy0/hqdefault.jpg" alt="Video thumbnail: ጾመ ነነዌ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=99dC4pHrQy0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ያድነን ዘንድ ይችላል</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/iPgklNUH5eU" title="ያድነን ዘንድ ይችላል" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="iPgklNUH5eU" data-video-title="ያድነን ዘንድ ይችላል">
+      <button class="video-preview" type="button" aria-label="Play video: ያድነን ዘንድ ይችላል">
+        <img src="https://i.ytimg.com/vi/iPgklNUH5eU/hqdefault.jpg" alt="Video thumbnail: ያድነን ዘንድ ይችላል" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=iPgklNUH5eU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ዘወረደ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/8n_sLpT_Ibo" title="ዘወረደ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="8n_sLpT_Ibo" data-video-title="ዘወረደ">
+      <button class="video-preview" type="button" aria-label="Play video: ዘወረደ">
+        <img src="https://i.ytimg.com/vi/8n_sLpT_Ibo/hqdefault.jpg" alt="Video thumbnail: ዘወረደ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=8n_sLpT_Ibo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ቅድስት</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/CGLqYFTlyv0" title="ቅድስት" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="CGLqYFTlyv0" data-video-title="ቅድስት">
+      <button class="video-preview" type="button" aria-label="Play video: ቅድስት">
+        <img src="https://i.ytimg.com/vi/CGLqYFTlyv0/hqdefault.jpg" alt="Video thumbnail: ቅድስት" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=CGLqYFTlyv0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ፈረሰኛው ይመጣል</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/UJl0q1jRHwU" title="ፈረሰኛው ይመጣል" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="UJl0q1jRHwU" data-video-title="ፈረሰኛው ይመጣል">
+      <button class="video-preview" type="button" aria-label="Play video: ፈረሰኛው ይመጣል">
+        <img src="https://i.ytimg.com/vi/UJl0q1jRHwU/hqdefault.jpg" alt="Video thumbnail: ፈረሰኛው ይመጣል" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=UJl0q1jRHwU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ምኩራብ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/2X3OMUM2RRo" title="ምኩራብ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="2X3OMUM2RRo" data-video-title="ምኩራብ">
+      <button class="video-preview" type="button" aria-label="Play video: ምኩራብ">
+        <img src="https://i.ytimg.com/vi/2X3OMUM2RRo/hqdefault.jpg" alt="Video thumbnail: ምኩራብ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=2X3OMUM2RRo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>መጻጉዕ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/UOvOoWZvoRw" title="መጻጉዕ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="UOvOoWZvoRw" data-video-title="መጻጉዕ">
+      <button class="video-preview" type="button" aria-label="Play video: መጻጉዕ">
+        <img src="https://i.ytimg.com/vi/UOvOoWZvoRw/hqdefault.jpg" alt="Video thumbnail: መጻጉዕ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=UOvOoWZvoRw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ኒቆዲሞስ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/jBwSIJkaQBw" title="ኒቆዲሞስ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="jBwSIJkaQBw" data-video-title="ኒቆዲሞስ">
+      <button class="video-preview" type="button" aria-label="Play video: ኒቆዲሞስ">
+        <img src="https://i.ytimg.com/vi/jBwSIJkaQBw/hqdefault.jpg" alt="Video thumbnail: ኒቆዲሞስ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=jBwSIJkaQBw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ደብረ ዘይት</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/zWqFOBCvo_U" title="ደብረ ዘይት" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="zWqFOBCvo_U" data-video-title="ደብረ ዘይት">
+      <button class="video-preview" type="button" aria-label="Play video: ደብረ ዘይት">
+        <img src="https://i.ytimg.com/vi/zWqFOBCvo_U/hqdefault.jpg" alt="Video thumbnail: ደብረ ዘይት" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=zWqFOBCvo_U" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ገብር ኄር</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/pNdUsBBvtAQ" title="ገብር ኄር" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="pNdUsBBvtAQ" data-video-title="ገብር ኄር">
+      <button class="video-preview" type="button" aria-label="Play video: ገብር ኄር">
+        <img src="https://i.ytimg.com/vi/pNdUsBBvtAQ/hqdefault.jpg" alt="Video thumbnail: ገብር ኄር" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=pNdUsBBvtAQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ለቤተክርስቲያን ብዙ ገንዘብ የሚያስገኝ</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/DD27s6zjNq0" title="ለቤተክርስቲያን ብዙ ገንዘብ የሚያስገኝ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="DD27s6zjNq0" data-video-title="ለቤተክርስቲያን ብዙ ገንዘብ የሚያስገኝ">
+      <button class="video-preview" type="button" aria-label="Play video: ለቤተክርስቲያን ብዙ ገንዘብ የሚያስገኝ">
+        <img src="https://i.ytimg.com/vi/DD27s6zjNq0/hqdefault.jpg" alt="Video thumbnail: ለቤተክርስቲያን ብዙ ገንዘብ የሚያስገኝ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=DD27s6zjNq0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ሳይንሳዊ የጾም ጠቀሜታዎች</h3>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/WQFGpDHqqOk" title="ሳይንሳዊ የጾም ጠቀሜታዎች" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="WQFGpDHqqOk" data-video-title="ሳይንሳዊ የጾም ጠቀሜታዎች">
+      <button class="video-preview" type="button" aria-label="Play video: ሳይንሳዊ የጾም ጠቀሜታዎች">
+        <img src="https://i.ytimg.com/vi/WQFGpDHqqOk/hqdefault.jpg" alt="Video thumbnail: ሳይንሳዊ የጾም ጠቀሜታዎች" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=WQFGpDHqqOk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 </div>
 
 <h3>Public Speeches</h3>
-<div class="grid">
+<div class="grid video-grid">
 
   <div class="card">
     <h3>ወባጀ ተዶክተር ኢያሱ አንጋኒጊ</h3>
     <p>Discussion with Dr. Iyasu Angani</p>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/D5ic7ws_a0o" title="ወባጀ ተዶክተር ኢያሱ አንጋኒጊ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="D5ic7ws_a0o" data-video-title="ወባጀ ተዶክተር ኢያሱ አንጋኒጊ">
+      <button class="video-preview" type="button" aria-label="Play video: ወባጀ ተዶክተር ኢያሱ አንጋኒጊ">
+        <img src="https://i.ytimg.com/vi/D5ic7ws_a0o/hqdefault.jpg" alt="Video thumbnail: ወባጀ ተዶክተር ኢያሱ አንጋኒጊ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=D5ic7ws_a0o" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የግብርና እና ገጠር ልማት ፖሊሲ የፖለቲካ ክርክር</h3>
     <p>Debate on Agricultural and Rural Development Policy</p>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/TRehIcWRBZw" title="የግብርና እና ገጠር ልማት ፖሊሲ የፖለቲካ ክርክር" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="TRehIcWRBZw" data-video-title="የግብርና እና ገጠር ልማት ፖሊሲ የፖለቲካ ክርክር">
+      <button class="video-preview" type="button" aria-label="Play video: የግብርና እና ገጠር ልማት ፖሊሲ የፖለቲካ ክርክር">
+        <img src="https://i.ytimg.com/vi/TRehIcWRBZw/hqdefault.jpg" alt="Video thumbnail: የግብርና እና ገጠር ልማት ፖሊሲ የፖለቲካ ክርክር" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=TRehIcWRBZw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>ጋዜጠኞች የበተኗት ሀገር</h3>
     <p>A Country Torn Apart by Journalists</p>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/2ee3Yne_ayk" title="ጋዜጠኞች የበተኗት ሀገር" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="2ee3Yne_ayk" data-video-title="ጋዜጠኞች የበተኗት ሀገር">
+      <button class="video-preview" type="button" aria-label="Play video: ጋዜጠኞች የበተኗት ሀገር">
+        <img src="https://i.ytimg.com/vi/2ee3Yne_ayk/hqdefault.jpg" alt="Video thumbnail: ጋዜጠኞች የበተኗት ሀገር" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=2ee3Yne_ayk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>በእንተ ግብረ ሰዶም</h3>
     <p>On Homosexuality</p>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/AwLZ8oLMh0g" title="በእንተ ግብረ ሰዶም" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="AwLZ8oLMh0g" data-video-title="በእንተ ግብረ ሰዶም">
+      <button class="video-preview" type="button" aria-label="Play video: በእንተ ግብረ ሰዶም">
+        <img src="https://i.ytimg.com/vi/AwLZ8oLMh0g/hqdefault.jpg" alt="Video thumbnail: በእንተ ግብረ ሰዶም" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=AwLZ8oLMh0g" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>የታሰሩት ይፈቱ!</h3>
     <p>Release the Detainees!</p>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/iqKURwkGqDo" title="የታሰሩት ይፈቱ!" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="iqKURwkGqDo" data-video-title="የታሰሩት ይፈቱ!">
+      <button class="video-preview" type="button" aria-label="Play video: የታሰሩት ይፈቱ!">
+        <img src="https://i.ytimg.com/vi/iqKURwkGqDo/hqdefault.jpg" alt="Video thumbnail: የታሰሩት ይፈቱ!" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=iqKURwkGqDo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
   <div class="card">
     <h3>እናት ፓርቲ በአደገኛ ሁኔታ ውስጥ</h3>
     <p>Enat Party in Turmoil</p>
-    <iframe width="100%" height="315" src="https://www.youtube.com/embed/1b7SgTrbGsw" title="እናት ፓርቲ በአደገኛ ሁኔታ ውስጥ" loading="lazy" frameborder="0" allowfullscreen></iframe>
+    <div class="video-player" data-video-id="1b7SgTrbGsw" data-video-title="እናት ፓርቲ በአደገኛ ሁኔታ ውስጥ">
+      <button class="video-preview" type="button" aria-label="Play video: እናት ፓርቲ በአደገኛ ሁኔታ ውስጥ">
+        <img src="https://i.ytimg.com/vi/1b7SgTrbGsw/hqdefault.jpg" alt="Video thumbnail: እናት ፓርቲ በአደገኛ ሁኔታ ውስጥ" loading="lazy" decoding="async">
+        <span class="video-play-icon" aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <a class="watch-on-youtube" href="https://www.youtube.com/watch?v=1b7SgTrbGsw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
   </div>
 
 </div>
@@ -3971,6 +4297,32 @@ document.querySelectorAll(".book-reference-reader").forEach(function(reader) {
     if (nameField) nameField.focus();
   });
 });</script>
+
+
+<script>
+/* Load YouTube players only when a visitor chooses a video. */
+document.addEventListener("click", function (event) {
+  const button = event.target.closest("#music .video-preview");
+  if (!button) return;
+
+  const player = button.closest(".video-player");
+  if (!player || player.dataset.loaded === "true") return;
+
+  const videoId = player.dataset.videoId || "";
+  if (!/^[A-Za-z0-9_-]{6,}$/.test(videoId)) return;
+
+  const title = player.dataset.videoTitle || "YouTube video";
+  const iframe = document.createElement("iframe");
+  iframe.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&rel=0";
+  iframe.title = title;
+  iframe.loading = "lazy";
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.setAttribute("allowfullscreen", "");
+  player.dataset.loaded = "true";
+  player.replaceChildren(iframe);
+});
+</script>
 
 </body>
 </html>
