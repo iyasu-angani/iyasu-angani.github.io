@@ -1392,6 +1392,47 @@ summary:focus-visible {
   .book-horizontal-cover img { max-height: 220px; }
 }
 
+
+/* Finished Books — faithful three-zone reference design */
+.books-heading{display:flex;align-items:center;gap:22px;margin:0 0 18px;color:#00776E}
+.books-heading-icon{width:92px;height:92px;flex:0 0 92px;fill:none;stroke:currentColor}
+.books-heading-copy{flex:1;min-width:0}
+.books-heading-title-row{display:flex;align-items:center;gap:22px}
+.books-heading-title-row h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,5vw,3.7rem);line-height:1;color:#163B38;margin:0;white-space:nowrap}
+.books-heading-rule{height:4px;background:#00776E;flex:1}
+.books-heading-copy>p{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.55rem);color:#163B38;margin:10px 0 0}
+.books-intro{text-align:center;line-height:1.7;margin:18px auto 28px;max-width:850px;color:#536B68}
+.books-intro a{display:inline-block;margin-left:8px;font-weight:700;color:#00776E}
+.finished-books-heading{color:#00776E;margin:26px 0 16px}
+.book-grid-reference{display:grid;grid-template-columns:1fr;gap:22px}
+.book-reference-card{display:grid;grid-template-columns:minmax(210px,26%) minmax(0,1fr) minmax(260px,25%);gap:26px;align-items:stretch;padding:20px 22px;background:#fff;border:1px solid #e2ecea;border-radius:18px;box-shadow:0 6px 22px rgba(22,59,56,.10);min-width:0}
+.book-reference-cover{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0 8px}
+.book-reference-cover img{display:block;width:100%;max-width:355px;max-height:500px;object-fit:contain;border-radius:5px;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.book-reference-price-tag{position:absolute;left:0;bottom:13%;padding:9px 18px;background:#f4d21e;color:#172d27;font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.35;font-weight:800;border-radius:4px 12px 12px 4px;box-shadow:0 4px 10px rgba(0,0,0,.13);transform:skewY(-3deg)}
+.book-reference-details{min-width:0;padding:8px 0;display:flex;flex-direction:column;justify-content:center}
+.book-reference-details h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,2.6vw,2.5rem);line-height:1.25;color:#163B38;margin:0 0 8px}
+.book-reference-subtitle{font-size:clamp(1.15rem,1.8vw,1.65rem);font-weight:800;color:#00776E;line-height:1.45;margin:0 0 14px}
+.book-reference-byline{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;color:#163B38;padding-bottom:15px;border-bottom:2px solid #b7ddda}
+.book-reference-byline i{height:23px;width:1px;background:#00776E;display:block}
+.book-reference-description{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.55;color:#24332f;margin:22px 0}
+.book-reference-features{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;background:#e1f8f6;border-radius:12px;padding:13px 16px;margin-top:auto}
+.book-reference-features span{display:inline-flex;align-items:center;gap:9px;color:#163B38;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;font-weight:700;white-space:nowrap}
+.book-reference-features svg{width:31px;height:31px;fill:#00776E;stroke:#00776E;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.book-reference-features svg .icon-cutout{fill:#e1f8f6;stroke:#e1f8f6}
+.book-reference-purchase{border-left:2px solid #b7ddda;padding:14px 4px 14px 30px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.book-reference-buy{display:flex;align-items:center;justify-content:center;gap:14px;min-height:76px;padding:14px 12px;background:#00776E;color:#fff;border-radius:15px;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:1.28rem;font-weight:800;text-align:center;transition:background .2s ease,transform .2s ease}
+.book-reference-buy:hover{background:#005f58;transform:translateY(-2px)}
+.book-reference-buy svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.book-reference-delivery-title{display:flex;align-items:center;gap:12px;margin:32px 0 10px;color:#00776E;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;font-weight:800}
+.book-reference-delivery-title svg{width:39px;height:39px;fill:#00776E;stroke:#00776E;stroke-width:1.5;stroke-linejoin:round;flex:0 0 auto}
+.book-reference-delivery-copy{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.65;color:#172d27;margin:0 0 18px 52px;padding-bottom:18px;border-bottom:1px solid #d4e5e3}
+.book-reference-country-label{font-family:Georgia,"Times New Roman",serif;font-weight:800;font-size:1.08rem;color:#163B38;margin:0 0 8px}
+.book-reference-country{width:100%;min-width:0;padding:13px 14px;border:2px solid #c7dfdc;border-radius:10px;background:#fff;color:#163B38;font:600 1rem system-ui,-apple-system,"Segoe UI",sans-serif}
+.book-reference-country:focus{outline:3px solid #a6fff9;outline-offset:2px}
+@media(max-width:1050px){.book-reference-card{grid-template-columns:minmax(170px,25%) minmax(0,1fr) minmax(220px,25%);gap:18px;padding:18px}.book-reference-purchase{padding-left:20px}.book-reference-description{font-size:1rem}.book-reference-features{gap:10px;padding:11px}.book-reference-features span{font-size:.94rem}}
+@media(max-width:760px){.books-heading{gap:14px}.books-heading-icon{width:64px;height:64px;flex-basis:64px}.book-reference-card{grid-template-columns:minmax(130px,34%) minmax(0,1fr);gap:18px}.book-reference-purchase{grid-column:1/-1;border-left:0;border-top:2px solid #b7ddda;padding:18px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}.book-reference-buy{grid-column:1/-1;min-height:62px}.book-reference-delivery-title{margin:18px 0 6px}.book-reference-delivery-copy{margin:0 0 12px 0;padding:0;border:0}.book-reference-country-label{grid-column:2;grid-row:2;align-self:end}.book-reference-country{grid-column:2;grid-row:3}.book-reference-description{margin:14px 0}.book-reference-features{margin-top:12px}}
+@media(max-width:520px){.books-heading{align-items:flex-start}.books-heading-icon{width:48px;height:48px;flex-basis:48px}.books-heading-title-row{gap:10px}.books-heading-title-row h2{font-size:2.25rem}.books-heading-rule{height:3px}.books-heading-copy>p{font-size:1rem;line-height:1.35}.book-reference-card{grid-template-columns:1fr;padding:18px;gap:18px}.book-reference-cover img{max-height:390px;max-width:260px}.book-reference-price-tag{left:max(0px,calc(50% - 130px));bottom:10%}.book-reference-details h3{font-size:1.8rem}.book-reference-subtitle{font-size:1.15rem}.book-reference-byline{font-size:.9rem}.book-reference-description{font-size:1rem}.book-reference-features{justify-content:flex-start}.book-reference-features span{font-size:.9rem}.book-reference-purchase{grid-template-columns:1fr;gap:8px}.book-reference-buy{grid-column:auto;font-size:1.1rem}.book-reference-delivery-title{margin:18px 0 0}.book-reference-delivery-copy{margin:0}.book-reference-country-label,.book-reference-country{grid-column:auto;grid-row:auto}}
+
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -1532,76 +1573,101 @@ summary:focus-visible {
 <section id="bookstore" style="padding:36px 0;background:#F3F5F5;color:#163B38;">
   <div style="background:#FFFFFF;border-radius:16px;padding:35px 28px;box-shadow:0 5px 22px rgba(0,0,0,.08);">
 
-    <h2 style="color:#00776E;text-align:center;margin-bottom:12px;">Books</h2>
-    <p style="line-height:1.8;text-align:center;max-width:850px;margin:0 auto 14px;">
+    <div class="books-heading">
+      <svg class="books-heading-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M7 12c10-5 19-3 25 3v39C25 48 16 46 7 51V12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M57 12c-10-5-19-3-25 3v39c7-6 16-8 25-3V12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M32 15v39" fill="none" stroke="currentColor" stroke-width="3"/>
+      </svg>
+      <div class="books-heading-copy">
+        <div class="books-heading-title-row"><h2>Books</h2><span class="books-heading-rule"></span></div>
+        <p>Explore my published works in literature, culture and spirituality.</p>
+      </div>
+    </div>
+
+    <p class="books-intro">
       A collection of books by the author, exploring social, literary and religious themes. More titles will be added soon.
-    </p>
-    <p style="text-align:center;margin-bottom:32px;">
-      <a href="about.html#biography" style="color:#00776E;font-weight:700;">More about the author →</a>
+      <a href="about.html#biography">More about the author →</a>
     </p>
 
+    <h3 class="finished-books-heading">Finished Books</h3>
 
-<!-- FINISHED BOOKS -->
-<h3 style="color:#00776E;margin:30px 0 18px;">Finished Books</h3>
+    <div class="book-grid book-grid-reference">
 
-<div class="book-grid book-grid-horizontal">
+      <article class="book-reference-card">
+        <div class="book-reference-cover">
+          <img src="gurague-names-cover.jpg" alt="Cover of ሽመንዳ Volume I">
+          <span class="book-reference-price-tag">ETB 1,200<br>USD 16</span>
+        </div>
+        <div class="book-reference-details">
+          <h3>ሽመንዳ</h3>
+          <p class="book-reference-subtitle">ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩)</p>
+          <div class="book-reference-byline"><span><strong>Author:</strong> ዲ/ን ኢያሱ አንጋኒ</span><i></i><span><strong>Year:</strong> 2019 ዓ.ም.</span></div>
+          <p class="book-reference-description">The first volume of a three-volume encyclopedic exploration of Gurague names, examining their nature, historical origins, meanings and cultural richness.</p>
+          <div class="book-reference-features">
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v19c-4-3-8-4-13-2V7Zm26 0c-5-2-9-1-13 2v19c4-3 8-4 13-2V7Z"/></svg>236 Pages</span>
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg>B5 Size</span>
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="11" cy="10" r="3" class="icon-cutout"/><circle cx="21" cy="11" r="3" class="icon-cutout"/><circle cx="10" cy="21" r="3" class="icon-cutout"/><circle cx="21" cy="21" r="3" class="icon-cutout"/></svg>Full Color</span>
+          </div>
+        </div>
+        <aside class="book-reference-purchase">
+          <a href="#bookOrderForm" data-select-book="shimenda" class="book-reference-buy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8M12 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg>Buy This Book</a>
+          <div class="book-reference-delivery-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h6l5 6v4H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>Delivery Info</div>
+          <p class="book-reference-delivery-copy">ETB 200 (1–7 books)<br>ETB 400 (8+ books)</p>
+          <label class="book-reference-country-label" for="bookCountryCard1">Country</label>
+          <select class="book-reference-country" id="bookCountryCard1" aria-label="Delivery country for ሽመንዳ"></select>
+        </aside>
+      </article>
 
-  <article class="card book-card-horizontal">
-    <div class="book-horizontal-cover">
-      <img src="gurague-names-cover.jpg" alt="Cover of ሽመንዳ Volume I">
-      <span class="book-price-tag-horizontal">ETB 1,200 | USD 16</span>
-    </div>
-    <div class="book-horizontal-content">
-      <h3>ሽመንዳ</h3>
-      <p class="book-subtitle">ፍካሬ አስማት ዘልሳነ ጒራጔ</p>
-      <p class="book-volume"><strong>Volume I</strong></p>
-      <p class="book-horizontal-description">The first volume of a three-volume encyclopedic exploration of Gurague names, examining their nature, historical origins, meanings and cultural richness.</p>
-      <div class="book-horizontal-meta">
-        <span>B5</span><span>236 pages</span><span>Full color</span><span>2019 ዓ.ም.</span>
-      </div>
-      <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-      <p class="book-horizontal-price">ETB 1,200 <span>|</span> USD 16</p>
-      <a href="#bookOrderForm" data-select-book="shimenda" class="book-action-button">Buy This Book</a>
-    </div>
-  </article>
+      <article class="book-reference-card">
+        <div class="book-reference-cover">
+          <img src="spiritual-journeys-cover.jpg.png" alt="Cover of መንፈሳዊ ጉዞዎች">
+          <span class="book-reference-price-tag">ETB 515<br>USD 3</span>
+        </div>
+        <div class="book-reference-details">
+          <h3>መንፈሳዊ ጉዞዎች</h3>
+          <p class="book-reference-subtitle">በኦርቶዶክሳዊ እይታ</p>
+          <div class="book-reference-byline"><span><strong>Author:</strong> ዲ/ን ኢያሱ አንጋኒ</span><i></i><span><strong>Year:</strong> 2019 ዓ.ም.</span></div>
+          <p class="book-reference-description">A comprehensive guide to Christian pilgrimages to churches, monasteries and other sacred places, covering every stage of the journey—from spiritual and mental preparation to the journey itself and its aftermath—through the lens of Ethiopian Orthodox tradition.</p>
+          <div class="book-reference-features">
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v19c-4-3-8-4-13-2V7Zm26 0c-5-2-9-1-13 2v19c4-3 8-4 13-2V7Z"/></svg>100 Pages</span>
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg>A5 Size</span>
+          </div>
+        </div>
+        <aside class="book-reference-purchase">
+          <a href="#bookOrderForm" data-select-book="spiritual" class="book-reference-buy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8M12 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg>Buy This Book</a>
+          <div class="book-reference-delivery-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h6l5 6v4H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>Delivery Info</div>
+          <p class="book-reference-delivery-copy">ETB 200 (1–7 books)<br>ETB 400 (8+ books)</p>
+          <label class="book-reference-country-label" for="bookCountryCard2">Country</label>
+          <select class="book-reference-country" id="bookCountryCard2" aria-label="Delivery country for መንፈሳዊ ጉዞዎች"></select>
+        </aside>
+      </article>
 
-  <article class="card book-card-horizontal">
-    <div class="book-horizontal-cover">
-      <img src="spiritual-journeys-cover.jpg.png" alt="Cover of መንፈሳዊ ጉዞዎች">
-      <span class="book-price-tag-horizontal">ETB 515 | USD 3</span>
-    </div>
-    <div class="book-horizontal-content">
-      <h3>መንፈሳዊ ጉዞዎች</h3>
-      <p class="book-subtitle">በኦርቶዶክሳዊ እይታ</p>
-      <p class="book-horizontal-description">A comprehensive guide to Christian pilgrimages to churches, monasteries and other sacred places, covering every stage of the journey—from spiritual and mental preparation to the journey itself and its aftermath—through the lens of Ethiopian Orthodox tradition.</p>
-      <div class="book-horizontal-meta">
-        <span>A5</span><span>100 pages</span><span>2019 ዓ.ም.</span>
-      </div>
-      <p class="book-author">Author: ዲ/ን ኢያሱ አንጋኒ</p>
-      <p class="book-horizontal-price">ETB 515 <span>|</span> USD 3</p>
-      <a href="#bookOrderForm" data-select-book="spiritual" class="book-action-button">Buy This Book</a>
-    </div>
-  </article>
+      <article class="book-reference-card">
+        <div class="book-reference-cover">
+          <img src="andit-nigat-hoy-placeholder.svg" alt="Temporary cover concept for አንዲት ንጋት ሆይ">
+          <span class="book-reference-price-tag">ETB 610<br>USD 4</span>
+        </div>
+        <div class="book-reference-details">
+          <h3>አንዲት ንጋት ሆይ</h3>
+          <p class="book-reference-subtitle">መድበለ ግጥም</p>
+          <div class="book-reference-byline"><span><strong>Author:</strong> ዲ/ን ኢያሱ አንጋኒ</span><i></i><span><strong>Year:</strong> 2019 ዓ.ም.</span></div>
+          <p class="book-reference-description">A collection of thought-provoking poems rich in literary wisdom, exploring diverse dimensions of human life—from love and personal experience to politics, society and reflections on the world.</p>
+          <div class="book-reference-features">
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v19c-4-3-8-4-13-2V7Zm26 0c-5-2-9-1-13 2v19c4-3 8-4 13-2V7Z"/></svg>121 Pages</span>
+            <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg>A5 Size</span>
+          </div>
+        </div>
+        <aside class="book-reference-purchase">
+          <a href="#bookOrderForm" data-select-book="poetry" class="book-reference-buy"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 4h4l3 17h17l4-12H8M12 26a2 2 0 1 0 0 .1M24 26a2 2 0 1 0 0 .1"/></svg>Buy This Book</a>
+          <div class="book-reference-delivery-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h18v15H2zM20 13h6l5 6v4H20z"/><circle cx="9" cy="25" r="3"/><circle cx="25" cy="25" r="3"/></svg>Delivery Info</div>
+          <p class="book-reference-delivery-copy">ETB 200 (1–7 books)<br>ETB 400 (8+ books)</p>
+          <label class="book-reference-country-label" for="bookCountryCard3">Country</label>
+          <select class="book-reference-country" id="bookCountryCard3" aria-label="Delivery country for አንዲት ንጋት ሆይ"></select>
+        </aside>
+      </article>
 
-  <article class="card book-card-horizontal">
-    <div class="book-horizontal-cover">
-      <img src="andit-nigat-hoy-placeholder.svg" alt="Temporary cover concept for አንዲት ንጋት ሆይ">
-      <span class="book-price-tag-horizontal">ETB 610 | USD 4</span>
     </div>
-    <div class="book-horizontal-content">
-      <h3>አንዲት ንጋት ሆይ</h3>
-      <p class="book-subtitle">መድበለ ግጥም</p>
-      <p class="book-horizontal-description">A collection of thought-provoking poems rich in literary wisdom, exploring diverse dimensions of human life—from love and personal experience to politics, society and reflections on the world.</p>
-      <div class="book-horizontal-meta">
-        <span>A5</span><span>121 pages</span><span>2019 ዓ.ም.</span>
-      </div>
-      <p class="book-author">Author: ኢያሱ አንጋኒ ደረጃ</p>
-      <p class="book-horizontal-price">ETB 610 <span>|</span> USD 4</p>
-      <a href="#bookOrderForm" data-select-book="poetry" class="book-action-button">Buy This Book</a>
-    </div>
-  </article>
-
-</div>
 
 <!-- BOOKS IN PROGRESS -->
 <div style="margin-top:42px;border-top:2px solid #A6FFF9;padding-top:28px;">
