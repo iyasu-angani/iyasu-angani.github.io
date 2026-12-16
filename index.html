@@ -1578,6 +1578,44 @@ summary:focus-visible {
   .book-reference-card,.book-reference-price-tag,.book-reference-buy{transition:none}
 }
 
+
+/* Final Books heading and price-label treatment */
+.books-heading{
+  display:block;
+  margin:0 0 18px;
+  color:var(--navy);
+}
+.books-heading h2{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1.7rem;
+  line-height:1.2;
+  font-weight:700;
+  color:var(--navy);
+  margin:0 0 18px;
+}
+.book-reference-price-tag{
+  background:#00776E;
+  color:#FFFFFF;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.4;
+  border-radius:7px;
+  transform:none;
+  transition:background-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.book-reference-card:hover .book-reference-price-tag,
+.book-reference-price-tag:focus-visible{
+  background:#A6FFF9;
+  color:#163B38;
+  transform:translateY(-4px) scale(1.035);
+  box-shadow:0 8px 18px rgba(0,119,110,.22);
+  filter:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .book-reference-price-tag{transition:none}
+}
+
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -1719,15 +1757,7 @@ summary:focus-visible {
   <div style="background:#FFFFFF;border-radius:16px;padding:35px 28px;box-shadow:0 5px 22px rgba(0,0,0,.08);">
 
     <div class="books-heading">
-      <svg class="books-heading-icon" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M7 12c10-5 19-3 25 3v39C25 48 16 46 7 51V12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M57 12c-10-5-19-3-25 3v39c7-6 16-8 25-3V12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M32 15v39" fill="none" stroke="currentColor" stroke-width="3"/>
-      </svg>
-      <div class="books-heading-copy">
-        <div class="books-heading-title-row"><h2>Books</h2><span class="books-heading-rule"></span></div>
-        <p>Explore my published works in literature, culture and spirituality.</p>
-      </div>
+      <h2>Books</h2>
     </div>
 
     <p class="books-intro">
