@@ -2092,6 +2092,25 @@ summary:focus-visible {
   const poetryQty = document.getElementById("poetryQuantity");
   const currency = document.getElementById("bookCurrency");
   const country = document.getElementById("bookCountry");
+
+  /* The country selectors shown in each Finished Book card mirror the
+     single delivery-country field used by the existing order calculator. */
+  const cardCountrySelectors = document.querySelectorAll(".book-reference-country");
+  if (country) {
+    if (!country.value) country.value = "Ethiopia";
+    cardCountrySelectors.forEach(selector => {
+      selector.innerHTML = country.innerHTML;
+      selector.value = country.value;
+      selector.addEventListener("change", function () {
+        country.value = this.value;
+        country.dispatchEvent(new Event("change", { bubbles: true }));
+        cardCountrySelectors.forEach(other => { other.value = country.value; });
+      });
+    });
+    country.addEventListener("change", function () {
+      cardCountrySelectors.forEach(selector => { selector.value = country.value; });
+    });
+  }
   const shipping = document.getElementById("bookShipping");
   const grandTotal = document.getElementById("bookGrandTotal");
   const internationalNote = document.getElementById("internationalDeliveryNote");
