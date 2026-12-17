@@ -1589,10 +1589,11 @@ summary:focus-visible {
 .book-reference-subtitle{font-size:clamp(1.15rem,1.8vw,1.65rem);font-weight:800;color:#00776E;line-height:1.45;margin:0 0 14px}
 .book-reference-byline{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;color:#163B38;padding-bottom:15px;border-bottom:2px solid #b7ddda}
 .book-reference-byline i{height:23px;width:1px;background:#00776E;display:block}
+.book-description-mobile{display:none}
 .book-reference-description{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.55;color:#24332f;margin:22px 0}
 .book-reference-features{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;background:#e1f8f6;border-radius:12px;padding:13px 16px;margin-top:auto}
 .book-reference-features span{display:inline-flex;align-items:center;gap:9px;color:#163B38;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;font-weight:700;white-space:nowrap}
-.book-feature-mobile{display:none}
+.book-reference-features .book-feature-mobile{display:none}
 .book-reference-features svg{width:31px;height:31px;fill:#00776E;stroke:#00776E;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .book-reference-features svg .icon-cutout{fill:#e1f8f6;stroke:#e1f8f6}
 .book-reference-purchase{border-left:2px solid #b7ddda;padding:14px 4px 14px 30px;display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
@@ -1623,7 +1624,8 @@ summary:focus-visible {
 
 @media(max-width:1050px){.book-reference-card{grid-template-columns:minmax(170px,25%) minmax(0,1fr) minmax(220px,25%);gap:18px;padding:18px}.book-reference-purchase{padding-left:20px}.book-reference-description{font-size:1rem}.book-reference-features{gap:10px;padding:11px}.book-reference-features span{font-size:.94rem}}
 @media(max-width:760px){.books-heading{gap:14px}.books-heading-icon{width:64px;height:64px;flex-basis:64px}.book-reference-card{grid-template-columns:minmax(130px,34%) minmax(0,1fr);gap:18px}.book-reference-purchase{grid-column:1/-1;border-left:0;border-top:2px solid #b7ddda;padding:18px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:center}.book-reference-buy{grid-column:1/-1;min-height:62px}.book-reference-delivery-title{margin:18px 0 6px}.book-reference-delivery-copy{margin:0 0 12px 0;padding:0;border:0}.book-reference-reader{grid-column:1/-1;margin-top:12px}.book-reference-description{margin:14px 0}.book-reference-features{margin-top:12px}}
-@media(max-width:520px){.book-feature-desktop{display:none}.book-feature-mobile{display:inline}.books-heading{align-items:flex-start}.books-heading-icon{width:48px;height:48px;flex-basis:48px}.books-heading-title-row{gap:10px}.books-heading-title-row h2{font-size:2.25rem}.books-heading-rule{height:3px}.books-heading-copy>p{font-size:1rem;line-height:1.35}.book-reference-card{grid-template-columns:1fr;padding:18px;gap:18px}.book-reference-cover img{max-height:390px;max-width:260px}.book-reference-price-tag{left:max(0px,calc(50% - 130px));bottom:10%}.book-reference-details h3{font-size:1.8rem}.book-reference-subtitle{font-size:1.15rem}.book-reference-byline{font-size:.9rem}.book-reference-description{font-size:1rem}.book-reference-features{justify-content:flex-start}.book-reference-features span{font-size:.9rem}.book-reference-purchase{grid-template-columns:1fr;gap:8px}.book-reference-buy{grid-column:auto;font-size:1.1rem}.book-reference-delivery-title{margin:18px 0 0}.book-reference-delivery-copy{margin:0}.book-reference-reader{grid-column:auto}}
+.book-description-mobile{display:block}
+@media(max-width:520px){.book-description-desktop{display:none}.book-description-mobile{display:block}.book-reference-features .book-feature-desktop{display:none}.book-reference-features .book-feature-mobile{display:inline}.books-heading{align-items:flex-start}.books-heading-icon{width:48px;height:48px;flex-basis:48px}.books-heading-title-row{gap:10px}.books-heading-title-row h2{font-size:2.25rem}.books-heading-rule{height:3px}.books-heading-copy>p{font-size:1rem;line-height:1.35}.book-reference-card{grid-template-columns:1fr;padding:18px;gap:18px}.book-reference-cover img{max-height:390px;max-width:260px}.book-reference-price-tag{left:max(0px,calc(50% - 130px));bottom:10%}.book-reference-details h3{font-size:1.8rem}.book-reference-subtitle{font-size:1.15rem}.book-reference-byline{font-size:.9rem}.book-reference-description{font-size:1rem}.book-reference-features{justify-content:flex-start}.book-reference-features span{font-size:.9rem}.book-reference-purchase{grid-template-columns:1fr;gap:8px}.book-reference-buy{grid-column:auto;font-size:1.1rem}.book-reference-delivery-title{margin:18px 0 0}.book-reference-delivery-copy{margin:0}.book-reference-reader{grid-column:auto}}
 
 
 /* Finished Books refinements: match the site's typography and keep cards landscape */
@@ -1970,7 +1972,7 @@ summary:focus-visible {
           <h3>ሽመንዳ</h3>
           <p class="book-reference-subtitle">ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩)</p>
           <div class="book-reference-byline"><span><strong>Author:</strong> ዲ/ን ኢያሱ አንጋኒ</span><i></i><span><strong>Year:</strong> 2019 ዓ.ም.</span></div>
-          <p class="book-reference-description">The first volume of a three-volume encyclopedic exploration of Gurague names, examining their nature, historical origins, meanings and cultural richness.</p>
+          <p class="book-reference-description"><span class="book-description-desktop">The first volume of a three-volume encyclopedic exploration of Gurague names, examining their nature, historical origins, meanings and cultural richness.</span><span class="book-description-mobile">The first volume in a three-part exploration of Gurague names, their origins, meanings and cultural significance.</span></p>
           <div class="book-reference-features">
             <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v19c-4-3-8-4-13-2V7Zm26 0c-5-2-9-1-13 2v19c4-3 8-4 13-2V7Z"/></svg><span class="book-feature-desktop">236 Pages</span><span class="book-feature-mobile">236</span></span>
             <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg><span class="book-feature-desktop">B5 Size</span><span class="book-feature-mobile">B5</span></span>
@@ -2028,7 +2030,7 @@ summary:focus-visible {
           <h3>መንፈሳዊ ጉዞዎች</h3>
           <p class="book-reference-subtitle">በኦርቶዶክሳዊ እይታ</p>
           <div class="book-reference-byline"><span><strong>Author:</strong> ዲ/ን ኢያሱ አንጋኒ</span><i></i><span><strong>Year:</strong> 2019 ዓ.ም.</span></div>
-          <p class="book-reference-description">A comprehensive guide to Christian pilgrimages to churches, monasteries and other sacred places, covering every stage of the journey—from spiritual and mental preparation to the journey itself and its aftermath—through the lens of Ethiopian Orthodox tradition.</p>
+          <p class="book-reference-description"><span class="book-description-desktop">A comprehensive guide to Christian pilgrimages to churches, monasteries and other sacred places, covering every stage of the journey—from spiritual and mental preparation to the journey itself and its aftermath—through the lens of Ethiopian Orthodox tradition.</span><span class="book-description-mobile">A guide to Christian pilgrimages through the Ethiopian Orthodox tradition, from spiritual preparation to the journey home.</span></p>
           <div class="book-reference-features">
             <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v19c-4-3-8-4-13-2V7Zm26 0c-5-2-9-1-13 2v19c4-3 8-4 13-2V7Z"/></svg>100 Pages</span>
             <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg>A5 Size</span>
@@ -2085,7 +2087,7 @@ summary:focus-visible {
           <h3>አንዲት ንጋት ሆይ</h3>
           <p class="book-reference-subtitle">መድበለ ግጥም</p>
           <div class="book-reference-byline"><span><strong>Author:</strong> ዲ/ን ኢያሱ አንጋኒ</span><i></i><span><strong>Year:</strong> 2019 ዓ.ም.</span></div>
-          <p class="book-reference-description">A collection of thought-provoking poems rich in literary wisdom, exploring diverse dimensions of human life—from love and personal experience to politics, society and reflections on the world.</p>
+          <p class="book-reference-description"><span class="book-description-desktop">A collection of thought-provoking poems rich in literary wisdom, exploring diverse dimensions of human life—from love and personal experience to politics, society and reflections on the world.</span><span class="book-description-mobile">Poems exploring love, personal experience, society, politics and the human condition.</span></p>
           <div class="book-reference-features">
             <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2v19c-4-3-8-4-13-2V7Zm26 0c-5-2-9-1-13 2v19c4-3 8-4 13-2V7Z"/></svg>121 Pages</span>
             <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 13 7-13 7L3 10l13-7Zm-13 13 13 7 13-7M3 23l13 7 13-7"/></svg>A5 Size</span>
