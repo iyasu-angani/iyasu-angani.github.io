@@ -1265,6 +1265,61 @@ summary:focus-visible {
   }
 }
 
+
+/* Mobile ABOUT navigation: always-visible compact section grid */
+@media (max-width: 700px) {
+  .primary-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .main-navlinks,
+  .primary-nav.mobile-open .main-navlinks {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    flex: 0 0 100%;
+    order: 3;
+    gap: 0;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(166, 255, 249, .28);
+  }
+
+  .main-navlinks > a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 10px;
+    border: 0;
+    border-bottom: 1px solid rgba(166, 255, 249, .16);
+    color: var(--white);
+    text-align: left;
+    font-size: .72rem;
+    letter-spacing: .025em;
+    line-height: 1.25;
+  }
+
+  .main-navlinks > a:nth-child(odd) {
+    border-right: 1px solid rgba(166, 255, 249, .16);
+  }
+
+  .main-navlinks > a:hover,
+  .main-navlinks > a:focus-visible {
+    color: #A6FFF9;
+    background: rgba(166, 255, 249, .08);
+  }
+}
+
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -1327,12 +1382,12 @@ summary:focus-visible {
 </button>
 
 <div class="main-navlinks" id="main-navigation">
-        <a href="#biography">Biography</a>
-        <a href="#education">Education</a>
-        <a href="#career">Professional Experience</a>
-        <a href="#publications">Research &amp; Publications</a>
-        <a href="#media">Public Engagement</a>
-        <a href="#culture">Religious Contributions</a>
+        <a href="#biography">Bio</a>
+        <a href="#education">Academic</a>
+        <a href="#career">Professional</a>
+        <a href="#publications">Publications</a>
+        <a href="#media">Outreach</a>
+        <a href="#culture">Faith &amp; Culture</a>
       </div>
 
 
