@@ -1266,16 +1266,22 @@ summary:focus-visible {
 }
 
 
-/* Desktop ABOUT navigation: balanced spacing after the monogram */
+/* Desktop ABOUT navigation: compact group, positioned close to the monogram */
 @media (min-width: 701px) {
+  .primary-nav {
+    justify-content: flex-start;
+    gap: clamp(24px, 3vw, 38px);
+  }
+
   .primary-nav .brand {
     flex: 0 0 auto;
   }
 
   .main-navlinks {
-    justify-content: flex-end;
-    gap: clamp(14px, 1.5vw, 22px);
-    margin-left: clamp(24px, 3vw, 40px);
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    gap: clamp(16px, 1.4vw, 20px);
+    margin-left: 0;
   }
 }
 
