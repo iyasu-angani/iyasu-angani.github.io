@@ -1107,6 +1107,32 @@ summary:focus-visible {
   }
 }
 
+/* Desktop homepage navigation: match the About page's balanced spacing */
+@media (min-width: 901px) {
+  .primary-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .primary-nav .brand {
+    flex: 0 0 auto;
+  }
+
+  .primary-nav .main-navlinks {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 18px;
+    margin-left: 230px;
+  }
+
+  .primary-nav .collaborate-button {
+    flex: 0 0 auto;
+    margin-left: 0;
+  }
+}
+
 /* Personal monogram in the main navigation */
 .brand {
   display: inline-flex;
