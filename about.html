@@ -1266,11 +1266,11 @@ summary:focus-visible {
 }
 
 
-/* Desktop ABOUT navigation: generous monogram offset and even link spacing */
+/* Desktop ABOUT navigation: clear monogram offset and links spread across available space */
 @media (min-width: 701px) {
   .primary-nav {
     justify-content: flex-start;
-    gap: 200px;
+    gap: 250px;
   }
 
   .primary-nav .brand {
@@ -1278,9 +1278,9 @@ summary:focus-visible {
   }
 
   .main-navlinks {
-    flex: 0 1 auto;
-    justify-content: flex-start;
-    gap: 42px;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: 18px;
     margin-left: 0;
   }
 }
