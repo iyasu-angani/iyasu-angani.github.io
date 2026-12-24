@@ -1004,6 +1004,26 @@ summary:focus-visible {
   height: 19px;
 }
 
+@media (min-width: 901px) {
+  .quantity-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .quantity-field label {
+    margin-top: 0 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .quantity-control {
+    justify-content: center;
+    margin-top: 12px;
+  }
+}
+
 @media (max-width: 600px) {
   .utility-inner {
     justify-content: center;
@@ -1343,10 +1363,12 @@ summary:focus-visible {
 .quantity-control {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 0;
 }
+
+.quantity-field { margin-top: 12px; }
 
 .quantity-control button {
   width: 38px;
@@ -2322,33 +2344,39 @@ summary:focus-visible {
   <div class="card" id="shimendaBookChoice">
     <strong>ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩)</strong>
     <p>ETB 1,200 | USD 16 per copy</p>
-    <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
-    <div class="quantity-control">
+    <div class="quantity-field">
+      <label for="shimendaQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
+      <div class="quantity-control">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="-1" aria-label="Remove one copy">−</button>
       <input id="shimendaQuantity" name="Shimenda Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
       <button type="button" data-quantity-for="shimendaQuantity" data-step="1" aria-label="Add one copy">+</button>
+      </div>
     </div>
   </div>
 
   <div class="card" id="spiritualBookChoice">
     <strong>መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ</strong>
     <p>ETB 515 | USD 3 per copy</p>
-    <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
-    <div class="quantity-control">
+    <div class="quantity-field">
+      <label for="spiritualQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
+      <div class="quantity-control">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="-1" aria-label="Remove one copy">−</button>
       <input id="spiritualQuantity" name="Spiritual Journeys Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
       <button type="button" data-quantity-for="spiritualQuantity" data-step="1" aria-label="Add one copy">+</button>
+      </div>
     </div>
   </div>
 
   <div class="card" id="poetryBookChoice">
     <strong>አንዲት ንጋት ሆይ፡ መድበለ ግጥም</strong>
     <p>ETB 610 | USD 4 per copy</p>
-    <label for="poetryQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
-    <div class="quantity-control">
+    <div class="quantity-field">
+      <label for="poetryQuantity" style="display:block;font-weight:600;margin-top:12px;">Number of copies</label>
+      <div class="quantity-control">
       <button type="button" data-quantity-for="poetryQuantity" data-step="-1" aria-label="Remove one copy">−</button>
       <input id="poetryQuantity" name="Poetry Collection Quantity" type="number" min="0" step="1" value="1" inputmode="numeric">
       <button type="button" data-quantity-for="poetryQuantity" data-step="1" aria-label="Add one copy">+</button>
+      </div>
     </div>
   </div>
 
@@ -2594,9 +2622,9 @@ summary:focus-visible {
 
         <div style="background:#F3F5F5;border:1px solid #C7D5D3;border-radius:9px;padding:18px;margin:22px 0;">
           <h3 style="color:#00776E;margin:0 0 12px;">Order Summary</h3>
-          <p>ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): <strong id="shimendaLineTotal">ETB 0 / USD 0</strong></p>
-          <p>መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: <strong id="spiritualLineTotal">ETB 0 / USD 0</strong></p>
-          <p>አንዲት ንጋት ሆይ፡ መድበለ ግጥም: <strong id="poetryLineTotal">ETB 0 / USD 0</strong></p>
+          <p id="shimendaSummaryRow">ሽመንዳ፡ ፍካሬ አስማት ዘልሳነ ጒራጔ (ክፍል ፩): <strong id="shimendaLineTotal">ETB 0 / USD 0</strong></p>
+          <p id="spiritualSummaryRow">መንፈሳዊ ጉዞዎች፡ በኦርቶዶክሳዊ እይታ: <strong id="spiritualLineTotal">ETB 0 / USD 0</strong></p>
+          <p id="poetrySummaryRow">አንዲት ንጋት ሆይ፡ መድበለ ግጥም: <strong id="poetryLineTotal">ETB 0 / USD 0</strong></p>
           <p style="font-size:1.1rem;">Book subtotal: <strong id="bookSubtotal">Select a currency</strong></p>
           <p id="bookShippingRow">Delivery: <strong id="bookShipping">Enter delivery country</strong></p>
           <p style="font-size:1.1rem;font-weight:700;">Order total: <strong id="bookGrandTotal">Enter delivery country</strong></p>
@@ -2759,6 +2787,10 @@ addAnotherBook.addEventListener("click", function () {
     const q2 = Number(spiritualQty.value);
     const q3 = Number(poetryQty.value);
     const curr = currency.value;
+
+    document.getElementById("shimendaSummaryRow").hidden = q1 === 0;
+    document.getElementById("spiritualSummaryRow").hidden = q2 === 0;
+    document.getElementById("poetrySummaryRow").hidden = q3 === 0;
 
     const valid = Number.isInteger(q1) && q1 >= 0 &&
                   Number.isInteger(q2) && q2 >= 0 &&
