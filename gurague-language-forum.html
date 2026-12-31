@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gurague Language Forum: The Future of the Gurague Language — a public dialogue on linguistic diversity, intergenerational transmission and digital language development.">
+  <meta name="theme-color" content="#00776E">
+  <title>Gurague Language Forum | The Future of the Gurague Language</title>
+  <style>
+    :root {
+      --teal:#00776E; --aqua:#A6FFF9; --ink:#163B38;
+      --paper:#F3F5F5; --white:#FFFFFF; --muted:#536B68;
+      --line:#DCE7E5; --soft:#E8F7F5;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--teal)}
+    .wrap{width:min(1060px,92%);margin:auto}
+    .topbar{background:var(--ink);color:#fff}
+    .topbar .wrap{min-height:40px;display:flex;align-items:center;justify-content:flex-end}
+    .topbar a{color:#fff;text-decoration:none;font-size:.88rem;font-weight:600}
+    .topbar a:hover{color:var(--aqua)}
+    header{background:var(--teal);color:#fff}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.035em}
+    .brand img{width:30px;height:30px;object-fit:contain}
+    .back{color:var(--ink);background:var(--aqua);padding:9px 15px;border-radius:6px;text-decoration:none;font-weight:700;white-space:nowrap}
+    .back:hover{background:#fff}
+    .hero{background:linear-gradient(120deg,#00776E 0%,#075A55 100%);color:#fff;padding:76px 0 70px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff25;border-radius:50%;right:-115px;top:-205px;box-shadow:0 0 0 42px #ffffff0b,0 0 0 84px #ffffff08;pointer-events:none}
+    .eyebrow{color:var(--aqua);font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;max-width:850px;margin:12px 0}
+    .subtitle{font-size:clamp(1.08rem,2.2vw,1.35rem);font-weight:600;color:#e9fffd;max-width:800px;margin:0}
+    .hero-note{margin-top:25px;display:inline-block;padding:8px 14px;border:1px solid #a6fff980;border-radius:4px;color:var(--aqua);font-size:.83rem;font-weight:800;letter-spacing:.08em}
+    main{padding:42px 0 70px}
+    .intro{font-size:1.08rem;color:#435F5B;max-width:900px}
+    section{padding:30px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:1.55rem;line-height:1.25;color:var(--teal);margin:0 0 16px}
+    h3{font-size:1.08rem;color:var(--teal);margin:0 0 8px}
+    p{margin:8px 0 14px}
+    ul{padding-left:22px;margin:10px 0}
+    li{margin:6px 0}
+    .theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .theme-card,.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:21px}
+    .theme-number{color:var(--teal);font-size:.78rem;font-weight:800;letter-spacing:.12em}
+    .theme-card h3{margin-top:8px}
+    .theme-card em{display:block;color:var(--muted);font-size:.94rem;line-height:1.5;margin:8px 0 12px}
+    .notice{background:var(--soft);border-left:4px solid var(--teal);padding:15px 18px;border-radius:4px;margin:16px 0}
+    .callout{background:#fff;border:1px solid var(--line);border-radius:9px;padding:24px}
+    .form-intro{font-size:1.02rem;margin-bottom:24px}
+    form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px);box-shadow:0 5px 18px #163b380a}
+    fieldset{border:0;padding:0;margin:0}
+    fieldset+fieldset{border-top:1px solid var(--line);padding-top:25px;margin-top:28px}
+    legend{font-size:1.28rem;font-weight:800;color:var(--teal);margin-bottom:18px}
+    .field{margin-bottom:18px}
+    label,.field-label{display:block;font-weight:650;margin-bottom:7px}
+    .hint{display:block;color:var(--muted);font-size:.86rem;margin-top:5px}
+    input[type=text],input[type=email],input[type=tel],select,textarea{
+      width:100%;padding:12px 13px;border:1px solid #cbdad7;border-radius:6px;
+      background:#fff;color:var(--ink);font:inherit;line-height:1.45
+    }
+    textarea{min-height:165px;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:3px solid #a6fff966;border-color:var(--teal)}
+    .radio-list{display:grid;gap:9px}
+    .radio-option{display:flex;align-items:flex-start;gap:10px;font-weight:400;margin:0}
+    .radio-option input{margin-top:6px;accent-color:var(--teal)}
+    input[type=file]{width:100%;padding:11px;border:1px dashed #9db9b4;border-radius:6px;background:#f8fbfa}
+    .word-count{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;margin-top:6px}
+    .word-count.invalid{color:#a33}
+    .submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+    button[type=submit]{border:0;border-radius:7px;padding:13px 23px;background:var(--teal);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+    button[type=submit]:hover{background:var(--ink)}
+    .small{font-size:.87rem;color:var(--muted)}
+    footer{background:var(--teal);color:#fff;padding:27px 0;text-align:center}
+    footer p{margin:4px 0}
+    footer a{color:var(--aqua)}
+    @media(max-width:800px){.theme-grid{grid-template-columns:1fr}.hero{padding:58px 0}.nav{min-height:68px}}
+    @media(max-width:520px){.brand{font-size:.83rem}.brand img{width:25px;height:25px}.back{font-size:.82rem;padding:8px 10px}.topbar .wrap{min-height:36px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><a href="https://iyasu-angani.github.io/">← Back to main website</a></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://iyasu-angani.github.io/">
+        <img src="monogram-aqua.svg" alt="">
+        <span>IYASU ANGANI DEREJA</span>
+      </a>
+      <a class="back" href="#submission">Submit a Presentation</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">A public intellectual forum</div>
+      <h1>GURAGUE LANGUAGE FORUM</h1>
+      <p class="subtitle">The Future of the Gurague Language: Challenges, Opportunities and Pathways for Development</p>
+      <div class="hero-note">CALL FOR PRESENTATIONS</div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="intro">The Gurague Language Forum invites researchers, educators, writers, students, technology practitioners, language enthusiasts and interested members of the wider community to share ideas and explore constructive pathways for the advancement of the Gurague language.</p>
+
+    <section>
+      <h2>Background and Rationale</h2>
+      <p>Language is more than a means of communication. It carries the identity, collective memory, knowledge and lived experiences of a community. Its continued development and transmission are therefore essential to the intellectual and social vitality of that community.</p>
+      <p>The Gurague language, with its diverse linguistic varieties and rich expressions, faces important questions concerning its present condition and future development. These include the relationship between its dialects, the declining use of the language among younger generations, and the opportunities offered by modern technology for its documentation, promotion and advancement.</p>
+      <p>Addressing these questions requires open dialogue, informed perspectives, collective reflection and practical initiatives. The Gurague Language Forum is intended as a public platform for exchanging ideas and identifying constructive pathways forward.</p>
+    </section>
+
+    <section>
+      <h2>Objectives</h2>
+      <ul>
+        <li>Encourage informed discussion on the current state and future development of the Gurague language.</li>
+        <li>Explore the opportunities and challenges associated with linguistic and dialectal diversity.</li>
+        <li>Examine ways of strengthening language transmission among younger generations.</li>
+        <li>Explore the application of modern technology and artificial intelligence in language development.</li>
+        <li>Encourage research, documentation, collaboration and practical initiatives.</li>
+        <li>Identify possible areas of collective action for the advancement of the language.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Thematic Areas</h2>
+      <div class="theme-grid">
+        <article class="theme-card">
+          <div class="theme-number">THEME 01</div>
+          <h3>Linguistic Diversity and the Question of Unification</h3>
+          <em>One Language, Many Voices: Understanding Dialectal Diversity and Exploring Common Ground.</em>
+          <ul>
+            <li>Identification and documentation of dialects and linguistic varieties.</li>
+            <li>The significance of dialectal diversity.</li>
+            <li>Benefits and challenges of a common written or standardized form.</li>
+            <li>Unity while preserving local varieties.</li>
+          </ul>
+        </article>
+        <article class="theme-card">
+          <div class="theme-number">THEME 02</div>
+          <h3>Intergenerational Language Transmission</h3>
+          <em>Bridging Generations: Reconnecting Young People with the Gurague Language.</em>
+          <ul>
+            <li>Changing patterns of language use among young people.</li>
+            <li>Family, community and educational roles.</li>
+            <li>Speaking, reading and writing initiatives.</li>
+            <li>Literature, music, creative expression and social media.</li>
+          </ul>
+        </article>
+        <article class="theme-card">
+          <div class="theme-number">THEME 03</div>
+          <h3>Technology and Digital Language Development</h3>
+          <em>Gurague in the Digital Age: Innovation, Artificial Intelligence and New Opportunities.</em>
+          <ul>
+            <li>Digital documentation and linguistic resources.</li>
+            <li>Dictionaries, learning materials and online libraries.</li>
+            <li>AI for translation, transcription and language learning.</li>
+            <li>Speech technologies and digital language tools.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="small">Contributions addressing related subjects or connecting more than one thematic area are also welcome.</p>
+    </section>
+
+    <section>
+      <h2>Who Can Participate?</h2>
+      <p>The forum is open to anyone with relevant knowledge, experience, research interests or practical ideas concerning the Gurague language. Researchers, academics, linguists, educators, students, writers, technology professionals, language enthusiasts and interested members of the wider community are encouraged to participate.</p>
+      <p>Participation is not restricted by ethnicity, professional background or place of origin.</p>
+    </section>
+
+    <section>
+      <h2>Types of Contributions</h2>
+      <ul>
+        <li><strong>Research papers:</strong> Original scholarly research, linguistic analyses and evidence-based studies.</li>
+        <li><strong>Structured presentations:</strong> Informed observations, practical experiences, documented knowledge, innovative ideas and proposals relevant to the themes.</li>
+      </ul>
+      <p>Both theoretical and practical contributions are encouraged. Submissions should have a clear subject, meaningful discussion and, wherever possible, practical recommendations.</p>
+    </section>
+
+    <section>
+      <h2>Language of the Forum</h2>
+      <p>Amharic will serve as the principal language of presentations and discussions. However, the use of Guragic is strongly encouraged and will have a significant place in the forum. Contributors may incorporate Guragic expressions, examples, linguistic data and explanations into their presentations.</p>
+    </section>
+
+    <section>
+      <h2>Submission and Selection</h2>
+      <p>An abstract or presentation summary of <strong>150–300 words</strong> is required. It should briefly outline the subject, main arguments or ideas, approach where applicable, and expected contribution to the discussion.</p>
+      <p>Full papers and presentation slides are not required at the initial submission stage. One optional supporting document may be attached to the form. Selected contributors may be asked for further materials.</p>
+      <p>Submissions will be reviewed by the organizing team, with subject-matter consultation where necessary. Selection will be based on relevance, clarity, originality and potential contribution. Academic credentials are not a mandatory condition.</p>
+      <p>Each selected presentation will be allocated approximately <strong>10–20 minutes</strong>, depending on the nature of the contribution and the final programme. Presentations will be followed by a moderated panel discussion and audience participation.</p>
+      <div class="notice"><strong>Submission deadline:</strong> To be announced<br><strong>Notification of selection:</strong> To be announced</div>
+    </section>
+
+    <section>
+      <h2>Event Information</h2>
+      <div class="callout">
+        <p><strong>Format:</strong> Live public panel discussion</p>
+        <p><strong>Platform:</strong> TikTok LIVE</p>
+        <p><strong>Date and time:</strong> To be announced</p>
+        <p>Event details and the programme will be communicated through the official announcement channels and this webpage.</p>
+      </div>
+    </section>
+
+    <section id="submission">
+      <h2>Submit Your Presentation</h2>
+      <p class="form-intro">We invite you to share your proposed contribution to the Gurague Language Forum. Please provide the details accordingly.</p>
+
+      <form id="forumSubmissionForm" action="https://formsubmit.co/iyasuangani@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Gurague Language Forum — Presentation Submission">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_url" value="https://iyasu-angani.github.io/gurague-language-forum.html">
+
+        <fieldset>
+          <legend>Section A — Presentation Information</legend>
+          <div class="field">
+            <label for="presentationTitle">Proposed presentation title *</label>
+            <input id="presentationTitle" name="Presentation Title" type="text" required maxlength="180">
+          </div>
+          <div class="field">
+            <span class="field-label">Thematic area *</span>
+            <div class="radio-list">
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Linguistic Diversity and the Question of Unification" required> <span>Linguistic Diversity and the Question of Unification</span></label>
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Intergenerational Language Transmission"> <span>Intergenerational Language Transmission</span></label>
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Technology and Digital Language Development"> <span>Technology and Digital Language Development</span></label>
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Related or interdisciplinary subject"> <span>Related or interdisciplinary subject</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Type of contribution *</span>
+            <div class="radio-list">
+              <label class="radio-option"><input type="radio" name="Contribution Type" value="Research paper" required> <span>Research paper</span></label>
+              <label class="radio-option"><input type="radio" name="Contribution Type" value="Structured presentation"> <span>Structured presentation</span></label>
+              <label class="radio-option"><input type="radio" name="Contribution Type" value="Practical experience or proposal"> <span>Practical experience or proposal</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="abstract">Abstract / presentation summary (150–300 words) *</label>
+            <textarea id="abstract" name="Abstract / Presentation Summary" required placeholder="Briefly outline your subject, main ideas or arguments, approach where applicable, and expected contribution."></textarea>
+            <div class="word-count"><span id="wordCount">0 words</span><span>Required: 150–300 words</span></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Preferred presentation language *</span>
+            <div class="radio-list">
+              <label class="radio-option"><input type="radio" name="Preferred Language" value="Amharic" required> <span>Amharic</span></label>
+              <label class="radio-option"><input type="radio" name="Preferred Language" value="Guragic"> <span>Guragic</span></label>
+              <label class="radio-option"><input type="radio" name="Preferred Language" value="Both Amharic and Guragic"> <span>Both Amharic and Guragic</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="supportingFile">Supporting document (optional)</label>
+            <input id="supportingFile" name="Supporting Document" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx">
+            <span class="hint">One optional PDF, DOC, DOCX, PPT or PPTX file. Maximum file size: 10 MB.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Section B — Personal Information</legend>
+          <div class="field">
+            <label for="fullName">Full name *</label>
+            <input id="fullName" name="Full Name" type="text" required autocomplete="name" maxlength="140">
+          </div>
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="contact">Phone number / Telegram contact</label>
+            <input id="contact" name="Phone or Telegram Contact" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="background">Professional or academic background (optional)</label>
+            <textarea id="background" name="Professional or Academic Background" rows="3" style="min-height:90px" placeholder="Briefly describe any relevant background or experience."></textarea>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit">Submit Presentation</button>
+          <span class="small">Please review your information before submitting.</span>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>An Invitation to Contribute</h2>
+      <p>The future of a language cannot depend on isolated efforts alone. It requires dialogue, shared knowledge, collective commitment and practical action.</p>
+      <p>Whether you approach the Gurague language through academic research, education, technology, creative expression or lived experience, your contribution can help broaden our understanding and identify new possibilities.</p>
+      <p><strong>Let us explore the challenges, recognize the opportunities and contribute to the future of the Gurague language.</strong></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>GURAGUE LANGUAGE FORUM</strong></p>
+      <p>The Future of the Gurague Language: Challenges, Opportunities and Pathways for Development</p>
+      <p><a href="https://iyasu-angani.github.io/">Back to the main website</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('forumSubmissionForm');
+      const abstract = document.getElementById('abstract');
+      const wordCount = document.getElementById('wordCount');
+      const fileInput = document.getElementById('supportingFile');
+
+      function countWords(value) {
+        const trimmed = value.trim();
+        return trimmed ? trimmed.split(/\s+/).length : 0;
+      }
+
+      function updateWordCount() {
+        const count = countWords(abstract.value);
+        wordCount.textContent = count + (count === 1 ? ' word' : ' words');
+        wordCount.classList.toggle('invalid', count > 0 && (count < 150 || count > 300));
+      }
+
+      abstract.addEventListener('input', updateWordCount);
+
+      form.addEventListener('submit', function (event) {
+        const count = countWords(abstract.value);
+        if (count < 150 || count > 300) {
+          event.preventDefault();
+          abstract.setCustomValidity('Please provide an abstract of 150–300 words. Your current word count is ' + count + '.');
+          abstract.reportValidity();
+          abstract.focus();
+          return;
+        }
+        abstract.setCustomValidity('');
+
+        if (fileInput.files.length && fileInput.files[0].size > 10 * 1024 * 1024) {
+          event.preventDefault();
+          alert('The supporting document must not exceed 10 MB.');
+          fileInput.focus();
+        }
+      });
+
+      abstract.addEventListener('input', function () {
+        abstract.setCustomValidity('');
+      });
+    })();
+  </script>
+</body>
+</html>
