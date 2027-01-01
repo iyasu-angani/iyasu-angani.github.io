@@ -312,6 +312,28 @@
   Object.assign(textTranslations, forumTranslations);
 
   Object.assign(textTranslations, {
+
+    "Language and Its Importance": "ቋንቋና ጠቀሜታው",
+    "Current Situation and Challenges": "አሁናዊ ሁኔታና ተግዳሮቶች",
+    "Purpose of the Forum": "የመድረኩ ዓላማ",
+    "Thematic Areas": "የትኩረት መስኮች",
+    "Who Can Participate?": "ተሳታፊዎች",
+    "Types of Contributions": "የአበርክቶ ዓይነቶች",
+    "Language of the Forum": "የመድረኩ ቋንቋ",
+    "Abstract Submission": "ንጥረ-ጭብጥ ማቅረቢያ",
+    "Full Papers and Presentation Slides": "ሙሉ ጽሑፎችና የገለጻ ስላይዶች",
+    "Selection Criteria": "አመራረጥ",
+    "Presentation Duration": "የገለጻ ጊዜ",
+    "Forum Format": "አቀራረብ",
+    "Date and Submission Deadline": "ቀንና የማብቂያ ጊዜ",
+    "Sponsorship & Partnerships": "ድጋፍና ትብብር",
+    "Contact Information": "ለተጨማሪ መረጃ",
+    "Closing": "ማጠቃለያ",
+    "GURAGUE LANGUAGE FORUM": "ስለጒራጊና – የውይይት መድረክ",
+    "CALL FOR PRESENTATIONS": "የገለጻ ጥሪ",
+    "FORUM – IDEAS CORNER | ወባጀ – ማዕደ ሓሳብ": "ወባጀ – ማዕደ ሓሳብ"
+,
+
     "Language is more than a means of communication; it reflects a community's identity, collective memory, knowledge, and life experiences. Preserving, developing, and passing a language from one generation to another means safeguarding all these valuable resources. Language therefore plays an irreplaceable role in the holistic development of a community.": "ቋንቋ ከመግባቢያነት ባሻገር የአንድን ማኅበረሰብ ማንነት፣ የጋራ ትውስታ፣ እውቀትና የሕይወት ተሞክሮዎችን የሚያንጸባርቅ እሴት ነው። ስለዚህ ቋንቋን ተንከባክቦ መጠበቅ፣ ማሳደግና ከትውልድ ወደ ትውልድ ማስተላለፍ እነዚህን ሀብቶች ሁሉ መጠበቅ ማለት በመሆኑ ለማኅበረሰቡ ሁለንተናዊ እድገት የማይተካ ሚና ይኖረዋል።",
     "Despite its richness in dialects and forms of expression, the Gurague language faces a range of concerns regarding its current state and future development. These include dialectal and linguistic considerations, intergenerational transmission, and the influence of technology.": "ጒራጊና በዘዬዎችና በአገላለጽ ሀብቶች የበለጸገ ቢሆንም፣ አሁን ካለበት ሁኔታና ከወደፊት እድገቱ ጋር በተያያዘ የተለያዩ ስጋቶች ተጋርጠውበታል። ከእነዚህም መካከል ሥነዘዬአዊ ጉዳዮች፣ ቋንቋውን ከትውልድ ወደ ትውልድ ማስተላለፍና የቴክኖሎጂ ተጽዕኖ ይገኙበታል።",
     "The forum aims to create an open and constructive platform for discussing the future direction of the language, exchanging knowledge, and fostering collaboration. It seeks to bring together researchers, scholars, contributors to the field, young people, and all those with an interest in the language.": "መድረኩ የቋንቋውን የወደፊት አቅጣጫ በተመለከተ ለመወያየት፣ ዕውቀትን ለመለዋወጥና ትብብርን ለማጠናከር ክፍትና ገንቢ የሆነ መድረክ ለመፍጠር ያለመ ነው። በዚህም መሠረት ተመራማሪዎችን፣ ምሁራንን፣ በዘርፉ አስተዋጽኦ የሚያደርጉ ሰዎችን፣ ወጣቶችንና ፍላጎት ያላቸውን ሁሉ በአንድነት ለማገናኘት ይፈለጋል።",
