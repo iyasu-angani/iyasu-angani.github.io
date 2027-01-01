@@ -149,6 +149,21 @@
     .feature-card p{font-size:.9rem;line-height:1.45;text-align:center;margin:0;color:#183b38}
     @media(max-width:760px){.hero{padding-bottom:96px}.hero-ribbon{height:98px}.feature-strip{padding:24px 0 28px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.feature-card{min-height:138px}.feature-card:nth-child(3){border-left:0}.feature-card:nth-child(n+3){border-top:1px solid #bfe8e4;padding-top:18px}.feature-icon{width:68px;height:68px}.feature-icon svg{width:40px;height:40px}}
     @media(max-width:420px){.feature-card{padding-left:10px;padding-right:10px}.feature-card h2{font-size:1.02rem}.feature-card p{font-size:.86rem}.feature-icon{width:60px;height:60px}}
+
+    /* Exact reference palette for the hero transition and four highlights */
+    .hero{background-image:linear-gradient(90deg,rgba(8,66,61,.94) 0%,rgba(16,86,77,.78) 58%,rgba(16,86,77,.38) 100%),url("gurague-forum-hero.svg")}
+    .hero-ribbon path:nth-child(1){fill:#163B38}
+    .hero-ribbon path:nth-child(2){fill:#00776E}
+    .hero-ribbon path:nth-child(3){fill:#A6FFF9}
+    .hero-ribbon path:nth-child(4){fill:#FFFFFF}
+    .feature-strip{background:#FFFFFF}
+    .feature-card{background:transparent}
+    .feature-icon{background:#ACFFFA;color:#073F3B}
+    .feature-icon svg{stroke:#073F3B;stroke-width:1.9}
+    .feature-card+.feature-card{border-left-color:#96CDCF}
+    .feature-card h2{color:#163B38}
+    .feature-card p{color:#163B38}
+    @media(max-width:760px){.feature-card:nth-child(n+3){border-top-color:#96CDCF}}
   </style>
 </head>
 <body data-language-page="forum" data-default-language="am">
@@ -194,7 +209,7 @@
         <h2>Engage in Dialogue</h2><p>Join discussions and debates.</p>
       </article>
       <article class="feature-card">
-        <div class="feature-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 25l9-9 9 9-9 9zM25 25l9-9 9 9-9 9zM18 24l6-6 6 6M18 24l6 6 6-6"/></svg></div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24l8-8 8 8-8 8zM27 24l8-8 8 8-8 8zM18 20l5-5 5 5-5 5zM20 28l4 4 9-9M24 15l4-4 4 4-4 4z"/></svg></div>
         <h2>Build Community</h2><p>Connect with like-minded people.</p>
       </article>
       <article class="feature-card">
