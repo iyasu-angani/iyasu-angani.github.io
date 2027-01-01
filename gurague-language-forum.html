@@ -193,24 +193,24 @@
         <fieldset>
           <legend>Section A — Presentation Information</legend>
           <div class="field">
-            <label for="presentationTitle">Proposed presentation title *</label>
+            <label for="presentationTitle">Title *</label>
             <input id="presentationTitle" name="Presentation Title" type="text" required maxlength="180">
           </div>
           <div class="field">
             <span class="field-label">Thematic area *</span>
             <div class="radio-list">
-              <label class="radio-option"><input type="radio" name="Thematic Area" value="Linguistic Diversity and the Question of Unification" required> <span>Linguistic Diversity and the Question of Unification</span></label>
-              <label class="radio-option"><input type="radio" name="Thematic Area" value="Intergenerational Language Transmission"> <span>Intergenerational Language Transmission</span></label>
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Dialectology and direction" required> <span>Dialectology and direction</span></label>
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Intergenerational transmission"> <span>Intergenerational transmission</span></label>
               <label class="radio-option"><input type="radio" name="Thematic Area" value="Technology and Digital Language Development"> <span>Technology and Digital Language Development</span></label>
-              <label class="radio-option"><input type="radio" name="Thematic Area" value="Related or interdisciplinary subject"> <span>Related or interdisciplinary subject</span></label>
+              <label class="radio-option"><input type="radio" name="Thematic Area" value="Related or Interdisciplinary Subject"> <span>Related or Interdisciplinary Subject</span></label>
             </div>
           </div>
           <div class="field">
             <span class="field-label">Type of contribution *</span>
             <div class="radio-list">
-              <label class="radio-option"><input type="radio" name="Contribution Type" value="Research paper" required> <span>Research paper</span></label>
-              <label class="radio-option"><input type="radio" name="Contribution Type" value="Structured presentation"> <span>Structured presentation</span></label>
-              <label class="radio-option"><input type="radio" name="Contribution Type" value="Practical experience or proposal"> <span>Practical experience or proposal</span></label>
+              <label class="radio-option"><input type="radio" name="Contribution Type" value="Research Paper" required> <span>Research Paper</span></label>
+              <label class="radio-option"><input type="radio" name="Contribution Type" value="Structured Presentation"> <span>Structured Presentation</span></label>
+              <label class="radio-option"><input type="radio" name="Contribution Type" value="Practical Experience or Proposal"> <span>Practical Experience or Proposal</span></label>
             </div>
           </div>
           <div class="field">
@@ -223,24 +223,24 @@
             <div class="radio-list">
               <label class="radio-option"><input type="radio" name="Preferred Language" value="Amharic" required> <span>Amharic</span></label>
               <label class="radio-option"><input type="radio" name="Preferred Language" value="Guragic"> <span>Guragic</span></label>
-              <label class="radio-option"><input type="radio" name="Preferred Language" value="Both Amharic and Guragic"> <span>Both Amharic and Guragic</span></label>
+              <label class="radio-option"><input type="radio" name="Preferred Language" value="Both Amharic and Guragic"> <span>Both</span></label>
             </div>
           </div>
           <div class="field">
-            <label for="supportingFile">Supporting document (optional)</label>
+            <label for="supportingFile">Supporting Document (optional)</label>
             <input id="supportingFile" name="Supporting Document" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx">
             <span class="hint">One optional PDF, DOC, DOCX, PPT or PPTX file. Maximum file size: 10 MB.</span>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>Section B — Personal Information</legend>
+          <legend>Section B — About You</legend>
           <div class="field">
             <label for="fullName">Full name *</label>
             <input id="fullName" name="Full Name" type="text" required autocomplete="name" maxlength="140">
           </div>
           <div class="field">
-            <label for="email">Email address *</label>
+            <label for="email">Email *</label>
             <input id="email" name="email" type="email" required autocomplete="email">
           </div>
           <div class="field">
@@ -248,7 +248,7 @@
             <input id="contact" name="Phone or Telegram Contact" type="tel" autocomplete="tel">
           </div>
           <div class="field">
-            <label for="background">Professional or academic background (optional)</label>
+            <label for="background">Professional or Academic Background (optional)</label>
             <textarea id="background" name="Professional or Academic Background" rows="3" style="min-height:90px" placeholder="Briefly describe any relevant background or experience."></textarea>
           </div>
         </fieldset>
@@ -290,7 +290,10 @@
 
       function updateWordCount() {
         const count = countWords(abstract.value);
-        wordCount.textContent = count + (count === 1 ? ' word' : ' words');
+        const isAmharic = document.documentElement.lang === 'am';
+        wordCount.textContent = isAmharic
+          ? count + (count === 1 ? ' ቃል' : ' ቃላት')
+          : count + (count === 1 ? ' word' : ' words');
         wordCount.classList.toggle('invalid', count > 0 && (count < 150 || count > 300));
       }
 
@@ -300,7 +303,9 @@
         const count = countWords(abstract.value);
         if (count < 150 || count > 300) {
           event.preventDefault();
-          abstract.setCustomValidity('Please provide an abstract of 150–300 words. Your current word count is ' + count + '.');
+          abstract.setCustomValidity(document.documentElement.lang === 'am'
+            ? 'እባክዎ ከ150–300 ቃላት የሚደርስ ንጥረ-ጭብጥ ያቅርቡ። አሁን ያስገቡት የቃላት ብዛት ' + count + ' ነው።'
+            : 'Please provide an abstract of 150–300 words. Your current word count is ' + count + '.');
           abstract.reportValidity();
           abstract.focus();
           return;
@@ -309,7 +314,9 @@
 
         if (fileInput.files.length && fileInput.files[0].size > 10 * 1024 * 1024) {
           event.preventDefault();
-          alert('The supporting document must not exceed 10 MB.');
+          alert(document.documentElement.lang === 'am'
+            ? 'ሰነዱ ከ10 MB መብለጥ የለበትም።'
+            : 'The supporting document must not exceed 10 MB.');
           fileInput.focus();
         }
       });
