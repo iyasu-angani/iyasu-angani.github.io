@@ -285,6 +285,7 @@
   "Dialectology and direction": "ሥነ-ዘዬና አቅጣጫ",
   "Intergenerational transmission": "የትውልድ ቅብብል",
   "Technology and digital language development": "ቴክኖሎጂና የዲጂታል ቋንቋ ልማት",
+  "Technology and Digital Language Development": "ቴክኖሎጂና የዲጂታል ቋንቋ ልማት",
   "Type of contribution *": "የአበርክቶ ዓይነት *",
   "Research Paper": "የምርምር ጽሑፍ",
   "Structured Presentation": "ቅንብር ገለጻ",
@@ -544,6 +545,7 @@
     translateSpecialBlocks(language);
 
     document.documentElement.lang = language;
+    document.dispatchEvent(new Event("site-language-change"));
 
     document.title = document.body.dataset.languagePage === "forum"
       ? (language === "am" ? "የጉራጌ ቋንቋ መድረክ | የገለጻ ጥሪ" : "Gurague Language Forum | Call for Presentations")
