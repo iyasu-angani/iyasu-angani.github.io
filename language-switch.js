@@ -310,6 +310,49 @@
   "Thank you for playing your part in the effort to advance the language and pass it on to future generations.": "ቋንቋውን ለማሳደግና ለትውልድ ለማስተላለፍ በሚደረገው ጥረት የድርሻዎን ስለሚወጡ እናመሰግናለን።"
 };
   Object.assign(textTranslations, forumTranslations);
+
+  Object.assign(textTranslations, {
+    "Language is more than a means of communication; it reflects a community's identity, collective memory, knowledge, and life experiences. Preserving, developing, and passing a language from one generation to another means safeguarding all these valuable resources. Language therefore plays an irreplaceable role in the holistic development of a community.": "ቋንቋ ከመግባቢያነት ባሻገር የአንድን ማኅበረሰብ ማንነት፣ የጋራ ትውስታ፣ እውቀትና የሕይወት ተሞክሮዎችን የሚያንጸባርቅ እሴት ነው። ስለዚህ ቋንቋን ተንከባክቦ መጠበቅ፣ ማሳደግና ከትውልድ ወደ ትውልድ ማስተላለፍ እነዚህን ሀብቶች ሁሉ መጠበቅ ማለት በመሆኑ ለማኅበረሰቡ ሁለንተናዊ እድገት የማይተካ ሚና ይኖረዋል።",
+    "Despite its richness in dialects and forms of expression, the Gurague language faces a range of concerns regarding its current state and future development. These include dialectal and linguistic considerations, intergenerational transmission, and the influence of technology.": "ጒራጊና በዘዬዎችና በአገላለጽ ሀብቶች የበለጸገ ቢሆንም፣ አሁን ካለበት ሁኔታና ከወደፊት እድገቱ ጋር በተያያዘ የተለያዩ ስጋቶች ተጋርጠውበታል። ከእነዚህም መካከል ሥነዘዬአዊ ጉዳዮች፣ ቋንቋውን ከትውልድ ወደ ትውልድ ማስተላለፍና የቴክኖሎጂ ተጽዕኖ ይገኙበታል።",
+    "The forum aims to create an open and constructive platform for discussing the future direction of the language, exchanging knowledge, and fostering collaboration. It seeks to bring together researchers, scholars, contributors to the field, young people, and all those with an interest in the language.": "መድረኩ የቋንቋውን የወደፊት አቅጣጫ በተመለከተ ለመወያየት፣ ዕውቀትን ለመለዋወጥና ትብብርን ለማጠናከር ክፍትና ገንቢ የሆነ መድረክ ለመፍጠር ያለመ ነው። በዚህም መሠረት ተመራማሪዎችን፣ ምሁራንን፣ በዘርፉ አስተዋጽኦ የሚያደርጉ ሰዎችን፣ ወጣቶችንና ፍላጎት ያላቸውን ሁሉ በአንድነት ለማገናኘት ይፈለጋል።",
+    "The forum will focus on three interconnected areas:": "መድረኩ በሦስት ተያያዥ መስኮች ላይ ያተኩራል።",
+    "Dialectology and direction;": "ሥነ-ዘዬና አቅጣጫ፤",
+    "Intergenerational transmission;": "የትውልድ ቅብብል፤",
+    "Technology and digital language development.": "ቴክኖሎጂና የዲጂታል ቋንቋ ልማት።",
+    "Across all three areas, particular attention will be given to language documentation, research, and the development of linguistic resources.": "በሦስቱም መስኮች ለቋንቋው ሰነዳዊ ዝግጅት፣ ምርምርና የቋንቋ ሀብቶች ልማት ልዩ ትኩረት ይሰጣል።",
+    "The forum warmly welcomes anyone interested, regardless of ethnicity, geographical location or other differences. In particular, young people, scholars and those working with the language in different ways are encouraged to participate actively.": "መድረኩ  ያለነገድ፣ ያለአካባቢ ወይም ያለሌሎች ልዩነቶች ፍላጎት ያለውን ማንኛውንም ሰው በብሩህ ገጽ ይቀበላል። በተለይም ወጣቶች፣ ምሁራንና ከቋንቋው ጋር በተለያየ መልኩ የሚሠሩ ሰዎች በንቃት እንዲሳተፉ ያበረታታሉ።",
+    "The forum welcomes all forms of contributions related to its main themes. These may include formal research papers, presentations based on practical experience, community knowledge, innovative ideas or proposed solutions, and similar contributions.": "መድረኩ ከዋና ዋና ጭብጦቹ ጋር የሚዛመዱ ሁሉንም ዓይነት አበርክቶዎች ይቀበላል። ይህም መደበኛ የምርምር ጽሑፎችን፣ በተግባራዊ ልምድ፣ በማኅበረሰብ እውቀት፣ በፈጠራ ሐሳቦች ወይም በመፍትሔዎች ላይ የተመሠረቱ ገለጻዎችን እና የመሳሰሉትን ያካትታል።",
+    "The forum will be conducted primarily in Amharic. However, participants are strongly encouraged to use Guragic, and contributions presented in either Guragic or both languages are welcome.": "መድረኩ በዋናነት በአማርኛ የሚካሄድ ይሆናል። ሆኖም ተሳታፊዎች ጒራጊናን እንዲጠቀሙ በጥብቅ የሚበረታቱ ሲሆን፣ በጒራጊና ወይም በሁለቱም ቋንቋዎች የሚቀርቡ አበርክቶዎችም ተቀባይነት ይኖራቸዋል።",
+    "Interested presenters are invited to submit an abstract of 150–300 words outlining the proposed topic, key ideas, methodology, and the contribution they intend to make to the forum.": "አቅራቢዎች የስራቸውን ርዕሥ፣ ዋና ዋና ሐሳቦች፣ ሥነ-ዘዴ፣ እንዲሁም ለመድረኩ የሚያበረክቱትን አስተዋጽኦ የሚያብራራ ከ150–300 ቃላት የሚደርስ ንጥረ-ጭብጥ (Abstract) እንዲያቀርቡ ይጋበዛሉ።",
+    "Full research papers or presentation slides are not required at this stage. Selected presenters will receive further information about the programme arrangements and their allocated presentation time.": "ሙሉ የምርምር ጽሑፍ ወይም የገለጻ ስላይዶችን ማቅረብ ለጊዜው ግዴታ አይደለም። የሚመረጡ አቅራቢዎች ስለፕሮግራሙ አደረጃጀትና ስለሚመደብላቸው የገለጻ ጊዜ ተጨማሪ መረጃ ይደርሳቸዋል።",
+    "Contributions will be evaluated based on their relevance to the forum's themes, clarity of presentation, originality, and potential contribution. Practical knowledge, experience, and valuable ideas will be given equal consideration alongside academic expertise.": "አበርክቶዎች ከጉዳዩ ጋር ባላቸው ተዛምዶ፣ በአቀራረብ ግልጽነት፣ በቱባነትና ሊያበረክቱ በሚችሉት አስተዋጽኦ መሠረት ይገመገማሉ። ተሳታፊዎችን በመምረጥ ረገድ ተግባራዊ እውቀት፣ ልምድና ጠቃሚ ሐሳቦችም ከአካዳሚያዊ እውቀት ጋር እኩል ትኩረት ይሰጣቸዋል።",
+    "Each presenter will be allocated 10–20 minutes. The exact duration will depend on the overall programme arrangements.": "እያንዳንዱ አቅራቢ ከ10–20 ደቂቃ የሚደርስ የገለጻ ጊዜ ይኖረዋል። ትክክለኛው የጊዜ ድልድል እንደ አጠቃላይ የፕሮግራሙ አደረጃጀት ይወሰናል።",
+    "The forum will be held via TikTok LIVE and will feature selected presentations, discussion, and an opportunity for audience questions and comments.": "መድረኩ በቲክቶክ የቀጥታ ስርጭት (TikTok LIVE) የሚካሄድ ሲሆን፣ የተመረጡ ገለጻዎችን፣ ውይይትንና የተሳታፊዎችን ጥያቄና አስተያየት ያካትታል።",
+    "The date and time of the forum, along with the submission deadline, will be announced soon.": "አቅራቢዎችን ለመቀበል የመዝጊያ ቀን  እንዲሁም የመድረኩ ቀንና ሰዓት በቅርቡ ይፋ ይደረጋሉ።",
+    "Organizations, institutions, businesses, and individuals interested in supporting this initiative are warmly welcomed. Support may take the form of financial contributions or other forms of assistance. All forms of support will be acknowledged appropriately, while the forum maintains its intellectual and editorial independence.": "ዝግጅቱን ለመደገፍ ፍላጎት ያላቸው ተቋማት፣ ድርጅቶች፣ ንግድ ተቋማትና ግለሰቦች ይበረታታሉ። ድጋፉ በገንዘብ ወይም በሌላ መልክ ሊቀርብ ይችላል። መድረኩ ለሚደረጉ ድጋፎች ዕውቅና ይሰጣል - የሐሳብና የአርትዖት ነፃነቱን በመጠበቅ።",
+    "For further information, sponsorship or related enquiries, please contact us via Telegram (@iyaseppid) or email (iyasuangani@gmail.com).": "ለተጨማሪ መረጃ፣ ለስፖንሰርሺፕ እና መሰል ጉዳዮች፣ በቴሌግራም (@iyaseppid) ወይም በኢሜል (iyasuangani@gmail.com) ያግኙን።",
+    "Thank you for playing your part in the effort to advance the language and pass it on to future generations.": "ቋንቋውን ለማሳደግና ለትውልድ ለማስተላለፍ በሚደረገው ጥረት የድርሻዎን ስለሚወጡ እናመሰግናለን።",
+    "ቋንቋና ጠቀሜታው": "ቋንቋና ጠቀሜታው",
+    "አሁናዊ ሁኔታና ተግዳሮቶች": "አሁናዊ ሁኔታና ተግዳሮቶች",
+    "የመድረኩ ዓላማ": "የመድረኩ ዓላማ",
+    "የትኩረት መስኮች": "የትኩረት መስኮች",
+    "ተሳታፊዎች": "ተሳታፊዎች",
+    "የአበርክቶ ዓይነቶች": "የአበርክቶ ዓይነቶች",
+    "የመድረኩ ቋንቋ": "የመድረኩ ቋንቋ",
+    "ንጥረ-ጭብጥ ማቅረቢያ": "ንጥረ-ጭብጥ ማቅረቢያ",
+    "ሙሉ ጽሑፎችና የገለጻ ስላይዶች": "ሙሉ ጽሑፎችና የገለጻ ስላይዶች",
+    "አመራረጥ": "አመራረጥ",
+    "የገለጻ ጊዜ": "የገለጻ ጊዜ",
+    "አቀራረብ": "አቀራረብ",
+    "ቀንና የማብቂያ ጊዜ": "ቀንና የማብቂያ ጊዜ",
+    "ድጋፍና ትብብር": "ድጋፍና ትብብር",
+    "ለተጨማሪ መረጃ": "ለተጨማሪ መረጃ",
+    "ማጠቃለያ": "ማጠቃለያ",
+    "ወባጀ – ማዕደ ሓሳብ | FORUM – IDEAS CORNER": "ወባጀ – ማዕደ ሓሳብ",
+    "ስለጒራጊና – የውይይት መድረክ": "ስለጒራጊና – የውይይት መድረክ",
+    "የገለጻ ጥሪ": "የገለጻ ጥሪ"
+  });
+
   Object.assign(textTranslations, {
   "IYASU ANGANI DEREJA": "ኢያሱ አንጋኒ ደረጃ",
   "150–300 words": "150–300 ቃላት",
