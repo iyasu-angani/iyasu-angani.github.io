@@ -298,6 +298,8 @@
       }
 
       abstract.addEventListener('input', updateWordCount);
+      document.addEventListener('site-language-change', updateWordCount);
+      updateWordCount();
 
       form.addEventListener('submit', function (event) {
         const count = countWords(abstract.value);
