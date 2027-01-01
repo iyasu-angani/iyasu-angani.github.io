@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" role="img" aria-label="Illustrated Gurague highland landscape at sunrise">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ed6e5"/><stop offset="1" stop-color="#f2d6a0"/></linearGradient>
+ <linearGradient id="hills" x2="0" y2="1"><stop stop-color="#477e69"/><stop offset="1" stop-color="#174f49"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#073f3b" stop-opacity=".88"/><stop offset=".56" stop-color="#075b53" stop-opacity=".48"/><stop offset="1" stop-color="#073f3b" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect width="1600" height="720" fill="url(#sky)"/>
+<circle cx="1280" cy="145" r="78" fill="#fff0bf" opacity=".85"/>
+<path d="M0 390 180 270 340 330 520 205 700 320 900 210 1100 310 1300 190 1600 320V720H0Z" fill="#7da79a"/>
+<path d="M0 460 190 365 370 410 580 305 760 400 980 285 1180 400 1390 290 1600 390V720H0Z" fill="url(#hills)"/>
+<path d="M0 510Q260 430 460 505T900 490T1300 460T1600 500V720H0Z" fill="#286c50"/>
+<path d="M0 580Q250 500 480 570T930 545T1300 520T1600 570V720H0Z" fill="#1a5945"/>
+<g fill="none" stroke="#b5c98a" stroke-width="7" opacity=".65">
+ <path d="M0 570Q260 490 480 560T930 535T1300 510T1600 560"/>
+ <path d="M0 625Q260 545 480 615T930 590T1300 565T1600 615"/>
+</g>
+<g fill="#123f38" opacity=".9">
+ <path d="M1130 520V395h150v125Z"/><path d="M1110 400 1205 325 1300 400Z"/><path d="M1175 520v-70h45v70Z"/>
+ <path d="M1360 515V430h95v85Z"/><path d="M1345 435 1408 380 1470 435Z"/>
+ <path d="M1000 545V475h78v70Z"/><path d="M988 480 1039 432 1090 480Z"/>
+</g>
+<g fill="#f0d6a0" opacity=".9">
+ <path d="M1180 520v-45h28v45Z"/><path d="M1390 515v-32h22v32Z"/>
+</g>
+<g fill="#174f42"><path d="M150 520q-28-90 0-155 28 65 0 155Z"/><path d="M145 460q-58-48-52-88 53 16 52 88Z"/><path d="M155 450q55-60 93-48-15 51-93 48Z"/></g>
+<rect width="1600" height="720" fill="url(#shade)"/>
+</svg>
