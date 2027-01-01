@@ -164,6 +164,21 @@
     .feature-card h2{color:#163B38}
     .feature-card p{color:#163B38}
     @media(max-width:760px){.feature-card:nth-child(n+3){border-top-color:#96CDCF}}
+
+    /* Soft aqua panels from the reference design */
+    .feature-strip{background:#FFFFFF;padding:32px 0 38px}
+    .feature-grid{gap:18px}
+    .feature-card{background:#EAF6F6;border-radius:14px;min-height:174px;padding:8px 18px 18px;justify-content:flex-start}
+    .feature-card+.feature-card{border-left:0;position:relative}
+    .feature-card+.feature-card:before{content:"";position:absolute;left:-10px;top:15px;bottom:15px;width:2px;background:#96CDCF}
+    @media(max-width:760px){
+      .feature-grid{gap:16px}
+      .feature-card{min-height:158px;padding:12px 12px 16px}
+      .feature-card:nth-child(3){border-left:0}
+      .feature-card:nth-child(n+3){border-top:0}
+      .feature-card:nth-child(3):before{display:none}
+      .feature-card:nth-child(n+3):after{content:"";position:absolute;left:12px;right:12px;top:-9px;height:1px;background:#96CDCF}
+    }
   </style>
 </head>
 <body data-language-page="forum" data-default-language="am">
