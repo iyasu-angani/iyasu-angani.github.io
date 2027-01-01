@@ -209,6 +209,108 @@
     "Back to Top ↑": "ወደ ላይ ተመለስ ↑"
   };
 
+
+  const forumTranslations = {
+  "A public intellectual forum": "የሕዝብ የዕውቀት መድረክ",
+  "GURAGUE LANGUAGE FORUM": "የጉራጌ ቋንቋ መድረክ",
+  "The Future of the Gurague Language: Challenges, Opportunities and Pathways for Development": "የጉራጌ ቋንቋ ወደፊት የሚያደርገው ጉዞ፦ ተግዳሮቶች፣ ዕድሎችና የዕድገት አቅጣጫዎች",
+  "CALL FOR PRESENTATIONS": "የገለጻ ጥሪ",
+  "The Gurague Language Forum invites researchers, educators, writers, students, technology practitioners, language enthusiasts and interested members of the wider community to share ideas and explore constructive pathways for the advancement of the Gurague language.": "የጉራጌ ቋንቋ መድረክ ተመራማሪዎችን፣ አስተማሪዎችን፣ ጸሐፊዎችን፣ ተማሪዎችን፣ በቴክኖሎጂ ዘርፍ የሚሠሩ ባለሙያዎችን፣ ለቋንቋው ፍላጎት ያላቸውንና ሌሎች የማኅበረሰቡን አባላት ሐሳባቸውን እንዲያካፍሉና ቋንቋውን ለማሳደግ ገንቢ አቅጣጫዎችን እንዲያስሱ ይጋብዛል።",
+  "Background and Rationale": "ዳራና መነሻ ምክንያት",
+  "Language is more than a means of communication. It carries the identity, collective memory, knowledge and lived experiences of a community. Its continued development and transmission are therefore essential to the intellectual and social vitality of that community.": "ቋንቋ ከመግባቢያ መሣሪያነት በላይ ነው። የአንድን ማኅበረሰብ ማንነት፣ የጋራ ትውስታ፣ ዕውቀትና የኑሮ ተሞክሮዎች ይይዛል። ስለዚህ ቀጣይ ዕድገቱና ከትውልድ ወደ ትውልድ መተላለፉ ለማኅበረሰቡ ምሁራዊና ማኅበራዊ ጥንካሬ አስፈላጊ ናቸው።",
+  "The Gurague language, with its diverse linguistic varieties and rich expressions, faces important questions concerning its present condition and future development. These include the relationship between its dialects, the declining use of the language among younger generations, and the opportunities offered by modern technology for its documentation, promotion and advancement.": "የጉራጌ ቋንቋ በተለያዩ የአነጋገር ዘዬዎችና በሀብታም አገላለጾች የተዋቀረ ቢሆንም፣ አሁን ስላለበት ሁኔታና ወደፊት ስለሚኖረው ዕድገት አስፈላጊ ጥያቄዎች ይነሳሉ። ከእነዚህም መካከል በዘዬዎቹ መካከል ያለው ግንኙነት፣ በወጣቱ ትውልድ ዘንድ የቋንቋው አጠቃቀም መቀነስ፣ እንዲሁም ዘመናዊ ቴክኖሎጂ ለሰነዳዊ ሥራው፣ ለማስተዋወቁና ለማሳደጉ የሚሰጣቸው ዕድሎች ይገኙበታል።",
+  "Addressing these questions requires open dialogue, informed perspectives, collective reflection and practical initiatives. The Gurague Language Forum is intended as a public platform for exchanging ideas and identifying constructive pathways forward.": "እነዚህን ጉዳዮች ለመመለስ ግልጽ ውይይት፣ በዕውቀት የተመሠረቱ አመለካከቶች፣ የጋራ ምክክርና ተግባራዊ እርምጃዎች ያስፈልጋሉ። የጉራጌ ቋንቋ መድረክም ሐሳቦችን ለመለዋወጥና ወደፊት የሚያስኬዱ ገንቢ አቅጣጫዎችን ለመለየት የተዘጋጀ ሕዝባዊ መድረክ ነው።",
+  "Objectives": "ዓላማዎች",
+  "Encourage informed discussion on the current state and future development of the Gurague language.": "ስለ ጉራጌ ቋንቋ ወቅታዊ ሁኔታና ወደፊት ዕድገት በዕውቀት የተመሠረተ ውይይትን ማበረታታት።",
+  "Explore the opportunities and challenges associated with linguistic and dialectal diversity.": "ከቋንቋዊና ከዘዬ ብዝኃነት ጋር የተያያዙ ዕድሎችንና ተግዳሮቶችን ማስሳት።",
+  "Examine ways of strengthening language transmission among younger generations.": "ቋንቋው በወጣት ትውልዶች መካከል እንዲተላለፍ የሚያጠናክሩ መንገዶችን መመርመር።",
+  "Explore the application of modern technology and artificial intelligence in language development.": "ዘመናዊ ቴክኖሎጂና ሰው ሠራሽ የማሰብ ችሎታ በቋንቋ ዕድገት ላይ ያላቸውን አጠቃቀም ማስሳት።",
+  "Encourage research, documentation, collaboration and practical initiatives.": "ጥናትን፣ ሰነዳዊ ሥራን፣ ትብብርንና ተግባራዊ እንቅስቃሴዎችን ማበረታታት።",
+  "Identify possible areas of collective action for the advancement of the language.": "ቋንቋውን ለማሳደግ የጋራ እርምጃ ሊወሰድባቸው የሚችሉ ዘርፎችን መለየት።",
+  "Thematic Areas": "ዋና ዋና የውይይት መስኮች",
+  "THEME 01": "መስክ 01",
+  "THEME 02": "መስክ 02",
+  "THEME 03": "መስክ 03",
+  "Linguistic Diversity and the Question of Unification": "የቋንቋ ብዝኃነትና የውሕደት ጥያቄ",
+  "One Language, Many Voices: Understanding Dialectal Diversity and Exploring Common Ground.": "አንድ ቋንቋ፣ ብዙ ድምፆች፦ የዘዬ ብዝኃነትን መረዳትና የጋራ መሠረትን ማስሳት።",
+  "Identification and documentation of dialects and linguistic varieties.": "ዘዬዎችንና የቋንቋ ልዩነቶችን መለየትና መመዝገብ።",
+  "The significance of dialectal diversity.": "የዘዬ ብዝኃነት ፋይዳ።",
+  "Benefits and challenges of a common written or standardized form.": "የጋራ የጽሑፍ ወይም ደረጃዊ አጻጻፍ ቅርጽ ጥቅሞችና ተግዳሮቶች።",
+  "Unity while preserving local varieties.": "የአካባቢ ዘዬዎችን በመጠበቅ አንድነትን ማጠናከር።",
+  "Intergenerational Language Transmission": "የትውልድ ቅብብል",
+  "Bridging Generations: Reconnecting Young People with the Gurague Language.": "ትውልዶችን ማገናኘት፦ ወጣቶችን ከጉራጌ ቋንቋ ጋር እንደገና ማቀራረብ።",
+  "Changing patterns of language use among young people.": "በወጣቶች ዘንድ የቋንቋ አጠቃቀም ለውጦች።",
+  "Family, community and educational roles.": "የቤተሰብ፣ የማኅበረሰብና የትምህርት ተቋማት ሚና።",
+  "Speaking, reading and writing initiatives.": "የመናገር፣ የማንበብና የመጻፍ ተነሳሽነቶች።",
+  "Literature, music, creative expression and social media.": "ሥነ ጽሑፍ፣ ሙዚቃ፣ የፈጠራ አገላለጽና ማኅበራዊ ሚዲያ።",
+  "Technology and Digital Language Development": "ቴክኖሎጂና የዲጂታል ቋንቋ ልማት",
+  "Gurague in the Digital Age: Innovation, Artificial Intelligence and New Opportunities.": "ጉራጌ በዲጂታል ዘመን፦ ፈጠራ፣ ሰው ሠራሽ የማሰብ ችሎታና አዳዲስ ዕድሎች።",
+  "Digital documentation and linguistic resources.": "ዲጂታል ሰነዳዊ ሥራና የቋንቋ ሀብቶች።",
+  "Dictionaries, learning materials and online libraries.": "መዝገበ ቃላት፣ የመማሪያ ግብዓቶችና የመስመር ላይ ቤተ መጻሕፍት።",
+  "AI for translation, transcription and language learning.": "ለትርጉም፣ ለጽሑፍ መተርጎምና ለቋንቋ ትምህርት ሰው ሠራሽ የማሰብ ችሎታን መጠቀም።",
+  "Speech technologies and digital language tools.": "የንግግር ቴክኖሎጂዎችና ዲጂታል የቋንቋ መሣሪያዎች።",
+  "Contributions addressing related subjects or connecting more than one thematic area are also welcome.": "ከእነዚህ ጋር የተያያዙ ወይም ከአንድ በላይ የውይይት መስኮችን የሚያገናኙ አበርክቶዎችም ተቀባይነት አላቸው።",
+  "Who Can Participate?": "ማን መሳተፍ ይችላል?",
+  "The forum is open to anyone with relevant knowledge, experience, research interests or practical ideas concerning the Gurague language. Researchers, academics, linguists, educators, students, writers, technology professionals, language enthusiasts and interested members of the wider community are encouraged to participate.": "መድረኩ ስለ ጉራጌ ቋንቋ ተዛማጅ ዕውቀት፣ ልምድ፣ የጥናት ፍላጎት ወይም ተግባራዊ ሐሳብ ላለው ለማንኛውም ሰው ክፍት ነው። ተመራማሪዎች፣ ምሁራን፣ የቋንቋ ባለሙያዎች፣ አስተማሪዎች፣ ተማሪዎች፣ ጸሐፊዎች፣ የቴክኖሎጂ ባለሙያዎች፣ ለቋንቋው ፍላጎት ያላቸውና ሌሎች የማኅበረሰቡ አባላት እንዲሳተፉ ይበረታታሉ።",
+  "Participation is not restricted by ethnicity, professional background or place of origin.": "ተሳትፎ በብሔር፣ በሙያዊ ዳራ ወይም በትውልድ ቦታ አይገደብም።",
+  "Types of Contributions": "የአበርክቶ ዓይነቶች",
+  "Research papers:": "የጥናት ጽሑፎች፦",
+  "Original scholarly research, linguistic analyses and evidence-based studies.": "የመጀመሪያ ምሁራዊ ጥናቶች፣ የቋንቋ ትንተናዎችና በማስረጃ የተደገፉ ጥናቶች።",
+  "Structured presentations:": "የተዋቀሩ ገለጻዎች፦",
+  "Informed observations, practical experiences, documented knowledge, innovative ideas and proposals relevant to the themes.": "በዕውቀት የተመሠረቱ ምልከታዎች፣ ተግባራዊ ልምዶች፣ የተመዘገበ ዕውቀት፣ አዳዲስ ሐሳቦችና ከዋና ዋና መስኮቹ ጋር የተያያዙ ሐሳቦች።",
+  "Both theoretical and practical contributions are encouraged. Submissions should have a clear subject, meaningful discussion and, wherever possible, practical recommendations.": "በንድፈ ሐሳብም ሆነ በተግባር የተመሠረቱ አበርክቶዎች ይበረታታሉ። ማቅረቢያዎች ግልጽ ርዕስ፣ ትርጉም ያለው ውይይትና በተቻለ መጠን ተግባራዊ ምክረ ሐሳቦች ሊኖራቸው ይገባል።",
+  "Language of the Forum": "የመድረኩ የቋንቋ አጠቃቀም",
+  "Amharic will serve as the principal language of presentations and discussions. However, the use of Guragic is strongly encouraged and will have a significant place in the forum. Contributors may incorporate Guragic expressions, examples, linguistic data and explanations into their presentations.": "የመድረኩ ዋና የገለጻና የውይይት ቋንቋ አማርኛ ይሆናል። ሆኖም ጉራጊኛን መጠቀም በጥብቅ ይበረታታል፤ በመድረኩም ውስጥ ጉልህ ቦታ ይኖረዋል። አቅራቢዎች በገለጻቸው ውስጥ የጉራጊኛ አገላለጾችን፣ ምሳሌዎችን፣ የቋንቋ መረጃዎችንና ማብራሪያዎችን ማካተት ይችላሉ።",
+  "Submission and Selection": "ማቅረቢያና ምርጫ",
+  "An abstract or presentation summary of": "ከ",
+  "is required. It should briefly outline the subject, main arguments or ideas, approach where applicable, and expected contribution to the discussion.": "የሚደርስ ረቂቅ ጽሑፍ ወይም የገለጻ ማጠቃለያ ማቅረብ ያስፈልጋል። ይህም ርዕሱን፣ ዋና ክርክሮችን ወይም ሐሳቦችን፣ አስፈላጊ ሲሆን የአቀራረብ ዘዴውንና ለውይይቱ የሚኖረውን የሚጠበቅ አስተዋጽኦ በአጭሩ ሊያብራራ ይገባል።",
+  "Full papers and presentation slides are not required at the initial submission stage. One optional supporting document may be attached to the form. Selected contributors may be asked for further materials.": "በመጀመሪያ ማቅረቢያ ደረጃ ሙሉ ጥናታዊ ጽሑፍ ወይም የገለጻ ስላይዶች አያስፈልጉም። እንደ አማራጭ አንድ ደጋፊ ሰነድ ከቅጹ ጋር ማያያዝ ይቻላል። የሚመረጡ አበርካቾች ተጨማሪ ሰነዶችን እንዲያቀርቡ ሊጠየቁ ይችላሉ።",
+  "Submissions will be reviewed by the organizing team, with subject-matter consultation where necessary. Selection will be based on relevance, clarity, originality and potential contribution. Academic credentials are not a mandatory condition.": "ማቅረቢያዎች በአዘጋጅ ቡድኑ ይገመገማሉ፤ አስፈላጊ ሲሆንም ከዘርፉ ባለሙያዎች ምክክር ይደረጋል። ምርጫው በተዛምዶ፣ በአቀራረብ ግልጽነት፣ በቱባነትና ሊኖረው በሚችለው አስተዋጽኦ ላይ ይመሠረታል። የአካዳሚያዊ ብቃት ማረጋገጫ የግድ መስፈርት አይደለም።",
+  "Each selected presentation will be allocated approximately": "እያንዳንዱ የሚመረጥ ገለጻ በግምት ከ",
+  "depending on the nature of the contribution and the final programme. Presentations will be followed by a moderated panel discussion and audience participation.": "ደቂቃ የሚደርስ ጊዜ ይመደብለታል፤ ትክክለኛው ጊዜ እንደ አበርክቶው ይዘትና እንደ የመጨረሻው ፕሮግራም አደረጃጀት ይወሰናል። ከገለጻዎቹ በኋላ በአወያይ የሚመራ የጋራ ውይይትና የታዳሚዎች ተሳትፎ ይኖራል።",
+  "Submission deadline:": "የማቅረቢያ የመጨረሻ ቀን፦",
+  "Notification of selection:": "የምርጫ ውጤት ማሳወቂያ፦",
+  "To be announced": "በቅርቡ ይፋ ይደረጋል",
+  "Event Information": "የዝግጅቱ መረጃ",
+  "Format:": "የዝግጅቱ ቅርጽ፦",
+  "Live public panel discussion": "የቀጥታ ሕዝባዊ የጋራ ውይይት",
+  "Platform:": "መድረክ፦",
+  "Date and time:": "ቀንና ሰዓት፦",
+  "Event details and the programme will be communicated through the official announcement channels and this webpage.": "የዝግጅቱ ዝርዝሮችና ፕሮግራሙ በይፋዊ የማስታወቂያ መንገዶችና በዚህ ድረ ገጽ ይገለጻሉ።",
+  "Submit Your Presentation": "ገለጻዎን ያቅርቡ",
+  "We invite you to share your proposed contribution to the Gurague Language Forum. Please provide the details accordingly.": "ለጉራጌ ቋንቋ መድረክ ለማበርከት ያቀዱትን ሐሳብ እንዲያካፍሉን እንጋብዛለን። እባክዎ የሚፈለጉትን ዝርዝሮች በተገቢው መልኩ ያቅርቡ።",
+  "Section A — Presentation Information": "ክፍል ሀ — የገለጻ መረጃ",
+  "Proposed presentation title *": "የገለጻው የታሰበ ርዕስ *",
+  "Thematic area *": "የውይይት መስክ *",
+  "Type of contribution *": "የአበርክቶ ዓይነት *",
+  "Research paper": "የጥናት ጽሑፍ",
+  "Structured presentation": "የተዋቀረ ገለጻ",
+  "Practical experience or proposal": "ተግባራዊ ልምድ ወይም ሐሳብ",
+  "Abstract / presentation summary (150–300 words) *": "ረቂቅ ጽሑፍ / የገለጻ ማጠቃለያ (150–300 ቃላት) *",
+  "Briefly outline your subject, main ideas or arguments, approach where applicable, and expected contribution.": "ርዕስዎን፣ ዋና ሐሳቦችን ወይም ክርክሮችን፣ አስፈላጊ ሲሆን የአቀራረብ ዘዴውንና የሚጠበቀውን አስተዋጽኦ በአጭሩ ያብራሩ።",
+  "0 words": "0 ቃላት",
+  "Required: 150–300 words": "የሚፈለገው፦ 150–300 ቃላት",
+  "Preferred presentation language *": "ተመራጭ የገለጻ ቋንቋ *",
+  "Both Amharic and Guragic": "አማርኛና ጉራጊኛ ሁለቱም",
+  "Supporting document (optional)": "ደጋፊ ሰነድ (አማራጭ)",
+  "One optional PDF, DOC, DOCX, PPT or PPTX file. Maximum file size: 10 MB.": "አንድ PDF፣ DOC፣ DOCX፣ PPT ወይም PPTX ፋይል በአማራጭ ማያያዝ ይቻላል። ከፍተኛው የፋይል መጠን፦ 10 MB።",
+  "Section B — Personal Information": "ክፍል ለ — የግል መረጃ",
+  "Full name *": "ሙሉ ስም *",
+  "Email address *": "የኢሜይል አድራሻ *",
+  "Phone number / Telegram contact": "ስልክ ቁጥር / የቴሌግራም መለያ",
+  "Professional or academic background (optional)": "ሙያዊ ወይም አካዳሚያዊ ዳራ (አማራጭ)",
+  "Briefly describe any relevant background or experience.": "ተዛማጅ ዳራዎን ወይም ልምድዎን በአጭሩ ይግለጹ።",
+  "Please review your information before submitting.": "ከማስገባትዎ በፊት ያቀረቡትን መረጃ እንደገና ይመልከቱ።",
+  "An Invitation to Contribute": "የአስተዋጽኦ ጥሪ",
+  "Thank you for your interest in the Gurague Language Forum. We look forward to receiving your contributions and working together towards a stronger future for the language.": "ለጉራጌ ቋንቋ መድረክ ላሳዩት ፍላጎት እናመሰግናለን። አበርክቶዎትን ለመቀበልና ለቋንቋው የበለጠ ጠንካራ ወደፊት አብረን ለመሥራት በጉጉት እንጠብቃለን።",
+  "For further information or clarification, please contact us via Telegram (@iyaseppid) or email (iyasuangani@gmail.com).": "ለተጨማሪ መረጃና ማብራሪያ፣ በቴሌግራም (@iyaseppid) ወይም በኢሜይል (iyasuangani@gmail.com) ሊያገኙን ይችላሉ።",
+  "Back to main website": "ወደ ዋናው ድረ ገጽ ይመለሱ",
+  "Submit a Presentation": "ገለጻ ያቅርቡ",
+  "← Back to main website": "← ወደ ዋናው ድረ ገጽ ይመለሱ",
+  "Thank you for playing your part in the effort to advance the language and pass it on to future generations.": "ቋንቋውን ለማሳደግና ለትውልድ ለማስተላለፍ በሚደረገው ጥረት የድርሻዎን ስለሚወጡ እናመሰግናለን።"
+};
+  Object.assign(textTranslations, forumTranslations);
+
   const attributeTranslations = {
     placeholder: {
       "Enter your full name": "ሙሉ ስምዎን ያስገቡ",
@@ -359,9 +461,9 @@
 
     document.documentElement.lang = language;
 
-    document.title = language === "am"
-      ? "ኢያሱ አንጋኒ ደረጃ | ሙያዊ መገለጫ"
-      : "Iyasu Angani Dereja | Professional Profile";
+    document.title = document.body.dataset.languagePage === "forum"
+      ? (language === "am" ? "የጉራጌ ቋንቋ መድረክ | የገለጻ ጥሪ" : "Gurague Language Forum | Call for Presentations")
+      : (language === "am" ? "ኢያሱ አንጋኒ ደረጃ | ሙያዊ መገለጫ" : "Iyasu Angani Dereja | Professional Profile");
 
     document.querySelectorAll(".language-choice[data-language]").forEach(button => {
       button.setAttribute(
@@ -403,12 +505,12 @@
     subtree: true
   });
 
-  let initialLanguage = "en";
+  let initialLanguage = document.body.dataset.defaultLanguage || "en";
 
   try {
     const savedLanguage = localStorage.getItem("iyasu-site-language");
 
-    if (savedLanguage === "en" || savedLanguage === "am") {
+    if (!document.body.dataset.defaultLanguage && (savedLanguage === "en" || savedLanguage === "am")) {
       initialLanguage = savedLanguage;
     }
   } catch (error) {
