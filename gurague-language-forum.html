@@ -19,9 +19,10 @@
     .wrap{width:min(1060px,92%);margin:auto}
     .topbar{background:var(--ink);color:#fff}
     .topbar .wrap{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .topbar-inner .utility-language{display:flex;align-items:center;gap:5px;color:#fff;font-size:.9rem;background:#ffffff12;border:1px solid #a6fff980;border-radius:999px;padding:4px 7px}
-    .language-choice{background:transparent;border:1px solid transparent;border-radius:999px;color:inherit;font:inherit;font-weight:750;padding:8px 14px;cursor:pointer;min-height:38px;transition:background .2s ease,color .2s ease,border-color .2s ease}
-    .language-choice[aria-pressed="true"]{background:var(--aqua);color:var(--ink);text-decoration:none;border-color:var(--aqua);box-shadow:0 1px 5px #0002}
+    .topbar-inner .utility-language{display:inline-flex;align-items:center;gap:0;color:#fff;font-size:.92rem;background:#063f3b;border:2px solid var(--aqua);border-radius:999px;padding:3px;box-shadow:0 0 0 2px #a6fff92b,0 0 18px #a6fff92b;overflow:hidden}
+    .language-choice{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:0;border-radius:999px;color:#fff;font:inherit;font-weight:800;padding:8px 13px;cursor:pointer;min-height:38px;min-width:68px;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+    .language-choice[aria-pressed="true"]{background:#f7fffe;color:#064c46;box-shadow:0 1px 6px #001f1d30}
+    .language-globe{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
     .topbar a{color:#fff;text-decoration:none;font-size:.88rem;font-weight:600}
     .topbar a:hover{color:var(--aqua)}
     header{background:var(--teal);color:#fff}
@@ -123,14 +124,13 @@
     }
 
     @media(max-width:800px){.theme-grid{grid-template-columns:1fr}.hero{padding:58px 0;background-position:center}.nav{min-height:68px}}
-    @media(max-width:520px){.brand{font-size:.76rem;letter-spacing:.015em;gap:150px}.brand img{width:27px;height:27px;flex-basis:27px}.back{font-size:.82rem;padding:8px 10px}.topbar .wrap{min-height:44px;gap:8px}.topbar-inner .utility-language{font-size:.9rem;padding:4px 6px;border:1px solid var(--aqua);background:#00776E;border-radius:999px;box-shadow:0 0 0 2px #a6fff933}.language-choice{padding:8px 13px;min-height:38px;font-weight:800}}
+    @media(max-width:520px){.brand{font-size:.76rem;letter-spacing:.015em;gap:150px}.brand img{width:27px;height:27px;flex-basis:27px}.back{font-size:.82rem;padding:8px 10px}.topbar .wrap{min-height:44px;gap:8px}.topbar-inner .utility-language{font-size:.92rem;padding:3px;border:2px solid var(--aqua);background:#063f3b;border-radius:999px;box-shadow:0 0 0 2px #a6fff933,0 0 14px #a6fff922}.language-choice{padding:8px 11px;min-height:40px;min-width:62px;font-weight:850}.language-globe{width:18px;height:18px}}
   </style>
 </head>
 <body data-language-page="forum" data-default-language="am">
-  <div class="topbar"><div class="wrap topbar-inner"><div class="utility-language" aria-label="Select language">
-  <button type="button" class="language-choice" data-language="am" aria-pressed="true">አማርኛ</button>
-  <span>|</span>
-  <button type="button" class="language-choice" data-language="en" aria-pressed="false">English</button>
+  <div class="topbar"><div class="wrap topbar-inner"><div class="utility-language" role="group" aria-label="Select language">
+  <button type="button" class="language-choice" data-language="en" aria-pressed="false"><svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4M12 2.8c2.5 2.5 3.7 5.6 3.7 9.2s-1.2 6.7-3.7 9.2c-2.5-2.5-3.7-5.6-3.7-9.2S9.5 5.3 12 2.8zM5.5 6.2h13M5.5 17.8h13"></path></svg><span>EN</span></button>
+  <button type="button" class="language-choice" data-language="am" aria-pressed="true">አማ</button>
 </div><a href="https://iyasu-angani.github.io/">← Back to main website</a></div></div>
   <header>
     <div class="wrap nav">
