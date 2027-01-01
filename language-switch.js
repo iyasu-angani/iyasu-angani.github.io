@@ -316,6 +316,14 @@
   Object.assign(textTranslations, forumTranslations);
 
   Object.assign(textTranslations, {
+  "Share Knowledge": "ዕውቀትን ያካፍሉ",
+  "Contribute ideas and insights.": "ሐሳቦችንና ግንዛቤዎችን ያበርክቱ።",
+  "Engage in Dialogue": "በውይይት ይሳተፉ",
+  "Join discussions and debates.": "በውይይቶችና ክርክሮች ይሳተፉ።",
+  "Build Community": "ማኅበረሰብን ይገንቡ",
+  "Connect with like-minded people.": "ተመሳሳይ ፍላጎት ካላቸው ሰዎች ጋር ይገናኙ።",
+  "Preserve Heritage": "ቅርስን ይጠብቁ",
+  "Support the Gurague language and culture.": "የጒራጊና ቋንቋንና ባሕልን ይደግፉ።",
 
     "Language and Its Importance": "ቋንቋና ጠቀሜታው",
     "Current Situation and Challenges": "አሁናዊ ሁኔታና ተግዳሮቶች",
