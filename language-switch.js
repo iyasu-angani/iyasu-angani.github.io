@@ -310,6 +310,20 @@
   "Thank you for playing your part in the effort to advance the language and pass it on to future generations.": "ቋንቋውን ለማሳደግና ለትውልድ ለማስተላለፍ በሚደረገው ጥረት የድርሻዎን ስለሚወጡ እናመሰግናለን።"
 };
   Object.assign(textTranslations, forumTranslations);
+  Object.assign(textTranslations, {
+  "IYASU ANGANI DEREJA": "ኢያሱ አንጋኒ ደረጃ",
+  "150–300 words": "150–300 ቃላት",
+  "10–20 minutes": "10–20 ደቂቃ",
+  ", depending on the nature of the contribution and the final programme. Presentations will be followed by a moderated panel discussion and audience participation.": "፣ ትክክለኛው ጊዜ እንደ አበርክቶው ይዘትና እንደ የመጨረሻው ፕሮግራም አደረጃጀት ይወሰናል። ከገለጻዎቹ በኋላ በአወያይ የሚመራ የጋራ ውይይትና የታዳሚዎች ተሳትፎ ይኖራል።",
+  "Related or interdisciplinary subject": "ተዛማጅ ወይም በተለያዩ ዘርፎች መካከል የሚገኝ ጉዳይ",
+  "Amharic": "አማርኛ",
+  "Guragic": "ጉራጊኛ",
+  "Submit": "አስገባ",
+  "The future of a language cannot depend on isolated efforts alone. It requires dialogue, shared knowledge, collective commitment and practical action.": "የአንድ ቋንቋ ወደፊት ዕድገት በተናጠል ጥረቶች ብቻ ሊመሠረት አይችልም። ውይይትን፣ የጋራ ዕውቀትን፣ የጋራ ቁርጠኝነትንና ተግባራዊ እርምጃን ይፈልጋል።",
+  "Whether you approach the Gurague language through academic research, education, technology, creative expression or lived experience, your contribution can help broaden our understanding and identify new possibilities.": "ወደ ጉራጌ ቋንቋ የሚቀርቡት በአካዳሚያዊ ጥናት፣ በትምህርት፣ በቴክኖሎጂ፣ በፈጠራ አገላለጽ ወይም በኑሮ ተሞክሮ ቢሆን፣ አስተዋጽኦዎ ግንዛቤያችንን ለማስፋትና አዳዲስ ዕድሎችን ለመለየት ይረዳል።",
+  "Let us explore the challenges, recognize the opportunities and contribute to the future of the Gurague language.": "ተግዳሮቶቹን እንመርምር፣ ዕድሎቹን እንለይ፣ ለጉራጌ ቋንቋ ወደፊት ዕድገትም የድርሻችንን እናበርክት።",
+  "Back to the main website": "ወደ ዋናው ድረ ገጽ ይመለሱ"
+});
 
   const attributeTranslations = {
     placeholder: {
