@@ -1857,6 +1857,31 @@ summary:focus-visible {
   .book-reference-price-tag{transition:none}
 }
 
+
+/* Prominent language switcher, matching the Gurague Forum treatment */
+.utility-inner .utility-language{
+  display:inline-flex;align-items:center;gap:0;color:#fff;font-size:.92rem;
+  background:#063f3b;border:2px solid var(--gold);border-radius:999px;
+  padding:3px;box-shadow:0 0 0 2px #a6fff92b,0 0 18px #a6fff92b;overflow:hidden
+}
+.utility-inner .language-choice{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:transparent;border:0;border-radius:999px;color:#fff;font:inherit;
+  font-weight:800;padding:8px 13px;cursor:pointer;min-height:38px;min-width:68px;
+  text-decoration:none;transition:background .2s ease,color .2s ease,box-shadow .2s ease
+}
+.utility-inner .language-choice[aria-pressed="true"]{
+  background:#f7fffe;color:#064c46;box-shadow:0 1px 6px #001f1d30;text-decoration:none
+}
+.utility-inner .language-globe{width:19px;height:19px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.utility-inner .utility-language span{padding:0;opacity:1}
+@media(max-width:600px){
+  .utility-inner .utility-language{font-size:.92rem;padding:3px;border:2px solid var(--gold)}
+  .utility-inner .language-choice{padding:8px 11px;min-height:40px;min-width:62px}
+  .utility-inner .language-globe{width:18px;height:18px}
+}
+
 </style>
 
 <!-- Personal Brand Favicons -->
@@ -1879,16 +1904,14 @@ summary:focus-visible {
   <a href="#music">Listen to Songs</a>
   <a href="#contact">Contact</a>
 </div>
-      <div class="utility-language" aria-label="Select language">
-  <button type="button" class="language-choice"
-          data-language="en" aria-pressed="true">
-    English
+      <div class="utility-language" role="group" aria-label="Select language">
+  <button type="button" class="language-choice" data-language="en" aria-pressed="true">
+    <svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2"></circle>
+      <path d="M2.8 12h18.4M12 2.8c2.5 2.5 3.7 5.6 3.7 9.2s-1.2 6.7-3.7 9.2c-2.5-2.5-3.7-5.6-3.7-9.2S9.5 5.3 12 2.8zM5.5 6.2h13M5.5 17.8h13"></path>
+    </svg><span>EN</span>
   </button>
-  <span>|</span>
-  <button type="button" class="language-choice"
-          data-language="am" aria-pressed="false">
-    አማርኛ
-  </button>
+  <button type="button" class="language-choice" data-language="am" aria-pressed="false">አማ</button>
 </div>
     </div>
   </div>
