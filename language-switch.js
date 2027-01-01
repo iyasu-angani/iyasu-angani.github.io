@@ -388,6 +388,14 @@
   });
 
   Object.assign(textTranslations, {
+  "Share Knowledge": "ዕውቀትን ለመለዋወጥ",
+  "Contribute ideas and insights.": "ሐሳቦችንና ግንዛቤዎችን ለማበርከት።",
+  "Engage in Dialogue": "በውይይት ለመሳተፍ",
+  "Join discussions and debates.": "በውይይትና በሐሳብ ልውውጥ ለመሳተፍ።",
+  "Build Community": "ማኅበረሰብን ለመገንባት",
+  "Connect with like-minded people.": "ተመሳሳይ ፍላጎት ካላቸው ሰዎች ጋር ለመገናኘት።",
+  "Preserve Heritage": "ቅርስን ለመጠበቅ",
+  "Support the Gurague language and culture.": "የጉራጌ ቋንቋንና ባህልን ለመደገፍ።",
   "IYASU ANGANI DEREJA": "ኢያሱ አንጋኒ ደረጃ",
   "150–300 words": "150–300 ቃላት",
   "10–20 minutes": "10–20 ደቂቃ",
