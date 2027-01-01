@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="am">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Gurague Language Forum: The Future of the Gurague Language — a public dialogue on linguistic diversity, intergenerational transmission and digital language development.">
   <meta name="theme-color" content="#00776E">
-  <title>Gurague Language Forum | The Future of the Gurague Language</title>
+  <title>የጉራጌ ቋንቋ መድረክ | የገለጻ ጥሪ</title>
   <style>
     :root {
       --teal:#00776E; --aqua:#A6FFF9; --ink:#163B38;
@@ -18,7 +18,10 @@
     a{color:var(--teal)}
     .wrap{width:min(1060px,92%);margin:auto}
     .topbar{background:var(--ink);color:#fff}
-    .topbar .wrap{min-height:40px;display:flex;align-items:center;justify-content:flex-end}
+    .topbar .wrap{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .topbar-inner .utility-language{display:flex;align-items:center;gap:5px;color:var(--aqua);font-size:.88rem}
+    .language-choice{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+    .language-choice[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
     .topbar a{color:#fff;text-decoration:none;font-size:.88rem;font-weight:600}
     .topbar a:hover{color:var(--aqua)}
     header{background:var(--teal);color:#fff}
@@ -82,8 +85,12 @@
     @media(max-width:520px){.brand{font-size:.76rem;letter-spacing:.015em;gap:10px}.brand img{width:27px;height:27px;flex-basis:27px}.back{font-size:.82rem;padding:8px 10px}.topbar .wrap{min-height:36px}}
   </style>
 </head>
-<body>
-  <div class="topbar"><div class="wrap"><a href="https://iyasu-angani.github.io/">← Back to main website</a></div></div>
+<body data-language-page="forum" data-default-language="am">
+  <div class="topbar"><div class="wrap topbar-inner"><div class="utility-language" aria-label="Select language">
+  <button type="button" class="language-choice" data-language="am" aria-pressed="true">አማርኛ</button>
+  <span>|</span>
+  <button type="button" class="language-choice" data-language="en" aria-pressed="false">English</button>
+</div><a href="https://iyasu-angani.github.io/">← Back to main website</a></div></div>
   <header>
     <div class="wrap nav">
       <a class="brand" href="https://iyasu-angani.github.io/">
