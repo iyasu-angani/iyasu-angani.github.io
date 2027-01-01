@@ -555,7 +555,7 @@
     document.dispatchEvent(new Event("site-language-change"));
 
     document.title = document.body.dataset.languagePage === "forum"
-      ? (language === "am" ? "የጉራጌ ቋንቋ መድረክ | የገለጻ ጥሪ" : "Gurague Language Forum | Call for Presentations")
+      ? (language === "am" ? "ስለጒራጊና – የውይይት መድረክ" : "Gurague Language Forum")
       : (language === "am" ? "ኢያሱ አንጋኒ ደረጃ | ሙያዊ መገለጫ" : "Iyasu Angani Dereja | Professional Profile");
 
     document.querySelectorAll(".language-choice[data-language]").forEach(button => {
