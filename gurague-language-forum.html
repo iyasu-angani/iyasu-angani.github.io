@@ -34,6 +34,16 @@
     .back:hover{background:#fff}
     .hero{background:linear-gradient(90deg,#073f3bdf 0%,#075b53a8 58%,#073f3b45 100%),url("gurague-forum-hero.svg") center/cover no-repeat;color:#fff;padding:76px 0 70px;position:relative;overflow:hidden}
     .hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #ffffff25;border-radius:50%;right:-115px;top:-205px;box-shadow:0 0 0 42px #ffffff0b,0 0 0 84px #ffffff08;pointer-events:none}
+    .hero:before{content:"";position:absolute;z-index:1;left:-4%;right:-4%;bottom:-2px;height:76px;background:#A6FFF9;clip-path:ellipse(62% 65% at 50% 100%);opacity:.92;pointer-events:none}
+    .hero .wrap{position:relative;z-index:2;padding-bottom:35px}
+    .heading-with-icon{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+    .heading-with-icon h2{margin:0}
+    .section-icon{width:43px;height:43px;flex:0 0 43px}
+    section:has(>ol) li{position:relative;padding-top:24px}
+    section:has(>ol) li:after{content:"";position:absolute;right:16px;top:15px;width:25px;height:25px;border:2px solid #00776E;border-radius:50%;opacity:.55}
+    .about-pair .heading-with-icon,.participation-grid .heading-with-icon,.guidelines-grid .heading-with-icon,.support-grid .heading-with-icon{align-items:flex-start}
+    @media(max-width:620px){.hero:before{height:48px}.section-icon{width:38px;height:38px;flex-basis:38px}}
+
     .eyebrow{color:var(--aqua);font-size:.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
     h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;max-width:850px;margin:12px 0}
     .subtitle{font-size:clamp(1.08rem,2.2vw,1.35rem);font-weight:600;color:#e9fffd;max-width:800px;margin:0}
@@ -169,7 +179,7 @@
     </section>
 </div>
 <section>
-      <h2>Thematic Areas</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M24 10v28M10 24h28M15 15l18 18M33 15L15 33" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Thematic Areas</h2></div>
       <p>The forum will focus on three interconnected areas:</p>
       <ol>
         <li>Dialectology and direction;</li>
@@ -180,37 +190,37 @@
     </section>
 <div class="participation-grid">
 <section>
-      <h2>Who Can Participate?</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M24 25a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM10 38c1-7 6-10 14-10s13 3 14 10" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Who Can Participate?</h2></div>
       <p>The forum warmly welcomes anyone interested, regardless of ethnicity, geographical location or other differences. In particular, young people, scholars and those working with the language in different ways are encouraged to participate actively.</p>
     </section>
 <section>
-      <h2>Types of Contributions</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M15 10h18v28H15zM19 18h10M19 24h10M19 30h7" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Types of Contributions</h2></div>
       <p>The forum welcomes all forms of contributions related to its main themes. These may include formal research papers, presentations based on practical experience, community knowledge, innovative ideas or proposed solutions, and similar contributions.</p>
     </section>
 <section>
-      <h2>Language of the Forum</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M9 15h30M24 8v32M12 34c7-4 17-4 24 0M12 14c7 4 17 4 24 0" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Language of the Forum</h2></div>
       <p>The forum will be conducted primarily in Amharic. However, participants are strongly encouraged to use Guragic, and contributions presented in either Guragic or both languages are welcome.</p>
     </section>
 </div>
 <section>
-      <h2>Abstract Submission</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M15 9h18v30H15zM19 17h10M19 23h10M19 29h7" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Abstract Submission</h2></div>
       <p>Interested presenters are invited to submit an abstract of 150–300 words outlining the proposed topic, key ideas, methodology, and the contribution they intend to make to the forum.</p>
     </section>
 <div class="guidelines-grid">
 <section>
-      <h2>Full Papers and Presentation Slides</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M10 13h28v22H10zM18 40h12M24 35v5M16 20h16M16 26h11" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Full Papers and Presentation Slides</h2></div>
       <p>Full research papers or presentation slides are not required at this stage. Selected presenters will receive further information about the programme arrangements and their allocated presentation time.</p>
     </section>
 <section>
-      <h2>Selection Criteria</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M13 24l7 7 15-16M8 10h32v28H8z" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Selection Criteria</h2></div>
       <p>Contributions will be evaluated based on their relevance to the forum's themes, clarity of presentation, originality, and potential contribution. Practical knowledge, experience, and valuable ideas will be given equal consideration alongside academic expertise.</p>
     </section>
 <section>
-      <h2>Presentation Duration</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M24 11v14l9 5M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Presentation Duration</h2></div>
       <p>Each presenter will be allocated 10–20 minutes. The exact duration will depend on the overall programme arrangements.</p>
     </section>
 <section>
-      <h2>Forum Format</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M8 13h32v22H8zM17 20l14 8-14 8" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Forum Format</h2></div>
       <p>The forum will be held via TikTok LIVE and will feature selected presentations, discussion, and an opportunity for audience questions and comments.</p>
     </section>
 <section>
@@ -220,7 +230,7 @@
 </div>
 <div class="support-grid">
 <section>
-      <h2>Sponsorship & Partnerships</h2>
+      <div class="heading-with-icon"><svg class="section-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A6FFF9"/><path d="M12 24l8-8 8 8-8 8zM28 24l8-8M28 24l8 8M8 24h4M36 24h4" fill="none" stroke="#00776E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Sponsorship & Partnerships</h2></div>
       <p>Organizations, institutions, businesses, and individuals interested in supporting this initiative are warmly welcomed. Support may take the form of financial contributions or other forms of assistance. All forms of support will be acknowledged appropriately, while the forum maintains its intellectual and editorial independence.</p>
     </section>
 <section>
