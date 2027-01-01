@@ -136,9 +136,9 @@
     @media(max-width:800px){.theme-grid{grid-template-columns:1fr}.hero{padding:58px 0;background-position:center}.nav{min-height:68px}}
     @media(max-width:520px){.brand{font-size:.76rem;letter-spacing:.015em;gap:150px}.brand img{width:27px;height:27px;flex-basis:27px}.back{font-size:.82rem;padding:8px 10px}.topbar .wrap{min-height:44px;gap:8px}.topbar-inner .utility-language{font-size:.92rem;padding:3px;border:2px solid var(--aqua);background:#063f3b;border-radius:999px;box-shadow:0 0 0 2px #a6fff933,0 0 14px #a6fff922}.language-choice{padding:8px 11px;min-height:40px;min-width:62px;font-weight:850}.language-globe{width:18px;height:18px}}
     /* Reference-matched layered transition and feature cards */
-    .hero{padding-bottom:132px}
+    .hero{padding-bottom:100px}
     .hero:before{content:none}
-    .hero-ribbon{position:absolute;z-index:3;left:0;right:0;bottom:-1px;width:100%;height:132px;display:block;pointer-events:none}
+    .hero-ribbon{position:absolute;z-index:3;left:0;right:0;bottom:-1px;width:100%;height:100px;display:block;pointer-events:none}
     .feature-strip{position:relative;background:#fff;padding:32px 0 34px}
     .feature-grid{width:min(1500px,96%);margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
     .feature-card{min-width:0;min-height:150px;text-align:center;padding:5px 22px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:transparent;border:0;border-radius:0;box-shadow:none}
@@ -147,7 +147,7 @@
     .feature-icon svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .feature-card h2{font-size:1.12rem;color:#102f2c;margin:0 0 4px}
     .feature-card p{font-size:.9rem;line-height:1.45;text-align:center;margin:0;color:#183b38}
-    @media(max-width:760px){.hero{padding-bottom:96px}.hero-ribbon{height:98px}.feature-strip{padding:24px 0 28px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.feature-card{min-height:138px}.feature-card:nth-child(3){border-left:0}.feature-card:nth-child(n+3){border-top:1px solid #bfe8e4;padding-top:18px}.feature-icon{width:68px;height:68px}.feature-icon svg{width:40px;height:40px}}
+    @media(max-width:760px){.hero{padding-bottom:84px}.hero-ribbon{height:84px}.feature-strip{padding:24px 0 28px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.feature-card{min-height:138px}.feature-card:nth-child(3){border-left:0}.feature-card:nth-child(n+3){border-top:1px solid #bfe8e4;padding-top:18px}.feature-icon{width:68px;height:68px}.feature-icon svg{width:40px;height:40px}}
     @media(max-width:420px){.feature-card{padding-left:10px;padding-right:10px}.feature-card h2{font-size:1.02rem}.feature-card p{font-size:.86rem}.feature-icon{width:60px;height:60px}}
 
     /* Exact reference palette for the hero transition and four highlights */
@@ -205,15 +205,13 @@
       <p class="hero-description">A welcoming space for dialogue, knowledge sharing and collaboration on the Gurague language and its future.</p>
       <a class="hero-cta" href="#submission">Join the Forum <span aria-hidden="true">→</span></a>
     </div>
-    <svg class="hero-ribbon" viewBox="0 0 1600 132" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Deep teal: broad left-to-centre sweep, rising toward the right -->
-      <path d="M0 18 C145 18 250 38 365 67 C505 103 625 119 790 116 C930 113 1035 96 1145 75 C1305 44 1435 12 1600 0 L1600 132 L0 132 Z" fill="#163B38"/>
-      <!-- Teal: an independent low wave from the left, tapering near the centre -->
-      <path d="M0 39 C160 37 270 62 390 88 C515 115 650 130 790 127 C900 125 985 112 1065 98 C925 124 770 137 610 132 C365 125 180 79 0 66 Z" fill="#00776E"/>
-      <!-- Aqua: separate right-hand crest, rising from the centre-right -->
-      <path d="M790 132 C950 127 1065 108 1170 78 C1305 39 1430 14 1600 13 L1600 51 C1445 53 1325 76 1200 105 C1065 136 930 141 790 132 Z" fill="#A6FFF9"/>
-      <!-- White foreground: its own soft, asymmetrical edge across the full width -->
-      <path d="M0 67 C165 73 300 111 470 123 C620 134 760 126 895 113 C1010 102 1100 110 1200 117 C1350 128 1470 89 1600 57 L1600 132 L0 132 Z" fill="#FFFFFF"/>
+    <svg class="hero-ribbon" viewBox="0 0 1350 100" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Teal under-ribbon: narrow at the left, deepest through the centre, tapering at the right -->
+      <path d="M0 29 C175 27 290 50 425 69 C575 90 690 99 835 88 C995 77 1115 43 1245 18 C1290 9 1325 3 1350 1 L1350 29 C1315 31 1280 37 1238 45 C1100 72 990 98 835 100 C685 105 560 94 415 78 C275 61 155 43 0 47 Z" fill="#00776E"/>
+      <!-- Aqua is a distinct right-side sweep, not a repeated copy of the teal contour -->
+      <path d="M835 88 C995 77 1115 43 1245 18 C1290 9 1325 3 1350 1 L1350 29 C1315 31 1280 37 1238 45 C1100 72 990 98 835 100 C900 91 965 82 1025 67 C1135 39 1240 12 1350 7 Z" fill="#A6FFF9"/>
+      <!-- White foreground: one continuous, independent lower edge -->
+      <path d="M0 47 C165 49 285 69 425 83 C575 99 690 108 835 100 C995 92 1110 70 1238 45 C1280 37 1315 31 1350 29 L1350 100 L0 100 Z" fill="#FFFFFF"/>
     </svg>
   </div>
 
