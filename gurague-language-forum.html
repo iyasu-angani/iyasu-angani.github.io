@@ -81,6 +81,47 @@
     footer{background:var(--teal);color:#fff;padding:27px 0;text-align:center}
     footer p{margin:4px 0}
     footer a{color:var(--aqua)}
+
+    .hero{min-height:440px;display:flex;align-items:center;background-position:center;background-size:cover}
+    .hero-description{max-width:680px;font-size:1.08rem;color:#f2fffd;margin:18px 0 22px;text-align:left}
+    .hero-cta{display:inline-flex;align-items:center;gap:18px;padding:12px 22px;border-radius:999px;background:var(--aqua);color:var(--ink);text-decoration:none;font-weight:800;box-shadow:0 8px 22px #002b2833;transition:transform .2s ease,background .2s ease}
+    .hero-cta:hover{background:#fff;transform:translateY(-2px)}
+    main.wrap{padding-top:38px}
+    main>section,.about-pair>section,.participation-grid>section,.guidelines-grid>section,.support-grid>section{min-width:0}
+    main>section{padding:30px 0}
+    .about-pair,.participation-grid,.guidelines-grid,.support-grid{display:grid;gap:18px}
+    .about-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .about-pair>section,.participation-grid>section,.guidelines-grid>section,.support-grid>section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 8px 24px #163b3808}
+    .participation-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0}
+    .guidelines-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+    .support-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0}
+    .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    section:has(>ol) ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:theme}
+    section:has(>ol) li{margin:0;padding:18px;background:var(--soft);border:1px solid #ccebe7;border-radius:10px;font-weight:750;color:var(--ink);counter-increment:theme}
+    section:has(>ol) li::before{content:"0" counter(theme);display:block;color:var(--teal);font-size:.76rem;letter-spacing:.12em;margin-bottom:8px}
+    .about-pair h2,.participation-grid h2,.guidelines-grid h2,.support-grid h2{font-size:1.32rem}
+    .about-pair p,.participation-grid p,.guidelines-grid p,.support-grid p{margin-bottom:0}
+    .about-pair>section:first-child{border-top:3px solid var(--teal)}
+    #submission{scroll-margin-top:22px}
+    #submission>h2{font-size:1.8rem}
+    #submission .form-intro{max-width:760px}
+    #submission form{box-shadow:0 12px 34px #163b3810;border-radius:14px}
+    main>section:nth-last-child(2){background:linear-gradient(135deg,#e7f8f6,#fff);border:1px solid #cdece8;border-radius:14px;padding:26px;margin:22px 0}
+    footer{margin-top:24px}
+    @media(max-width:820px){
+      .participation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .participation-grid>section:last-child{grid-column:1/-1}
+      .hero{min-height:400px}
+    }
+    @media(max-width:620px){
+      .about-pair,.participation-grid,.guidelines-grid,.support-grid{grid-template-columns:1fr}
+      .participation-grid>section:last-child{grid-column:auto}
+      section:has(>ol) ol{grid-template-columns:1fr}
+      .hero{min-height:390px;padding:54px 0}
+      .hero-description{font-size:1rem}
+      .about-pair>section,.participation-grid>section,.guidelines-grid>section,.support-grid>section{padding:20px}
+    }
+
     @media(max-width:800px){.theme-grid{grid-template-columns:1fr}.hero{padding:58px 0;background-position:center}.nav{min-height:68px}}
     @media(max-width:520px){.brand{font-size:.76rem;letter-spacing:.015em;gap:150px}.brand img{width:27px;height:27px;flex-basis:27px}.back{font-size:.82rem;padding:8px 10px}.topbar .wrap{min-height:44px;gap:8px}.topbar-inner .utility-language{font-size:.9rem;padding:4px 6px;border:1px solid var(--aqua);background:#00776E;border-radius:999px;box-shadow:0 0 0 2px #a6fff933}.language-choice{padding:8px 13px;min-height:38px;font-weight:800}}
   </style>
@@ -107,23 +148,27 @@
       <h1>GURAGUE LANGUAGE FORUM</h1>
       <p class="subtitle">The Future of the Gurague Language: Challenges, Opportunities and Pathways for Development</p>
       <div class="hero-note">CALL FOR PRESENTATIONS</div>
+      <p class="hero-description">A welcoming space for dialogue, knowledge sharing and collaboration on the Gurague language and its future.</p>
+      <a class="hero-cta" href="#submission">Join the Forum <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
   <main class="wrap">
-    <section>
+<section>
       <h2>Language and Its Importance</h2>
       <p>Language is more than a means of communication; it reflects a community's identity, collective memory, knowledge, and life experiences. Preserving, developing, and passing a language from one generation to another means safeguarding all these valuable resources. Language therefore plays an irreplaceable role in the holistic development of a community.</p>
     </section>
-    <section>
+<div class="about-pair">
+<section>
       <h2>Current Situation and Challenges</h2>
       <p>Despite its richness in dialects and forms of expression, the Gurague language faces a range of concerns regarding its current state and future development. These include dialectal and linguistic considerations, intergenerational transmission, and the influence of technology.</p>
     </section>
-    <section>
+<section>
       <h2>Purpose of the Forum</h2>
       <p>The forum aims to create an open and constructive platform for discussing the future direction of the language, exchanging knowledge, and fostering collaboration. It seeks to bring together researchers, scholars, contributors to the field, young people, and all those with an interest in the language.</p>
     </section>
-    <section>
+</div>
+<section>
       <h2>Thematic Areas</h2>
       <p>The forum will focus on three interconnected areas:</p>
       <ol>
@@ -133,55 +178,67 @@
       </ol>
       <p>Across all three areas, particular attention will be given to language documentation, research, and the development of linguistic resources.</p>
     </section>
-    <section>
+<div class="participation-grid">
+<section>
       <h2>Who Can Participate?</h2>
       <p>The forum warmly welcomes anyone interested, regardless of ethnicity, geographical location or other differences. In particular, young people, scholars and those working with the language in different ways are encouraged to participate actively.</p>
     </section>
-    <section>
+<section>
       <h2>Types of Contributions</h2>
       <p>The forum welcomes all forms of contributions related to its main themes. These may include formal research papers, presentations based on practical experience, community knowledge, innovative ideas or proposed solutions, and similar contributions.</p>
     </section>
-    <section>
+<section>
       <h2>Language of the Forum</h2>
       <p>The forum will be conducted primarily in Amharic. However, participants are strongly encouraged to use Guragic, and contributions presented in either Guragic or both languages are welcome.</p>
     </section>
-    <section>
+</div>
+<section>
       <h2>Abstract Submission</h2>
       <p>Interested presenters are invited to submit an abstract of 150–300 words outlining the proposed topic, key ideas, methodology, and the contribution they intend to make to the forum.</p>
     </section>
-    <section>
+<div class="guidelines-grid">
+<section>
       <h2>Full Papers and Presentation Slides</h2>
       <p>Full research papers or presentation slides are not required at this stage. Selected presenters will receive further information about the programme arrangements and their allocated presentation time.</p>
     </section>
-    <section>
+<section>
       <h2>Selection Criteria</h2>
       <p>Contributions will be evaluated based on their relevance to the forum's themes, clarity of presentation, originality, and potential contribution. Practical knowledge, experience, and valuable ideas will be given equal consideration alongside academic expertise.</p>
     </section>
-    <section>
+<section>
       <h2>Presentation Duration</h2>
       <p>Each presenter will be allocated 10–20 minutes. The exact duration will depend on the overall programme arrangements.</p>
     </section>
-    <section>
+<section>
       <h2>Forum Format</h2>
       <p>The forum will be held via TikTok LIVE and will feature selected presentations, discussion, and an opportunity for audience questions and comments.</p>
     </section>
-    <section>
+<section>
       <h2>Date and Submission Deadline</h2>
       <p>The date and time of the forum, along with the submission deadline, will be announced soon.</p>
     </section>
-    <section>
+</div>
+<div class="support-grid">
+<section>
       <h2>Sponsorship & Partnerships</h2>
       <p>Organizations, institutions, businesses, and individuals interested in supporting this initiative are warmly welcomed. Support may take the form of financial contributions or other forms of assistance. All forms of support will be acknowledged appropriately, while the forum maintains its intellectual and editorial independence.</p>
     </section>
-    <section>
+<section>
       <h2>Contact Information</h2>
       <p>For further information, sponsorship or related enquiries, please contact us via Telegram (@iyaseppid) or email (iyasuangani@gmail.com).</p>
     </section>
-    <section>
+</div>
+<section>
       <h2>Closing</h2>
       <p>Thank you for playing your part in the effort to advance the language and pass it on to future generations.</p>
     </section>
-    <section id="submission">
+<section>
+      <h2>An Invitation to Contribute</h2>
+      <p>The future of a language cannot depend on isolated efforts alone. It requires dialogue, shared knowledge, collective commitment and practical action.</p>
+      <p>Whether you approach the Gurague language through academic research, education, technology, creative expression or lived experience, your contribution can help broaden our understanding and identify new possibilities.</p>
+      <p><strong>Let us explore the challenges, recognize the opportunities and contribute to the future of the Gurague language.</strong></p>
+    </section>
+<section id="submission">
       <h2>Submit Your Presentation</h2>
       <p class="form-intro">We invite you to share your proposed contribution to the Gurague Language Forum. Please provide the details accordingly.</p>
       <form id="forumSubmissionForm" action="https://formsubmit.co/iyasuangani@gmail.com" method="POST" enctype="multipart/form-data">
@@ -259,14 +316,7 @@
         </div>
       </form>
     </section>
-
-    <section>
-      <h2>An Invitation to Contribute</h2>
-      <p>The future of a language cannot depend on isolated efforts alone. It requires dialogue, shared knowledge, collective commitment and practical action.</p>
-      <p>Whether you approach the Gurague language through academic research, education, technology, creative expression or lived experience, your contribution can help broaden our understanding and identify new possibilities.</p>
-      <p><strong>Let us explore the challenges, recognize the opportunities and contribute to the future of the Gurague language.</strong></p>
-    </section>
-  </main>
+</main>
 
   <footer>
     <div class="wrap">
