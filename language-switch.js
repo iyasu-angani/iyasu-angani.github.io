@@ -387,7 +387,7 @@
   "Related or Interdisciplinary Subject": "ተዛማጅ ወይም ዘርፍ-ሰበር ጉዳይ",
   "Amharic": "አማርኛ",
   "Guragic": "ጒራጊኛ",
-  "Submit": "ላክ",
+  "Submit": "አስገባ",
   "The future of a language cannot depend on isolated efforts alone. It requires dialogue, shared knowledge, collective commitment and practical action.": "የአንድ ቋንቋ ወደፊት ዕድገት በተናጠል ጥረቶች ብቻ ሊመሠረት አይችልም። ውይይትን፣ የጋራ ዕውቀትን፣ የጋራ ቁርጠኝነትንና ተግባራዊ እርምጃን ይፈልጋል።",
   "Whether you approach the Gurague language through academic research, education, technology, creative expression or lived experience, your contribution can help broaden our understanding and identify new possibilities.": "ወደ ጉራጌ ቋንቋ የሚቀርቡት በአካዳሚያዊ ጥናት፣ በትምህርት፣ በቴክኖሎጂ፣ በፈጠራ አገላለጽ ወይም በኑሮ ተሞክሮ ቢሆን፣ አስተዋጽኦዎ ግንዛቤያችንን ለማስፋትና አዳዲስ ዕድሎችን ለመለየት ይረዳል።",
   "Let us explore the challenges, recognize the opportunities and contribute to the future of the Gurague language.": "ተግዳሮቶቹን እንመርምር፣ ዕድሎቹን እንለይ፣ ለጉራጌ ቋንቋ ወደፊት ዕድገትም የድርሻችንን እናበርክት።",
@@ -543,6 +543,13 @@
     translateTextTree(document.body, language);
     translateAttributes(document.body, language);
     translateSpecialBlocks(language);
+
+    if (document.body.dataset.languagePage === "forum") {
+      const forumSubmitButton = document.querySelector("#forumSubmissionForm button[type='submit']");
+      if (forumSubmitButton) {
+        forumSubmitButton.textContent = language === "am" ? "ላክ" : "Submit";
+      }
+    }
 
     document.documentElement.lang = language;
     document.dispatchEvent(new Event("site-language-change"));
